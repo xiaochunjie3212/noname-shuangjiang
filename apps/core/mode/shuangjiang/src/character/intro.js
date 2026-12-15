@@ -1,0 +1,17 @@
+export default {
+	sja_zhugeliang: "字孔明，号卧龙。暗三三专属。",
+	sja_zhenji: "暗三三专属。",
+	sja_sunshangxiang: "暗三三专属。",
+	sja_zhangfei: "字翼德。暗三三专属。",
+	sja_caocao: "字孟德。暗三三专属。",
+	sja_ganning: "暗三三专属。",
+	sja_luxun: "暗三三专属。",
+	sja_zhaoyun: "字子龙。暗三三专属。",
+	sja_guojia: "字奉孝。暗三三专属。",
+	sja_xiahoudun: "字元让。暗三三专属。",
+	sja_liubei: "字玄德。暗三三专属。",
+	sja_guanyu: "字云长。暗三三专属。",
+	sja_zhouyu: "字公瑾。暗三三专属。",
+	sja_lvbu: "字奉先。暗三三专属。",
+	sja_simayi: "字仲达。暗三三专属。",
+};
