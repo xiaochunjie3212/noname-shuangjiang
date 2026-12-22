@@ -6,7 +6,7 @@ import { jiubianExtra } from "../mode/guozhan/src/info/pile.js";
 const type = "card";
 const cardNames = ["duoduo", "qiaoqu", "fendao", "tuqiong", "gouwei", "lveshan", "zhanshejian", "yangsuiqiang", "huohuanyi", "baiqilin", "tianlu", "yingwubei", "dunjiatianshu", "jiuzhouding"];
 const skillNames = ["yangsuiqiang_skill", "dunjiatianshu_skill", "huohuanyi_prevent", "huohuanyi_damage", "zhanshejian_skill", "baiqilin_skill", "yingwubei_skill", "jiuzhouding_skill", "tianlu_skill"];
-const ruleSkillNames = ["_jiuzhouding_place", "_jiubian_qizhen_viewer", "_jiubian_lveshan_mod", "_jiubian_lveshan_gain", "_gz_jiubian_qizhen_rule"];
+const ruleSkillNames = ["tuqiong_range", "_jiuzhouding_place", "_jiubian_qizhen_viewer", "_jiubian_lveshan_mod", "_jiubian_lveshan_gain", "_gz_jiubian_qizhen_rule"];
 
 const pick = (source, names) => {
 	const result = {};

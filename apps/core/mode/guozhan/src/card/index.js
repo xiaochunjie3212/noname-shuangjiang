@@ -38,7 +38,7 @@ export default {
 		cardimage: "wuzhong",
 	},
 	duoduo: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "trick",
 		enable: true,
@@ -48,7 +48,8 @@ export default {
 		},
 		async content(event, trigger, player) {
 			const target = event.target;
-			await target.mayChangeVice(true);
+			// 身份局混入九变卡牌时没有副将更换流程。
+			await target.mayChangeVice?.(true);
 			await target.damage();
 		},
 		ai: {
@@ -68,7 +69,7 @@ export default {
 		},
 	},
 	qiaoqu: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "trick",
 		enable: true,
@@ -168,7 +169,7 @@ export default {
 		},
 	},
 	tuqiong: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "trick",
 		enable: true,
@@ -205,7 +206,7 @@ export default {
 		},
 	},
 	gouwei: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "trick",
 		enable: true,
@@ -267,7 +268,7 @@ export default {
 		},
 	},
 	yangsuiqiang: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "equip",
 		subtype: "equip1",
@@ -291,7 +292,7 @@ export default {
 		},
 	},
 	dunjiatianshu: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "equip",
 		subtype: "equip5",
@@ -304,7 +305,7 @@ export default {
 	},
 	dunjiatianshu_skill: {
 		equipSkill: true,
-		audio: true,
+		audio: false,
 		enable: "phaseUse",
 		usable: 2,
 		async content(event, trigger, player) {
@@ -320,7 +321,7 @@ export default {
 		},
 	},
 	huohuanyi: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "equip",
 		subtype: "equip2",
@@ -378,7 +379,7 @@ export default {
 		},
 	},
 	zhanshejian: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "equip",
 		subtype: "equip1",
@@ -407,7 +408,7 @@ export default {
 		},
 	},
 	baiqilin: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "equip",
 		subtype: "equip3",
@@ -441,7 +442,7 @@ export default {
 		},
 	},
 	yingwubei: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "equip",
 		subtype: "equip5",
@@ -454,7 +455,7 @@ export default {
 	},
 	yingwubei_skill: {
 		equipSkill: true,
-		audio: true,
+		audio: false,
 		enable: "chooseToUse",
 		usable: 9,
 		hiddenCard(player, name) {
@@ -488,7 +489,7 @@ export default {
 		},
 	},
 	jiuzhouding: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "equip",
 		subtype: "equip5",
@@ -524,7 +525,7 @@ export default {
 		},
 	},
 	tianlu: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "equip",
 		subtype: "equip4",

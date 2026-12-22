@@ -2763,6 +2763,9 @@ export class Game {
 			}
 		}
 		const audio = get.dynamicVariable(lib.card[card.name].audio, card, sex);
+		if (audio === false) {
+			return;
+		}
 		if (typeof audio == "string") {
 			const audioInfo = audio.split(":");
 			if (["blob:", "data:"].some(prefix => audio.startsWith(prefix))) {
