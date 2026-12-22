@@ -6939,6 +6939,52 @@ export class Library {
 		},
 		shuangjiang: {
 			name: "双将暗三三",
+			connect: {
+				connect_player_number: {
+					name: "游戏人数",
+					init: "6",
+					item: {
+						6: "六人",
+					},
+					frequent: true,
+					restart: true,
+				},
+				connect_choice_num: {
+					name: "候选武将数",
+					init: "6",
+					restart: true,
+					item: {
+						6: "六（选二）",
+					},
+					intro: "每人随机发 6 张武将，从中选 2 张作为主/副将。",
+				},
+				connect_double_hp: {
+					name: "双将体力",
+					init: "zonghejian3",
+					item: {
+						zonghejian3: "相加减三",
+					},
+					frequent: true,
+					restart: true,
+					intro: "体力上限 = 主将 + 副将 - 3；主公不额外加血。",
+				},
+				connect_guozhan_mode: {
+					name: "牌堆",
+					init: "normal",
+					item: {
+						normal: "标准+军争（158）",
+					},
+					frequent: true,
+					restart: true,
+					intro: "标准版+EX（去除闪电，106张）+军争篇（去除木牛流马，52张），共计158张。",
+				},
+				connect_change_card: {
+					name: "启用手气卡",
+					init: false,
+					frequent: true,
+					restart: true,
+				},
+			},
 			config: {
 				player_number: {
 					name: "游戏人数",

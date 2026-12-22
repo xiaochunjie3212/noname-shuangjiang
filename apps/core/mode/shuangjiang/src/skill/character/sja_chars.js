@@ -4036,4 +4036,2165 @@ export default {
 			await player.draw();
 		},
 	},
+
+	/* ---------- 第10+11批 ---------- */
+
+	/** 乱击：两张同花色手牌当万箭 */
+	sja_luanji: {
+		audio: "luanji",
+		enable: "phaseUse",
+		position: "hs",
+		viewAs: { name: "wanjian" },
+		filterCard(card, player) {
+			if (ui.selected.cards.length) {
+				return get.suit(card) === get.suit(ui.selected.cards[0]);
+			}
+			return player.hasCard(c => c !== card && get.suit(c) === get.suit(card), "hs");
+		},
+		selectCard: 2,
+		complexCard: true,
+		check(card) {
+			return 6 - get.value(card);
+		},
+		ai: {
+			basic: { order: 8.5 },
+		},
+	},
+
+	/** 血裔：锁定，手牌上限+2×其他群势力数（主公技文案，始终生效） */
+	sja_xueyi: {
+		audio: "xueyi",
+		forced: true,
+		locked: true,
+		mod: {
+			maxHandcard(player, num) {
+				return (
+					num +
+					2 *
+						game.countPlayer(current => current !== player && current.group === "qun")
+				);
+			},
+		},
+	},
+
+	/** 猛进：杀被闪后弃其一张牌 */
+	sja_mengjin: {
+		audio: "mengjin",
+		trigger: { player: "shaMiss" },
+		filter(event) {
+			return event.target?.countCards("he") > 0;
+		},
+		check(event, player) {
+			return get.attitude(player, event.target) < 0;
+		},
+		logTarget: "target",
+		async content(event, trigger, player) {
+			await player.discardPlayerCard("he", trigger.target, true);
+		},
+	},
+
+	/** 化身（简化）：准备阶段声明基本/普通锦囊牌名，本回合手牌可当该牌使用 */
+	sja_huashen: {
+		audio: "huashen2",
+		trigger: { player: "phaseZhunbeiBegin" },
+		async cost(event, trigger, player) {
+			const list = [];
+			for (const name of lib.inpile) {
+				const type = get.type(name);
+				if (type === "basic" || type === "trick") {
+					list.push([get.translation(type), "", name]);
+				}
+			}
+			if (!list.length) {
+				event.result = { bool: false };
+				return;
+			}
+			const result = await player
+				.chooseButton([get.prompt(event.skill), [list, "vcard"]])
+				.set("ai", button => {
+					const p = get.player();
+					return p.getUseValue({ name: button.link[2] }) || 0;
+				})
+				.forResult();
+			event.result = {
+				bool: !!result?.bool && result.links?.length,
+				cost_data: result?.links?.[0]?.[2],
+			};
+		},
+		async content(event, trigger, player) {
+			const name = event.cost_data;
+			if (!name) {
+				return;
+			}
+			player.storage.sja_huashen = name;
+			player.markSkill("sja_huashen");
+			player.addTempSkill("sja_huashen_view");
+			game.log(player, "声明了", `#y${get.translation(name)}`);
+		},
+		intro: {
+			content(storage) {
+				return storage ? `本回合可将手牌当【${get.translation(storage)}】使用` : "未声明";
+			},
+		},
+		onremove: true,
+		subSkill: {
+			view: {
+				audio: "huashen2",
+				enable: "chooseToUse",
+				filter(event, player) {
+					const name = player.storage.sja_huashen;
+					const hs = player.getCards("hs");
+					if (!name || !hs.length) {
+						return false;
+					}
+					return event.filterCard(get.autoViewAs({ name }, hs), player, event);
+				},
+				filterCard: true,
+				selectCard: 1,
+				position: "hs",
+				viewAs(cards, player) {
+					return { name: player.storage.sja_huashen };
+				},
+				popname: true,
+				prompt() {
+					return `将一张手牌当【${get.translation(_status.event.player.storage.sja_huashen)}】使用`;
+				},
+				check(card) {
+					return 6 - get.value(card);
+				},
+				onremove(player) {
+					delete player.storage.sja_huashen;
+					player.unmarkSkill("sja_huashen");
+				},
+			},
+		},
+	},
+
+	/** 新生（简化）：受到伤害后摸一张牌 */
+	sja_xinsheng: {
+		audio: "xinsheng",
+		trigger: { player: "damageEnd" },
+		frequent: true,
+		getIndex(event) {
+			return event.num || 1;
+		},
+		async content(event, trigger, player) {
+			await player.draw();
+		},
+		ai: { maixie: true, maixie_hp: true },
+	},
+
+	/** 绝策：结束阶段对一名没有手牌的角色造成1伤 */
+	sja_juece: {
+		audio: "juece",
+		trigger: { player: "phaseJieshuBegin" },
+		filter(event, player) {
+			return game.hasPlayer(current => current.countCards("h") === 0);
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseTarget(get.prompt2(event.skill), (card, player, target) => target.countCards("h") === 0)
+				.set("ai", target => get.damageEffect(target, get.player(), get.player()))
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			await event.targets[0].damage();
+		},
+	},
+
+	/** 灭计：黑色普通锦囊唯一目标时可额外指定一个目标 */
+	sja_mieji: {
+		audio: "mieji",
+		trigger: { player: "useCard2" },
+		filter(event, player) {
+			if (get.type(event.card) !== "trick" || get.color(event.card) !== "black") {
+				return false;
+			}
+			if (!event.targets || event.targets.length !== 1) {
+				return false;
+			}
+			const info = get.info(event.card);
+			if (info.allowMultiple === false || info.multitarget) {
+				return false;
+			}
+			return game.hasPlayer(
+				current =>
+					!event.targets.includes(current) &&
+					lib.filter.targetEnabled2(event.card, player, current) &&
+					lib.filter.targetInRange(event.card, player, current)
+			);
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseTarget(get.prompt(event.skill), `为${get.translation(trigger.card)}增加一个额外目标`, (_card, player, target) => {
+					const { cardx, targets } = get.event();
+					if (targets.includes(target)) {
+						return false;
+					}
+					return lib.filter.targetEnabled2(cardx, player, target) && lib.filter.targetInRange(cardx, player, target);
+				})
+				.set("cardx", trigger.card)
+				.set("targets", trigger.targets)
+				.set("ai", target => get.effect(target, get.event().cardx, get.player(), get.player()))
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			trigger.targets.add(event.targets[0]);
+		},
+	},
+
+	/** 焚城：限定技，其他角色弃X张（X=装备数且至少1）或受1点火伤 */
+	sja_fencheng: {
+		audio: "xinfencheng",
+		skillAnimation: "epic",
+		animationColor: "gray",
+		enable: "phaseUse",
+		limited: true,
+		filterTarget(card, player, target) {
+			return player !== target;
+		},
+		selectTarget: -1,
+		multitarget: true,
+		multiline: true,
+		line: "fire",
+		async content(event, trigger, player) {
+			player.awakenSkill(event.name);
+			const targets = event.targets.slice().sortBySeat(player);
+			for (const target of targets) {
+				if (!target.isIn()) {
+					continue;
+				}
+				const num = Math.max(1, target.countCards("e"));
+				const res = get.damageEffect(target, player, target, "fire");
+				const result = await target
+					.chooseToDiscard(`弃置${get.cnNumber(num)}张牌，或受到1点火焰伤害`, num, "he")
+					.set("ai", card => {
+						if (get.event().res >= 0) {
+							return -1;
+						}
+						if (get.event().num > 2 && get.player().hp > 1) {
+							return -1;
+						}
+						return get.position(card) === "e" ? 10 - get.value(card) : 6 - get.value(card);
+					})
+					.set("res", res)
+					.set("num", num)
+					.forResult();
+				if (!result?.bool) {
+					await target.damage("fire");
+				}
+			}
+		},
+		ai: {
+			order: 1,
+			result: {
+				player(player) {
+					let num = 0;
+					for (const current of game.filterPlayer(c => c !== player)) {
+						const att = get.attitude(player, current);
+						const n = Math.max(1, current.countCards("e"));
+						if (att < 0) {
+							num += n;
+						} else if (att > 0) {
+							num -= n;
+						}
+					}
+					return num - 2;
+				},
+			},
+		},
+	},
+
+	/** 悲歌：有角色受杀伤害后弃牌判定 */
+	sja_beige: {
+		audio: "beige",
+		trigger: { global: "damageEnd" },
+		filter(event, player) {
+			return event.card?.name === "sha" && event.source?.isIn() && event.player?.isIn() && player.countCards("he") > 0;
+		},
+		async cost(event, trigger, player) {
+			const goon = get.attitude(player, trigger.player) > 0 && get.attitude(player, trigger.source) <= 0;
+			event.result = await player
+				.chooseToDiscard("he", get.prompt2(event.skill, trigger.player))
+				.set("ai", card => (get.event().goon ? 8 - get.value(card) : 0))
+				.set("goon", goon)
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			const result = await trigger.player.judge().forResult();
+			switch (result?.suit) {
+				case "heart":
+					await trigger.player.recover();
+					break;
+				case "diamond":
+					await trigger.player.draw(2);
+					break;
+				case "club":
+					if (trigger.source?.isIn()) {
+						await trigger.source.chooseToDiscard("he", 2, true);
+					}
+					break;
+				case "spade":
+					if (trigger.source?.isIn()) {
+						await trigger.source.turnOver();
+					}
+					break;
+			}
+		},
+		ai: { expose: 0.3 },
+	},
+
+	/** 断肠：锁定技，死亡时令伤害来源失去所有技能 */
+	sja_duanchang: {
+		audio: "duanchang",
+		trigger: { player: "die" },
+		forced: true,
+		forceDie: true,
+		skillAnimation: true,
+		animationColor: "gray",
+		filter(event) {
+			return event.source?.isIn();
+		},
+		logTarget: "source",
+		async content(event, trigger, player) {
+			trigger.source.clearSkills();
+		},
+		ai: {
+			maixie_defend: true,
+			threaten(player, target) {
+				return target.hp === 1 ? 0.2 : 1.5;
+			},
+		},
+	},
+
+	/** 巧变：弃一张手牌跳过判定/摸牌/出牌/弃牌阶段 */
+	sja_qiaobian: {
+		audio: "qiaobian",
+		trigger: {
+			player: ["phaseJudgeBefore", "phaseDrawBefore", "phaseUseBefore", "phaseDiscardBefore"],
+		},
+		filter(event, player) {
+			return player.countCards("h") > 0;
+		},
+		async cost(event, trigger, player) {
+			const names = { phaseJudge: "判定", phaseDraw: "摸牌", phaseUse: "出牌", phaseDiscard: "弃牌" };
+			let str = `弃置一张手牌并跳过${names[trigger.name]}阶段`;
+			if (trigger.name === "phaseDraw") {
+				str += "，然后可以获得至多两名角色各一张手牌";
+			}
+			if (trigger.name === "phaseUse") {
+				str += "，然后可以移动场上的一张牌";
+			}
+			let check = false;
+			switch (trigger.name) {
+				case "phaseJudge":
+					check = player.countCards("j") > 0;
+					break;
+				case "phaseDraw":
+					check = game.hasPlayer(c => c !== player && c.countCards("h") && get.attitude(player, c) < 0);
+					break;
+				case "phaseUse":
+					check = player.canMoveCard(true);
+					break;
+				case "phaseDiscard":
+					check = player.needsToDiscard();
+					break;
+			}
+			event.result = await player
+				.chooseToDiscard(get.prompt(event.skill), str, "h", lib.filter.cardDiscardable)
+				.set("ai", card => (get.event().check ? 7 - get.value(card) : -1))
+				.set("check", check)
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			trigger.cancel();
+			const names = { phaseJudge: "判定", phaseDraw: "摸牌", phaseUse: "出牌", phaseDiscard: "弃牌" };
+			game.log(player, "跳过了", `#y${names[trigger.name]}阶段`);
+			if (trigger.name === "phaseDraw") {
+				const result = await player
+					.chooseTarget([1, 2], "获得至多两名角色各一张手牌", (card, player, target) => target !== player && target.countCards("h"))
+					.set("ai", target => 1 - get.attitude(get.player(), target))
+					.forResult();
+				if (result?.bool && result.targets?.length) {
+					result.targets.sortBySeat();
+					player.line(result.targets, "green");
+					await player.gainMultiple(result.targets);
+				}
+			} else if (trigger.name === "phaseUse" && player.canMoveCard()) {
+				await player.moveCard();
+			}
+		},
+		ai: { threaten: 3 },
+	},
+
+	/** 双雄：放弃摸牌判定，本回合异色手牌当决斗并获得判定牌 */
+	sja_shuangxiong: {
+		audio: "shuangxiong",
+		group: "sja_shuangxiong_judge",
+		subSkill: {
+			judge: {
+				audio: "shuangxiong",
+				trigger: { player: "phaseDrawBegin1" },
+				filter(event) {
+					return !event.numFixed;
+				},
+				check(event, player) {
+					return player.countCards("h") > player.hp || player.countCards("h") > 3;
+				},
+				prompt2: () => "进行一次判定，本回合可以将一张与此牌颜色不同的手牌当作【决斗】使用",
+				async content(event, trigger, player) {
+					trigger.changeToZero();
+					const judge = player.judge();
+					judge.callback = async (ev, trig, p) => {
+						await p.gain(ev.card, "gain2");
+						p.addTempSkill("sja_shuangxiong_view");
+						p.markAuto("sja_shuangxiong_view", [ev.judgeResult.color]);
+					};
+					await judge;
+				},
+			},
+			view: {
+				charlotte: true,
+				onremove: true,
+				audio: "shuangxiong",
+				enable: "chooseToUse",
+				viewAs: { name: "juedou" },
+				position: "hs",
+				viewAsFilter(player) {
+					const colors = player.getStorage("sja_shuangxiong_view");
+					return colors?.length && player.hasCard(card => !colors.includes(get.color(card)), "hs");
+				},
+				filterCard(card, player) {
+					const colors = player.getStorage("sja_shuangxiong_view");
+					return colors?.length && !colors.includes(get.color(card));
+				},
+				prompt() {
+					const colors = _status.event.player.getStorage("sja_shuangxiong_view");
+					return `将一张不为${colors.map(c => get.translation(c)).join("/")}的手牌当【决斗】使用`;
+				},
+				check(card) {
+					const player = _status.event.player;
+					return player.getUseValue(get.autoViewAs({ name: "juedou" }, [card])) - player.getUseValue(card, null, true);
+				},
+				ai: { order: 7 },
+			},
+		},
+	},
+
+	/** 不屈：濒死亮牌堆顶作创；点数重复则弃此创失败，否则回至1；手牌上限=创数 */
+	sja_buqu: {
+		audio: "buqu",
+		trigger: { player: "chooseToUseBefore" },
+		forced: true,
+		filter(event, player) {
+			return event.type === "dying" && player.isDying() && event.dying === player && !event.getParent()._sja_buqu;
+		},
+		marktext: "创",
+		intro: {
+			content: "expansion",
+			markcount: "expansion",
+		},
+		onremove(player, skill) {
+			const cards = player.getExpansions(skill);
+			if (cards.length) {
+				player.loseToDiscardpile(cards);
+			}
+		},
+		mod: {
+			maxHandcardBase(player, num) {
+				const n = player.getExpansions("sja_buqu").length;
+				return n > 0 ? n : num;
+			},
+		},
+		async content(event, trigger, player) {
+			trigger.getParent()._sja_buqu = true;
+			const [card] = get.cards();
+			if (!card) {
+				return;
+			}
+			const next = player.addToExpansion(card, "gain2");
+			next.gaintag.add("sja_buqu");
+			await next;
+			const cards = player.getExpansions("sja_buqu");
+			const num = get.number(card);
+			await player.showCards(cards, "不屈");
+			if (cards.some(c => c !== card && get.number(c) === num)) {
+				await player.loseToDiscardpile(card);
+				return;
+			}
+			trigger.cancel();
+			trigger.result = { bool: true };
+			if (player.hp <= 0) {
+				await player.recover(1 - player.hp);
+			}
+		},
+		ai: {
+			save: true,
+			skillTagFilter(player, tag, target) {
+				if (player !== target) {
+					return false;
+				}
+			},
+		},
+	},
+
+	/** 奋激：因弃置失手牌后若其没手牌，可失去1体力令其摸两张 */
+	sja_fenji: {
+		audio: "fenji",
+		trigger: { global: ["loseAfter", "loseAsyncAfter"] },
+		filter(event, player) {
+			if (event.type !== "discard") {
+				return false;
+			}
+			return game.hasPlayer(current => {
+				const evt = event.getl(current);
+				return evt?.hs?.length > 0 && current.isIn() && !current.countCards("h");
+			});
+		},
+		getIndex(event) {
+			return game.filterPlayer(current => {
+				const evt = event.getl(current);
+				return evt?.hs?.length > 0 && current.isIn() && !current.countCards("h");
+			});
+		},
+		logTarget: (event, player, triggername, target) => target,
+		check(event, player, triggername, target) {
+			if (get.attitude(player, target) <= 0) {
+				return false;
+			}
+			return 2 * get.effect(target, { name: "draw" }, player, player) + get.effect(player, { name: "losehp" }, player, player) > 0;
+		},
+		async content(event, trigger, player) {
+			const target = event.targets[0];
+			await player.loseHp();
+			if (target?.isIn()) {
+				await target.draw(2);
+			}
+		},
+	},
+
+	/** 挑衅：出牌阶段限一次，令攻击范围内角色对你用杀否则弃其牌 */
+	sja_tiaoxin: {
+		audio: "tiaoxin",
+		enable: "phaseUse",
+		usable: 1,
+		filterTarget(card, player, target) {
+			return target !== player && target.inRange(player) && target.countCards("he") > 0;
+		},
+		async content(event, trigger, player) {
+			const target = event.target;
+			const result = await target
+				.chooseToUse(function (card, player, event) {
+					if (get.name(card) !== "sha") {
+						return false;
+					}
+					return lib.filter.filterCard.apply(this, arguments);
+				}, `挑衅：对${get.translation(player)}使用一张【杀】，或令其弃置你的一张牌`)
+				.set("targetRequired", true)
+				.set("complexSelect", true)
+				.set("complexTarget", true)
+				.set("filterTarget", function (card, player, target) {
+					if (target !== _status.event.sourcex && !ui.selected.targets.includes(_status.event.sourcex)) {
+						return false;
+					}
+					return lib.filter.filterTarget.apply(this, arguments);
+				})
+				.set("sourcex", player)
+				.forResult();
+			if (!result?.bool && target.countCards("he") > 0) {
+				await player.discardPlayerCard(target, "he", true);
+			}
+		},
+		ai: {
+			order: 4,
+			expose: 0.2,
+			result: {
+				target: -1,
+				player(player, target) {
+					if (!target.countCards("h")) {
+						return 0;
+					}
+					if (player.hp <= 2) {
+						return -2;
+					}
+					return -0.5;
+				},
+			},
+			threaten: 1.1,
+		},
+	},
+
+	/** 志继：觉醒技，准备阶段无手牌则摸/回、减上限、获观星 */
+	sja_zhiji: {
+		audio: "zhiji",
+		skillAnimation: true,
+		animationColor: "fire",
+		juexingji: true,
+		derivation: "sja_guanxing",
+		trigger: { player: "phaseZhunbeiBegin" },
+		forced: true,
+		filter(event, player) {
+			return player.countCards("h") === 0;
+		},
+		async content(event, trigger, player) {
+			player.awakenSkill(event.name);
+			await player.chooseDrawRecover(2, true);
+			await player.loseMaxHp();
+			await player.addSkills("sja_guanxing");
+		},
+	},
+
+	/** 无言：锁定技，你使用的锦囊与你成为锦囊目标均不造成伤害 */
+	sja_wuyan: {
+		audio: "wuyan",
+		trigger: { source: "damageBegin2", player: "damageBegin4" },
+		forced: true,
+		filter(event) {
+			return get.type(event.card, "trick") === "trick";
+		},
+		async content(event, trigger, player) {
+			trigger.cancel();
+		},
+		ai: {
+			notrick: true,
+			notricksource: true,
+			effect: {
+				target(card) {
+					if (get.type(card) === "trick" && get.tag(card, "damage")) {
+						return "zeroplayertarget";
+					}
+				},
+				player(card) {
+					if (get.type(card) === "trick" && get.tag(card, "damage")) {
+						return "zeroplayertarget";
+					}
+				},
+			},
+		},
+	},
+
+	/** 举荐：结束阶段弃非基本牌，令一名角色摸X并可回复（X=其已损失体力且至少1） */
+	sja_jujian: {
+		audio: "xinjujian",
+		trigger: { player: "phaseJieshuBegin" },
+		filter(event, player) {
+			return player.countCards("he", card => get.type(card) !== "basic") > 0;
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseCardTarget({
+					prompt: get.prompt2(event.skill),
+					filterCard(card, player) {
+						return get.type(card) !== "basic" && lib.filter.cardDiscardable(card, player);
+					},
+					position: "he",
+					filterTarget: true,
+					ai1(card) {
+						return 8 - get.value(card);
+					},
+					ai2(target) {
+						const att = get.attitude(get.player(), target);
+						const x = Math.max(1, target.getDamagedHp());
+						return att * (x + (target.isDamaged() ? 2 : 0));
+					},
+				})
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			const target = event.targets[0];
+			await player.discard(event.cards);
+			const x = Math.max(1, target.getDamagedHp());
+			await target.draw(x);
+			if (target.isDamaged()) {
+				await target.recover();
+			}
+		},
+		ai: { expose: 0.2, threaten: 1.2 },
+	},
+
+	/* ---------- 刘禅～曹洪缺技能 + 末批武将技能 ---------- */
+
+	/** 享乐：成为杀目标后，来源须弃基本牌否则杀无效 */
+	sja_xiangle: {
+		audio: "xiangle",
+		trigger: { target: "useCardToTargeted" },
+		forced: true,
+		locked: true,
+		filter(event) {
+			return event.card?.name === "sha";
+		},
+		async content(event, trigger, player) {
+			const eff = get.effect(player, trigger.card, trigger.player, trigger.player);
+			const result = await trigger.player
+				.chooseToDiscard(`享乐：弃置一张基本牌，否则【杀】对${get.translation(player)}无效`, card => get.type(card) === "basic")
+				.set("ai", card => (_status.event.eff > 0 ? 10 - get.value(card) : 0))
+				.set("eff", eff)
+				.forResult();
+			if (!result?.bool) {
+				trigger.getParent().excluded.add(player);
+			}
+		},
+		ai: {
+			effect: {
+				target(card, player, target) {
+					if (card.name === "sha" && get.attitude(player, target) < 0) {
+						const bs = player.getCards("h", { type: "basic" }).filter(c => c !== card && !card.cards?.includes(c));
+						if (!bs.length) {
+							return "zerotarget";
+						}
+					}
+				},
+			},
+		},
+	},
+
+	/** 放权：可跳过出牌阶段；回合结束弃一手牌令他人额外回合 */
+	sja_fangquan: {
+		audio: "fangquan",
+		trigger: { player: "phaseUseBefore" },
+		filter(event, player) {
+			return !player.hasSkill("sja_fangquan_turn");
+		},
+		async cost(event, trigger, player) {
+			event.result = await player.chooseBool(get.prompt2(event.skill)).forResult();
+		},
+		async content(event, trigger, player) {
+			trigger.cancel();
+			player.addTempSkill("sja_fangquan_delay");
+		},
+		subSkill: {
+			delay: {
+				trigger: { player: "phaseEnd" },
+				charlotte: true,
+				forced: true,
+				popup: false,
+				async content(event, trigger, player) {
+					const discard = await player
+						.chooseToDiscard("是否弃置一张手牌并令一名其他角色进行一个额外回合？")
+						.set("ai", card => 20 - get.value(card))
+						.forResult();
+					if (!discard?.bool) {
+						return;
+					}
+					const choose = await player
+						.chooseTarget(true, "请选择进行额外回合的目标角色", lib.filter.notMe)
+						.set("ai", target => {
+							const p = get.player();
+							if (target.hasJudge("lebu") || get.attitude(p, target) <= 0) {
+								return -1;
+							}
+							return get.threaten(target);
+						})
+						.forResult();
+					if (!choose?.bool || !choose.targets?.length) {
+						return;
+					}
+					const target = choose.targets[0];
+					player.logSkill("sja_fangquan", target);
+					target.addTempSkill("sja_fangquan_turn", { player: ["phaseAfter", "phaseCancelled"] });
+					if (typeof target.insertPhase === "function") {
+						await target.insertPhase();
+					} else {
+						target.storage.sja_fangquan_insert = true;
+					}
+				},
+			},
+			turn: {
+				charlotte: true,
+				onremove: true,
+			},
+		},
+	},
+
+	/** 若愚：主公觉醒；体力唯一最少时减上限、回满、摸2、获激将 */
+	sja_ruoyu: {
+		audio: "ruoyu",
+		skillAnimation: true,
+		animationColor: "fire",
+		juexingji: true,
+		zhuSkill: true,
+		derivation: "sja_jijiang",
+		trigger: { player: "phaseZhunbeiBegin" },
+		forced: true,
+		filter(event, player) {
+			return !game.hasPlayer(current => current !== player && current.hp <= player.hp);
+		},
+		async content(event, trigger, player) {
+			player.awakenSkill(event.name);
+			await player.loseMaxHp();
+			if (player.isDamaged()) {
+				await player.recover(player.maxHp - player.hp);
+			}
+			await player.draw(2);
+			await player.addSkills("sja_jijiang");
+		},
+	},
+
+	/** 激将：需要杀时令其他蜀势力替你出杀 */
+	sja_jijiang: {
+		audio: "jijiang1",
+		zhuSkill: true,
+		trigger: { player: ["chooseToRespondBefore", "chooseToUseBefore"] },
+		filter(event, player) {
+			if (event.responded || player.storage.sja_jijianging) {
+				return false;
+			}
+			if (!event.filterCard({ name: "sha", isCard: true }, player, event)) {
+				return false;
+			}
+			return game.hasPlayer(current => current !== player && current.group === "shu");
+		},
+		check(event, player) {
+			return true;
+		},
+		async content(event, trigger, player) {
+			let current = player.next;
+			while (current !== player) {
+				if (current.group === "shu") {
+					player.storage.sja_jijianging = true;
+					const next = current.chooseToRespond({
+						prompt: `是否替${get.translation(player)}打出一张杀？`,
+						filterCard: get.filter({ name: "sha" }),
+						ai() {
+							const ev = get.event();
+							return get.attitude(ev.player, ev.source) - 2;
+						},
+					});
+					next.set("skillwarn", `替${get.translation(player)}打出一张杀`);
+					next.autochoose = lib.filter.autoRespondSha;
+					next.set("source", player);
+					const bool = !!(await next.forResult()).bool;
+					player.storage.sja_jijianging = false;
+					if (bool) {
+						trigger.result = { bool: true, card: { name: "sha", isCard: true } };
+						trigger.responded = true;
+						trigger.animate = false;
+						return;
+					}
+				}
+				current = current.next;
+			}
+		},
+		ai: {
+			respondSha: true,
+			skillTagFilter(player) {
+				if (player.storage.sja_jijianging) {
+					return false;
+				}
+				return game.hasPlayer(current => current !== player && current.group === "shu");
+			},
+		},
+	},
+
+	/** 恩怨：受伤1点来源交♥手牌或失去1体力；回复时可令另一名角色摸1 */
+	sja_enyuan: {
+		audio: "enyuan",
+		group: ["sja_enyuan_damage", "sja_enyuan_recover"],
+		subSkill: {
+			damage: {
+				audio: "enyuan",
+				trigger: { player: "damageEnd" },
+				forced: true,
+				filter(event, player) {
+					return event.source?.isIn() && event.source !== player && event.num > 0;
+				},
+				logTarget: "source",
+				getIndex: event => event.num,
+				async content(event, trigger, player) {
+					const result = await trigger.source
+						.chooseToGive(`恩怨：交给${get.translation(player)}一张红桃手牌，或失去1点体力`, card => get.suit(card) === "heart", "h", player)
+						.set("ai", card => {
+							const { player: p } = get.event();
+							if (get.effect(p, { name: "losehp" }, p, p) >= 0) {
+								return 0;
+							}
+							return 7 - get.value(card);
+						})
+						.forResult();
+					if (!result?.bool) {
+						await trigger.source.loseHp();
+					}
+				},
+			},
+			recover: {
+				audio: "enyuan",
+				trigger: { player: "recoverEnd" },
+				filter(event, player) {
+					return event.num > 0 && game.hasPlayer(current => current !== player);
+				},
+				getIndex: event => event.num,
+				async cost(event, trigger, player) {
+					event.result = await player
+						.chooseTarget(get.prompt2("sja_enyuan"), lib.filter.notMe)
+						.set("ai", target => get.attitude(get.player(), target))
+						.forResult();
+				},
+				async content(event, trigger, player) {
+					await event.targets[0].draw();
+				},
+			},
+		},
+	},
+
+	/** 眩惑：出牌阶段限一次，交一张牌；其须对你攻击范围内角色用杀，否则交给你两张牌 */
+	sja_xuanhuo: {
+		audio: "xuanhuo",
+		enable: "phaseUse",
+		usable: 1,
+		filter(event, player) {
+			return player.countCards("he") > 0 && game.hasPlayer(current => current !== player);
+		},
+		filterCard: true,
+		position: "he",
+		filterTarget: lib.filter.notMe,
+		discard: false,
+		lose: false,
+		delay: false,
+		check(card) {
+			return 6 - get.value(card);
+		},
+		async content(event, trigger, player) {
+			const target = event.target;
+			await player.give(event.cards, target);
+			const shaTargets = game.filterPlayer(current => current !== target && player.inRange(current) && target.canUse({ name: "sha", isCard: true }, current, false));
+			let used = false;
+			if (shaTargets.length) {
+				const choose =
+					shaTargets.length === 1
+						? { bool: true, targets: shaTargets }
+						: await player
+								.chooseTarget(`选择${get.translation(target)}使用【杀】的目标`, true, (card, p, t) => _status.event.list.includes(t))
+								.set("list", shaTargets)
+								.set("ai", t => -get.attitude(get.player(), t))
+								.forResult();
+				if (choose?.bool && choose.targets?.length) {
+					const aim = choose.targets[0];
+					player.line(aim);
+					const result = await target
+						.chooseToUse(`对${get.translation(aim)}使用一张【杀】，或交给${get.translation(player)}两张牌`, card => get.name(card) === "sha", (card, p, t) => t === aim)
+						.set("targetRequired", true)
+						.set("complexSelect", true)
+						.set("addCount", false)
+						.forResult();
+					used = !!result?.bool;
+				}
+			}
+			if (!used && target.countCards("he") > 0) {
+				await player.gainPlayerCard(target, "he", true, Math.min(2, target.countCards("he")));
+			}
+		},
+		ai: {
+			order: 7,
+			result: {
+				target: -0.5,
+				player: 0.5,
+			},
+		},
+	},
+
+	/** 父魂：两张手牌当杀；以此造成伤害后本回合获武圣+咆哮 */
+	sja_fuhun: {
+		audio: "fuhun",
+		enable: ["chooseToUse", "chooseToRespond"],
+		filterCard: true,
+		selectCard: 2,
+		position: "hs",
+		viewAs: { name: "sha" },
+		prompt: "将两张手牌当【杀】使用或打出",
+		viewAsFilter(player) {
+			return player.countCards("hs") > 1;
+		},
+		check(card) {
+			return 6 - get.useful(card);
+		},
+		ai: {
+			respondSha: true,
+			skillTagFilter(player) {
+				if (player.countCards("hs") < 2) {
+					return false;
+				}
+			},
+			order: 4,
+		},
+		group: "sja_fuhun_effect",
+		subSkill: {
+			effect: {
+				audio: "fuhun",
+				trigger: { source: "damageSource" },
+				forced: true,
+				filter(event, player) {
+					if (!player.isPhaseUsing()) {
+						return false;
+					}
+					return event.getParent()?.skill === "sja_fuhun";
+				},
+				async content(event, trigger, player) {
+					player.addTempSkill("sja_wusheng");
+					player.addTempSkill("sja_paoxiao");
+				},
+			},
+		},
+	},
+
+	/** 龙吟：出牌阶段有人用杀时可弃1令不计次数；红色摸1 */
+	sja_longyin: {
+		audio: "longyin",
+		trigger: { global: "useCard" },
+		filter(event, player) {
+			return event.card?.name === "sha" && player.countCards("he") > 0 && event.player.isPhaseUsing();
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseToDiscard(
+					get.prompt("sja_longyin"),
+					`弃置一张牌${get.color(trigger.card) === "red" ? "并摸一张牌" : ""}，令${get.translation(trigger.player)}本次使用的【杀】不计入次数`,
+					"he"
+				)
+				.set("ai", card => {
+					if (get.attitude(get.player(), get.event().targetx) > 0) {
+						return 6 - get.value(card);
+					}
+					return 0;
+				})
+				.set("targetx", trigger.player)
+				.set("chooseonly", true)
+				.forResult();
+		},
+		logTarget: "player",
+		async content(event, trigger, player) {
+			await player.discard(event.cards);
+			if (trigger.addCount !== false) {
+				trigger.addCount = false;
+				const stat = trigger.player.getStat().card;
+				if (typeof stat.sha === "number") {
+					stat.sha--;
+				}
+			}
+			if (get.color(trigger.card) === "red") {
+				await player.draw();
+			}
+		},
+	},
+
+	/** 巧说：出牌阶段开始拼点；赢下一张基本/锦囊可增减目标；没赢本回合不能用锦囊 */
+	sja_qiaoshui: {
+		audio: "qiaoshui",
+		trigger: { player: "phaseUseBegin" },
+		filter(event, player) {
+			return player.countCards("h") > 0;
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseTarget(get.prompt2(event.skill), (card, p, target) => p.canCompare(target))
+				.set("ai", target => -get.attitude(get.player(), target) / Math.max(1, target.countCards("h")))
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			const { bool } = await player.chooseToCompare(event.targets[0]).forResult();
+			player.addTempSkill(bool ? "sja_qiaoshui_win" : "sja_qiaoshui_lose");
+		},
+		subSkill: {
+			lose: {
+				charlotte: true,
+				mod: {
+					cardEnabled(card) {
+						if (get.type(card, "trick") === "trick") {
+							return false;
+						}
+					},
+				},
+			},
+			win: {
+				audio: "qiaoshui",
+				trigger: { player: "useCard2" },
+				charlotte: true,
+				filter(event) {
+					const type = get.type(event.card);
+					return type === "basic" || type === "trick";
+				},
+				async content(event, trigger, player) {
+					player.removeSkill("sja_qiaoshui_win");
+					const info = get.info(trigger.card);
+					let canAdd = false;
+					let canRemove = false;
+					if (trigger.targets && !info?.multitarget) {
+						canAdd = game.hasPlayer(
+							target => lib.filter.targetEnabled2(trigger.card, player, target) && !trigger.targets.includes(target)
+						);
+						canRemove = trigger.targets.length > 1;
+					}
+					if (!canAdd && !canRemove) {
+						return;
+					}
+					let choice = null;
+					if (canAdd && canRemove) {
+						const ctrl = await player
+							.chooseControlList([`为${get.translation(trigger.card)}增加一个目标`, `为${get.translation(trigger.card)}减少一个目标`], true)
+							.set("ai", () => 0)
+							.forResult();
+						if (ctrl?.control === "cancel2") {
+							return;
+						}
+						choice = ctrl.index;
+					} else {
+						choice = canAdd ? 0 : 1;
+					}
+					if (choice === 0) {
+						const result = await player
+							.chooseTarget(`为${get.translation(trigger.card)}额外指定一名目标`, (card, p, target) => {
+								return !get.event().targets.includes(target) && lib.filter.targetEnabled2(get.event().card, p, target);
+							})
+							.set("targets", trigger.targets)
+							.set("card", trigger.card)
+							.set("ai", target => get.effect(target, get.event().getTrigger().card, get.player(), get.player()))
+							.forResult();
+						if (result?.bool && result.targets?.length) {
+							trigger.targets.add(result.targets[0]);
+						}
+					} else {
+						const result = await player
+							.chooseTarget(`减少一名${get.translation(trigger.card)}的目标`, (card, p, target) => get.event().targets.includes(target), true)
+							.set("targets", trigger.targets)
+							.set("ai", target => -get.effect(target, get.event().getTrigger().card, get.event().getTrigger().player, get.player()))
+							.forResult();
+						if (result?.bool && result.targets?.length) {
+							trigger.targets.remove(result.targets[0]);
+						}
+					}
+				},
+			},
+		},
+	},
+
+	/** 纵玄：弃置入弃牌堆的牌可置于牌堆顶 */
+	sja_zongxuan: {
+		audio: "zongxuan",
+		trigger: { player: "loseAfter", global: "loseAsyncAfter" },
+		filter(event, player) {
+			if (event.type !== "discard" || event.getlx === false) {
+				return false;
+			}
+			const evt = event.getl(player);
+			return evt?.cards2?.some(card => get.position(card) === "d");
+		},
+		async content(event, trigger, player) {
+			const cards = trigger.getl(player).cards2.filter(card => get.position(card, true) === "d");
+			if (!cards.length) {
+				return;
+			}
+			const result = await player
+				.chooseToMove("纵玄：将任意张牌置于牌堆顶", true)
+				.set("list", [["本次弃置的牌", cards], ["牌堆顶"]])
+				.set("filterOk", moved => moved[1].length > 0)
+				.set("processAI", list => {
+					const cs = list[0][1].slice().sort((a, b) => get.value(b) - get.value(a));
+					return [cs.slice(1), cs.slice(0, 1)];
+				})
+				.forResult();
+			if (result?.bool && result.moved?.[1]?.length) {
+				const top = result.moved[1].slice().reverse();
+				game.log(player, "将", top, "置于牌堆顶");
+				await game.cardsGotoPile(top, "insert");
+			}
+		},
+	},
+
+	/** 忠勇：杀结算后可将此杀交给非目标的其他角色 */
+	sja_zhongyong: {
+		audio: "zhongyong",
+		trigger: { player: "useCardAfter" },
+		filter(event, player) {
+			return event.card?.name === "sha" && event.cards?.filterInD().length > 0;
+		},
+		async cost(event, trigger, player) {
+			const cards = trigger.cards.filterInD();
+			event.result = await player
+				.chooseTarget(get.prompt2(event.skill), (card, p, target) => target !== p && !trigger.targets.includes(target))
+				.set("ai", target => get.attitude(get.player(), target))
+				.forResult();
+			if (event.result?.bool) {
+				event.result.cost_data = { cards };
+			}
+		},
+		async content(event, trigger, player) {
+			const cards = event.cost_data?.cards || trigger.cards.filterInD();
+			await event.targets[0].gain(cards, "gain2");
+		},
+	},
+
+	/** 督粮：获其一张手牌；令其观顶2获基本，或其下摸牌+1 */
+	sja_duliang: {
+		audio: "duliang",
+		enable: "phaseUse",
+		usable: 1,
+		filterTarget(card, player, target) {
+			return player !== target && target.countCards("h") > 0;
+		},
+		async content(event, trigger, player) {
+			const target = event.target;
+			await player.gainPlayerCard(target, "h", true);
+			const name = get.translation(target);
+			const result = await player
+				.chooseControl()
+				.set("choiceList", [`令${name}观看牌堆顶的两张牌，然后获得其中的基本牌`, `令${name}于下个摸牌阶段额外摸一张牌`])
+				.set("prompt", "督粮")
+				.set("ai", () => (Math.random() < 0.5 ? "选项一" : "选项二"))
+				.forResult();
+			if (result.control === "选项一") {
+				const cards = get.cards(2);
+				await target.viewCards("督粮", cards);
+				const basics = cards.filter(c => get.type(c) === "basic");
+				const rest = cards.filter(c => get.type(c) !== "basic");
+				while (rest.length) {
+					ui.cardPile.insertBefore(rest.pop(), ui.cardPile.firstChild);
+				}
+				if (basics.length) {
+					await target.gain(basics, "draw");
+				}
+				game.updateRoundNumber();
+			} else {
+				target.addSkill("sja_duliang_buff");
+				target.addMark("sja_duliang_buff", 1, false);
+			}
+		},
+		ai: {
+			order: 4,
+			result: { target: -1, player: 0.1 },
+		},
+		subSkill: {
+			buff: {
+				trigger: { player: "phaseDrawBegin" },
+				charlotte: true,
+				forced: true,
+				popup: false,
+				onremove: true,
+				mark: true,
+				intro: { content: "下个摸牌阶段额外摸#张牌" },
+				async content(event, trigger, player) {
+					trigger.num += player.countMark("sja_duliang_buff") || 1;
+					player.removeSkill("sja_duliang_buff");
+				},
+			},
+		},
+	},
+
+	/** 腹鳞：本回合获得的牌不计入手牌上限 */
+	sja_fulin: {
+		audio: "fulin",
+		forced: true,
+		locked: true,
+		trigger: { player: "phaseDiscardBegin" },
+		async content(event, trigger, player) {
+			player.addTempSkill("sja_fulin_ignore", "phaseDiscardAfter");
+		},
+		group: ["sja_fulin_count", "sja_fulin_reset"],
+		subSkill: {
+			count: {
+				trigger: { player: "gainBegin" },
+				silent: true,
+				forced: true,
+				filter(event, player) {
+					return _status.currentPhase === player;
+				},
+				async content(event, trigger, player) {
+					trigger.gaintag.add("sja_fulin");
+				},
+			},
+			reset: {
+				trigger: { player: ["phaseBefore", "phaseAfter"] },
+				silent: true,
+				async content(event, trigger, player) {
+					player.removeGaintag("sja_fulin");
+				},
+			},
+			ignore: {
+				charlotte: true,
+				mod: {
+					ignoredHandcard(card) {
+						if (card.hasGaintag("sja_fulin")) {
+							return true;
+						}
+					},
+					cardDiscardable(card, player, name) {
+						if (name === "phaseDiscard" && card.hasGaintag("sja_fulin")) {
+							return false;
+						}
+					},
+				},
+			},
+		},
+		onremove(player) {
+			player.removeGaintag("sja_fulin");
+		},
+	},
+
+	/** 骁果：其他角色结束阶段弃基本，其弃装备或受你1点伤害 */
+	sja_xiaoguo: {
+		audio: "xiaoguo",
+		trigger: { global: "phaseJieshuBegin" },
+		filter(event, player) {
+			return event.player.isIn() && event.player !== player && player.countCards("h", { type: "basic" }) > 0;
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseToDiscard(get.prompt2(event.skill, trigger.player), card => get.type(card) === "basic")
+				.set("ai", card => {
+					const eff = get.damageEffect(get.event().targetx, get.player(), get.player());
+					return eff > 0 ? 6 - get.value(card) : 0;
+				})
+				.set("targetx", trigger.player)
+				.set("logSkill", ["sja_xiaoguo", trigger.player])
+				.forResult();
+		},
+		logTarget: "player",
+		async content(event, trigger, player) {
+			const result = await trigger.player
+				.chooseToDiscard("he", `弃置一张装备牌，或受到${get.translation(player)}造成的1点伤害`, { type: "equip" })
+				.set("ai", card => {
+					if (get.event().damage > 0) {
+						return 0;
+					}
+					return -get.event().damage - get.value(card);
+				})
+				.set("damage", get.damageEffect(trigger.player, player, trigger.player))
+				.forResult();
+			if (!result?.bool) {
+				await trigger.player.damage(player);
+			}
+		},
+	},
+
+	/** 恂恂：摸牌阶段可观顶4，2顶2底 */
+	sja_xunxun: {
+		audio: "xunxun",
+		trigger: { player: "phaseDrawBegin1" },
+		frequent: true,
+		async content(event, trigger, player) {
+			const cards = get.cards(4, true);
+			await game.cardsGotoOrdering(cards);
+			const result = await player
+				.chooseToMove("恂恂：将两张牌置于牌堆顶", true)
+				.set("list", [["牌堆顶", cards], ["牌堆底"]])
+				.set("filterMove", (from, to, moved) => !(to === 1 && moved[1].length >= 2))
+				.set("filterOk", moved => moved[1].length === 2)
+				.set("processAI", list => {
+					const cs = list[0][1].slice().sort((a, b) => get.value(b) - get.value(a));
+					return [cs.slice(0, 2), cs.slice(2)];
+				})
+				.forResult();
+			const top = result.moved[0];
+			const bottom = result.moved[1];
+			top.reverse();
+			await game.cardsGotoPile(top.concat(bottom), ["top_cards", top], (ev, card) => (ev.top_cards.includes(card) ? ui.cardPile.firstChild : null));
+		},
+	},
+
+	/** 忘隙：造成/受到1点伤害后可与对方各摸1 */
+	sja_wangxi: {
+		audio: "wangxi",
+		trigger: { player: "damageEnd", source: "damageSource" },
+		getIndex: event => event.num,
+		filter(event) {
+			return event.num && event.source?.isIn() && event.player?.isIn() && event.source !== event.player;
+		},
+		check(event, player) {
+			const other = event.player === player ? event.source : event.player;
+			return get.attitude(player, other) > -3;
+		},
+		logTarget(event, player) {
+			return event.player === player ? event.source : event.player;
+		},
+		async content(event, trigger, player) {
+			await game.asyncDraw([trigger.player, trigger.source].sortBySeat());
+		},
+	},
+
+	/** 援护：结束阶段将装备置入空栏；武器摸1；防具其回复；坐骑弃其判定区一张 */
+	sja_yuanhu: {
+		audio: "yuanhu",
+		trigger: { player: "phaseJieshuBegin" },
+		filter(event, player) {
+			return player.countCards("h", { type: "equip" }) > 0;
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseCardTarget({
+					filterCard(card) {
+						return get.type(card) === "equip";
+					},
+					position: "h",
+					filterTarget(card, p, target) {
+						return target.canEquip(card) && !target.getEquips(get.subtype(card)).length;
+					},
+					ai1(card) {
+						return 6 - get.value(card);
+					},
+					ai2(target) {
+						return get.attitude(get.player(), target) - 2;
+					},
+					prompt: get.prompt2(event.skill),
+				})
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			const target = event.targets[0];
+			const card = event.cards[0];
+			await target.equip(card);
+			if (target !== player) {
+				player.$give(card, target, false);
+			}
+			const subtype = get.subtype(card);
+			if (subtype === "equip1") {
+				await player.draw();
+			} else if (subtype === "equip2") {
+				if (target.isDamaged()) {
+					await target.recover();
+				}
+			} else if (subtype === "equip3" || subtype === "equip4" || subtype === "equip6") {
+				if (target.countCards("j") > 0) {
+					await player.discardPlayerCard(target, "j", true);
+				}
+			}
+		},
+	},
+
+	/** 毅重：防具栏空时黑色杀无效 */
+	sja_yizhong: {
+		audio: "yizhong",
+		trigger: { target: "shaBefore" },
+		forced: true,
+		locked: true,
+		filter(event, player) {
+			return player.hasEmptySlot(2) && event.card?.name === "sha" && get.color(event.card) === "black";
+		},
+		async content(event, trigger, player) {
+			trigger.cancel();
+		},
+		ai: {
+			effect: {
+				target(card, player, target) {
+					if (card.name === "sha" && get.color(card) === "black" && target.hasEmptySlot?.(2)) {
+						return "zeroplayertarget";
+					}
+				},
+			},
+		},
+	},
+
+	/** 节钺：结束阶段弃牌令其交“节”或你弃其牌；有节可将红/黑手牌当闪/无懈；准备阶段获节 */
+	sja_jieyue: {
+		audio: "jieyue",
+		trigger: { player: "phaseJieshuBegin" },
+		marktext: "节",
+		intro: { content: "expansion", markcount: "expansion" },
+		onremove(player, skill) {
+			const cards = player.getExpansions(skill);
+			if (cards.length) {
+				player.loseToDiscardpile(cards);
+			}
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseCardTarget({
+					filterTarget(card, p, target) {
+						return target !== p && target.countCards("he") > 0;
+					},
+					filterCard: lib.filter.cardDiscardable,
+					ai1(card) {
+						return 7 - get.useful(card);
+					},
+					ai2(target) {
+						return 1 - get.attitude(get.player(), target);
+					},
+					prompt: get.prompt2(event.skill),
+				})
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			await player.discard(event.cards);
+			const target = event.targets[0];
+			const result = await target
+				.chooseCard(`将一张牌置于${get.translation(player)}的武将牌上称为“节”，或令其弃置你的一张牌`, "he")
+				.set("ai", card => (card.name === "du" ? 20 : 2 - get.value(card)))
+				.forResult();
+			if (result?.bool && result.cards?.length) {
+				const next = player.addToExpansion(result.cards, target, "give");
+				next.gaintag.add("sja_jieyue");
+				await next;
+			} else if (target.countCards("he")) {
+				await player.discardPlayerCard(target, "he", true);
+			}
+		},
+		group: ["sja_jieyue_shan", "sja_jieyue_wuxie", "sja_jieyue_gain"],
+		subSkill: {
+			shan: {
+				audio: "jieyue",
+				enable: ["chooseToRespond", "chooseToUse"],
+				filterCard(card) {
+					return get.color(card) === "red";
+				},
+				position: "hs",
+				viewAs: { name: "shan" },
+				viewAsFilter(player) {
+					return player.countExpansions("sja_jieyue") > 0 && player.countCards("hs", { color: "red" }) > 0;
+				},
+				prompt: "将一张红色手牌当【闪】使用或打出",
+				check: () => 1,
+				ai: { respondShan: true },
+			},
+			wuxie: {
+				audio: "jieyue",
+				enable: "chooseToUse",
+				filterCard(card) {
+					return get.color(card) === "black";
+				},
+				position: "hs",
+				viewAs: { name: "wuxie" },
+				viewAsFilter(player) {
+					return player.countExpansions("sja_jieyue") > 0 && player.countCards("hs", { color: "black" }) > 0;
+				},
+				prompt: "将一张黑色手牌当【无懈可击】使用",
+				check(card) {
+					return 8 - get.value(card);
+				},
+			},
+			gain: {
+				audio: "jieyue",
+				trigger: { player: "phaseZhunbeiBegin" },
+				forced: true,
+				filter(event, player) {
+					return player.getExpansions("sja_jieyue").length > 0;
+				},
+				async content(event, trigger, player) {
+					await player.gain(player.getExpansions("sja_jieyue"), "gain2");
+				},
+			},
+		},
+	},
+
+	/** 将驰：摸牌时可多摸不能出杀，或少摸杀无限距且+1次 */
+	sja_jiangchi: {
+		audio: "jiangchi",
+		trigger: { player: "phaseDrawBegin2" },
+		filter(event) {
+			return !event.numFixed;
+		},
+		async cost(event, trigger, player) {
+			const result = await player
+				.chooseControl(["多摸一张", "少摸一张", "cancel2"])
+				.set("prompt", get.prompt2(event.skill))
+				.set("ai", () => {
+					const p = get.player();
+					if (p.countCards("h", "sha") > 1) {
+						return "少摸一张";
+					}
+					if (p.hp > p.countCards("h") + 1) {
+						return "多摸一张";
+					}
+					return "cancel2";
+				})
+				.forResult();
+			event.result = { bool: result.control !== "cancel2", cost_data: { control: result.control } };
+		},
+		async content(event, trigger, player) {
+			if (event.cost_data.control === "少摸一张") {
+				trigger.num--;
+				player.addTempSkill("sja_jiangchi_less", "phaseUseEnd");
+			} else {
+				trigger.num++;
+				player.addTempSkill("sja_jiangchi_more", "phaseUseEnd");
+			}
+		},
+		subSkill: {
+			less: {
+				charlotte: true,
+				mod: {
+					targetInRange(card) {
+						if (card.name === "sha") {
+							return true;
+						}
+					},
+					cardUsable(card, player, num) {
+						if (card.name === "sha") {
+							return num + 1;
+						}
+					},
+				},
+			},
+			more: {
+				charlotte: true,
+				mod: {
+					cardEnabled2(card) {
+						if (get.name(card) === "sha") {
+							return false;
+						}
+					},
+				},
+			},
+		},
+	},
+
+	/** 慷忾：距离1内角色成为杀目标后摸1，可交牌展示；装备则其可使用 */
+	sja_kaikang: {
+		audio: "kaikang",
+		trigger: { global: "useCardToTargeted" },
+		filter(event, player) {
+			return event.card?.name === "sha" && get.distance(player, event.target) <= 1 && event.target.isIn();
+		},
+		check(event, player) {
+			return get.attitude(player, event.target) >= 0;
+		},
+		logTarget: "target",
+		async content(event, trigger, player) {
+			await player.draw();
+			if (trigger.target === player || !player.countCards("he")) {
+				return;
+			}
+			const result = await player
+				.chooseCard("he", `交给${get.translation(trigger.target)}一张牌`)
+				.set("ai", card => (get.type(card) === "equip" ? 0.5 : get.name(card) === "shan" ? 1 : 0))
+				.forResult();
+			if (!result?.bool || !result.cards?.length) {
+				return;
+			}
+			const card = result.cards[0];
+			await player.give(result.cards, trigger.target, "give");
+			await game.delay();
+			if (trigger.target.getCards("h").includes(card) && get.type(card) === "equip") {
+				await trigger.target.chooseUseTarget(card);
+			}
+		},
+	},
+
+	/** 庸肆：摸牌多摸势力数；弃牌阶段弃势力数张 */
+	sja_yongsi: {
+		audio: "yongsi",
+		locked: true,
+		group: ["sja_yongsi_draw", "sja_yongsi_discard"],
+		subSkill: {
+			draw: {
+				audio: "yongsi",
+				trigger: { player: "phaseDrawBegin2" },
+				forced: true,
+				filter(event) {
+					return !event.numFixed;
+				},
+				async content(event, trigger, player) {
+					trigger.num += game.countGroup();
+				},
+			},
+			discard: {
+				audio: "yongsi",
+				trigger: { player: "phaseDiscardBegin" },
+				forced: true,
+				async content(event, trigger, player) {
+					const num = game.countGroup();
+					if (num > 0 && player.countCards("he") > 0) {
+						await player.chooseToDiscard(Math.min(num, player.countCards("he")), "he", true);
+					}
+				},
+			},
+		},
+	},
+
+	/** 伪帝：出牌阶段限一次，获得其他群势力一张装备区的牌 */
+	sja_weidi: {
+		audio: "weidi",
+		enable: "phaseUse",
+		usable: 1,
+		filter(event, player) {
+			return game.hasPlayer(current => current !== player && current.group === "qun" && current.countCards("e") > 0);
+		},
+		filterTarget(card, player, target) {
+			return target !== player && target.group === "qun" && target.countCards("e") > 0;
+		},
+		async content(event, trigger, player) {
+			await player.gainPlayerCard(event.target, "e", true);
+		},
+		ai: {
+			order: 8,
+			result: { target: -1, player: 1 },
+		},
+	},
+
+	/** 先辅：游戏开始选一名其他角色，其受伤/回复时你同等受伤/回复 */
+	sja_xianfu: {
+		audio: "xianfu",
+		locked: true,
+		trigger: { global: "phaseBefore", player: "enterGame" },
+		filter(event, player) {
+			return game.hasPlayer(current => current !== player) && (event.name !== "phase" || game.phaseNumber === 0);
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseTarget("请选择【先辅】的目标", true, lib.filter.notMe)
+				.set("ai", target => get.attitude(get.player(), target) + 1)
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			const target = event.targets[0];
+			player.storage.sja_xianfu = target;
+			player.markSkill("sja_xianfu");
+			player.addSkill("sja_xianfu_effect");
+			target.markSkillCharacter("sja_xianfu", player, "先辅", "当你受到伤害/回复体力后，先辅者受到等量伤害/回复等量体力");
+		},
+		intro: {
+			content: "先辅目标：$",
+		},
+		subSkill: {
+			effect: {
+				audio: "xianfu",
+				charlotte: true,
+				trigger: { global: ["damageEnd", "recoverEnd"] },
+				forced: true,
+				filter(event, player) {
+					if (event.player !== player.storage.sja_xianfu || event.num <= 0 || event.player.isDead()) {
+						return false;
+					}
+					if (event.name === "damage") {
+						return true;
+					}
+					return player.isDamaged();
+				},
+				logTarget: "player",
+				async content(event, trigger, player) {
+					if (trigger.name === "damage") {
+						await player.damage(trigger.num, "nosource");
+					} else {
+						await player.recover(trigger.num);
+					}
+				},
+				onremove(player) {
+					const target = player.storage.sja_xianfu;
+					if (target) {
+						target.unmarkSkill("sja_xianfu");
+					}
+					delete player.storage.sja_xianfu;
+				},
+			},
+		},
+	},
+
+	/** 筹策：受伤1点判定；黑弃区域牌；红令一名角色摸1（先辅目标摸2） */
+	sja_chouce: {
+		audio: "chouce",
+		trigger: { player: "damageEnd" },
+		getIndex: event => event.num,
+		filter(event) {
+			return event.num > 0;
+		},
+		async content(event, trigger, player) {
+			const result = await player.judge().forResult();
+			const color = result?.color;
+			if (color === "black") {
+				if (!game.hasPlayer(current => current.countDiscardableCards(player, "hej"))) {
+					return;
+				}
+				const choose = await player
+					.chooseTarget("弃置一名角色区域内的一张牌", (card, p, target) => target.countDiscardableCards(p, "hej"), true)
+					.set("ai", target => -get.attitude(get.player(), target))
+					.forResult();
+				if (choose?.bool && choose.targets?.length) {
+					await player.discardPlayerCard(choose.targets[0], "hej", true);
+				}
+			} else if (color === "red") {
+				const next = player.chooseTarget("令一名角色摸一张牌");
+				if (player.storage.sja_xianfu) {
+					next.set("prompt2", `（若目标为${get.translation(player.storage.sja_xianfu)}则改为摸两张牌）`);
+				}
+				next.set("ai", target => {
+					const p = get.player();
+					let att = get.attitude(p, target);
+					if (p.storage.sja_xianfu === target) {
+						att *= 2;
+					}
+					return att;
+				});
+				const choose = await next.forResult();
+				if (choose?.bool && choose.targets?.length) {
+					const target = choose.targets[0];
+					await target.draw(player.storage.sja_xianfu === target ? 2 : 1);
+				}
+			}
+		},
+	},
+
+	/** 直谏：出牌阶段将装备置入其他角色装备区并摸1 */
+	sja_zhijian: {
+		audio: "zhijian",
+		enable: "phaseUse",
+		filter(event, player) {
+			return player.countCards("h", { type: "equip" }) > 0;
+		},
+		filterCard(card) {
+			return get.type(card) === "equip";
+		},
+		filterTarget(card, player, target) {
+			return player !== target && target.canEquip(card);
+		},
+		discard: false,
+		lose: false,
+		prepare(cards, player, targets) {
+			player.$give(cards, targets[0], false);
+		},
+		check(card) {
+			return 6 - get.value(card);
+		},
+		async content(event, trigger, player) {
+			await event.target.equip(event.cards[0]);
+			await player.draw();
+		},
+		ai: {
+			order: 10,
+			result: {
+				target(player, target) {
+					const card = ui.selected.cards[0];
+					return card ? get.effect(target, card, target, target) : 0;
+				},
+			},
+		},
+	},
+
+	/** 固政：其他角色弃牌阶段结束可令其收回一张，你获得其余 */
+	sja_guzheng: {
+		audio: "guzheng",
+		trigger: { global: "phaseDiscardAfter" },
+		filter(event, player) {
+			if (event.player === player || !event.player.isIn()) {
+				return false;
+			}
+			return event.player.getHistory("lose", evt => evt.type === "discard" && evt.getParent("phaseDiscard") === event && evt.hs?.someInD?.("d")).length > 0;
+		},
+		async cost(event, trigger, player) {
+			const cards = [];
+			const cards2 = [];
+			const target = trigger.player;
+			game.getGlobalHistory("cardMove", evt => {
+				if (evt.name === "cardsDiscard" && evt.getParent("phaseDiscard") === trigger) {
+					const moves = evt.cards.filterInD("d");
+					cards.addArray(moves);
+					cards2.removeArray(moves);
+				}
+				if (evt.name === "lose") {
+					if (evt.type !== "discard" || evt.position !== ui.discardPile || evt.getParent("phaseDiscard") !== trigger) {
+						return;
+					}
+					const moves = evt.cards.filterInD("d");
+					cards.addArray(moves);
+					if (evt.player === target) {
+						cards2.addArray(moves);
+					} else {
+						cards2.removeArray(moves);
+					}
+				}
+			});
+			if (!cards2.length) {
+				return;
+			}
+			if (cards.length === 1) {
+				event.result = await player
+					.chooseBool()
+					.set("createDialog", [get.prompt(event.skill, target), cards])
+					.set("ai", () => get.attitude(get.player(), get.event().targetx) > 0)
+					.set("targetx", target)
+					.forResult();
+				event.result.cost_data = { cards, give: cards[0] };
+			} else {
+				event.result = await player
+					.chooseButton([get.prompt(event.skill, target), cards], true)
+					.set("ai", button => get.value(button.link))
+					.forResult();
+				if (event.result?.bool) {
+					event.result.cost_data = { cards, give: event.result.links[0] };
+				}
+			}
+		},
+		logTarget: "player",
+		async content(event, trigger, player) {
+			const { cards, give } = event.cost_data;
+			await trigger.player.gain(give, "gain2");
+			const rest = cards.filter(c => c !== give && get.position(c, true) === "d");
+			if (rest.length) {
+				const take = await player.chooseBool(`是否获得剩余的${get.translation(rest)}？`).set("ai", () => true).forResult();
+				if (take?.bool) {
+					await player.gain(rest, "gain2");
+				}
+			}
+		},
+	},
+
+	/** 尚义：观看并弃置其一张黑色手牌 */
+	sja_shangyi: {
+		audio: "shangyi",
+		enable: "phaseUse",
+		usable: 1,
+		filterTarget(card, player, target) {
+			return player !== target && target.countCards("h") > 0;
+		},
+		async content(event, trigger, player) {
+			const result = await player
+				.chooseCardButton(event.target, event.target.getCards("h"))
+				.set("filterButton", button => get.color(button.link) === "black")
+				.forResult();
+			if (result?.bool && result.links?.length) {
+				await event.target.discard(result.links[0]);
+			}
+		},
+		ai: {
+			order: 11,
+			result: { target: (p, t) => -t.countCards("h") },
+		},
+	},
+
+	/** 鸟翔：锁定技，杀需额外一张闪 */
+	sja_niaoxiang: {
+		audio: "zniaoxiang",
+		trigger: { player: "useCardToPlayered" },
+		forced: true,
+		locked: true,
+		filter(event) {
+			return event.card?.name === "sha" && !event.getParent().directHit?.includes(event.target);
+		},
+		logTarget: "target",
+		async content(event, trigger, player) {
+			const id = trigger.target.playerid;
+			const map = trigger.getParent().customArgs;
+			if (!map[id]) {
+				map[id] = {};
+			}
+			if (typeof map[id].shanRequired === "number") {
+				map[id].shanRequired++;
+			} else {
+				map[id].shanRequired = 2;
+			}
+		},
+	},
+
+	/** 安恤：令手牌多的交给手牌少的一张；若相等你摸1或回复 */
+	sja_anxu: {
+		audio: "anxu",
+		enable: "phaseUse",
+		usable: 1,
+		multitarget: true,
+		filterTarget(card, player, target) {
+			if (player === target) {
+				return false;
+			}
+			const num = target.countCards("h");
+			if (ui.selected.targets.length) {
+				return num < ui.selected.targets[0].countCards("h");
+			}
+			return game.hasPlayer(current => current !== player && current.countCards("h") < num);
+		},
+		selectTarget: 2,
+		async content(event, trigger, player) {
+			const [a, b] = event.targets;
+			const giver = a.countCards("h") > b.countCards("h") ? a : b;
+			const gainner = giver === a ? b : a;
+			const result = await giver.chooseCard(`选择一张手牌交给${get.translation(gainner)}`, true).forResult();
+			if (result?.cards?.length) {
+				await giver.give(result.cards, gainner);
+			}
+			if (gainner.countCards("h") === giver.countCards("h")) {
+				await player.chooseDrawRecover(true);
+			}
+		},
+		ai: {
+			order: 10,
+			result: {
+				target(player, target) {
+					if (!ui.selected.targets.length) {
+						return get.attitude(player, target) > 0 ? -1 : 0;
+					}
+					return 1;
+				},
+			},
+		},
+	},
+
+	/** 追忆：死亡时可令非击杀者摸3并回复 */
+	sja_zhuiyi: {
+		audio: "zhuiyi",
+		trigger: { player: "die" },
+		forceDie: true,
+		skillAnimation: true,
+		animationColor: "wood",
+		async cost(event, trigger, player) {
+			event.result = await player
+				.chooseTarget(get.prompt2(event.skill), (card, p, target) => p !== target && trigger.source !== target)
+				.set("forceDie", true)
+				.set("ai", target => get.attitude(get.player(), target))
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			const target = event.targets[0];
+			await target.draw(3);
+			if (target.isDamaged()) {
+				await target.recover();
+			}
+		},
+	},
+
+	/** 弓骑：弃一张牌至回合结束攻击范围无限；若弃装备可弃他人一张 */
+	sja_gongqi: {
+		audio: "gongji",
+		enable: "phaseUse",
+		usable: 1,
+		position: "he",
+		filterCard: true,
+		check(card) {
+			return get.type(card) === "equip" ? 8 - get.value(card) : 4 - get.value(card);
+		},
+		async content(event, trigger, player) {
+			player.addTempSkill("sja_gongqi_range");
+			if (get.type(event.cards[0]) !== "equip") {
+				return;
+			}
+			const result = await player
+				.chooseTarget("是否弃置一名角色的一张牌？", (card, p, target) => p !== target && target.countCards("he") > 0)
+				.set("ai", target => -get.attitude(get.player(), target))
+				.forResult();
+			if (result?.bool && result.targets?.length) {
+				await player.discardPlayerCard(result.targets[0], "he", true);
+			}
+		},
+		ai: { order: 9, result: { player: 1 } },
+		subSkill: {
+			range: {
+				charlotte: true,
+				mod: {
+					attackRangeBase() {
+						return Infinity;
+					},
+				},
+			},
+		},
+	},
+
+	/** 解烦：限定；令攻击范围内含目标者弃武器或令目标摸1 */
+	sja_jiefan: {
+		audio: "jiefan",
+		limited: true,
+		skillAnimation: true,
+		animationColor: "wood",
+		enable: "phaseUse",
+		filterTarget: true,
+		async content(event, trigger, player) {
+			player.awakenSkill(event.name);
+			const target = event.target;
+			const players = game.filterPlayer(current => current !== target && current.inRange(target)).sortBySeat(target);
+			for (const current of players) {
+				player.line(current, "green");
+				let shouldDraw = true;
+				if (current.countCards("he") && target.isIn()) {
+					const result = await current
+						.chooseToDiscard(`弃置一张武器牌或令${get.translation(target)}摸一张牌`, card => get.subtype(card) === "equip1", "he")
+						.set("ai", card => (get.attitude(get.player(), get.event().targetx) < 0 ? 7 - get.value(card) : -1))
+						.set("targetx", target)
+						.forResult();
+					shouldDraw = !result?.bool;
+				}
+				if (shouldDraw && target.isIn()) {
+					await target.draw();
+				}
+			}
+		},
+		ai: {
+			order: 5,
+			result: {
+				target(player, target) {
+					return game.countPlayer(c => c !== target && c.inRange(target));
+				},
+			},
+		},
+	},
+
+	/** 慎行：弃两张摸一张 */
+	sja_shenxing: {
+		audio: "shenxing",
+		enable: "phaseUse",
+		position: "he",
+		filterCard: lib.filter.cardDiscardable,
+		selectCard: 2,
+		prompt: "弃置两张牌并摸一张牌",
+		check(card) {
+			return 4 - get.value(card);
+		},
+		async content(event, trigger, player) {
+			await player.draw();
+		},
+		ai: { order: 9, result: { player: 1 } },
+	},
+
+	/** 秉壹：结束阶段展示手牌，若颜色相同可令至多X名各摸1 */
+	sja_bingyi: {
+		audio: "bingyi",
+		trigger: { player: "phaseJieshuBegin" },
+		filter(event, player) {
+			return player.countCards("h") > 0;
+		},
+		async cost(event, trigger, player) {
+			const cards = player.getCards("h");
+			const same = cards.every(c => get.color(c) === get.color(cards[0]));
+			if (same) {
+				event.result = await player
+					.chooseTarget(get.prompt("sja_bingyi"), `展示所有手牌，并令至多${get.cnNumber(cards.length)}名角色各摸一张牌`, [1, cards.length])
+					.set("ai", target => get.attitude(get.player(), target))
+					.forResult();
+			} else {
+				event.result = await player
+					.chooseBool(get.prompt("sja_bingyi"), "展示所有手牌")
+					.set("ai", () => false)
+					.forResult();
+			}
+		},
+		async content(event, trigger, player) {
+			await player.showHandcards(`${get.translation(player)}发动了【秉壹】`);
+			if (event.targets?.length) {
+				await game.asyncDraw(event.targets.sortBySeat());
+			}
+		},
+	},
+
+	/** 义从：体力>2距离-1；≤2时别人至你+1 */
+	sja_yicong: {
+		audio: "yicong",
+		locked: true,
+		mod: {
+			globalFrom(from, to, current) {
+				if (from.hp > 2) {
+					return current - 1;
+				}
+			},
+			globalTo(from, to, current) {
+				if (to.hp <= 2) {
+					return current + 1;
+				}
+			},
+		},
+	},
+
+	/** 趫猛：黑色杀造成伤害后可弃其装备；坐骑则获得 */
+	sja_qiaomeng: {
+		audio: "qiaomeng",
+		trigger: { source: "damageSource" },
+		filter(event, player) {
+			return event.card?.name === "sha" && get.color(event.card) === "black" && event.player.countDiscardableCards(player, "e") > 0;
+		},
+		async cost(event, trigger, player) {
+			event.result = await player
+				.discardPlayerCard(get.prompt(event.skill, trigger.player), "e", trigger.player)
+				.set("logSkill", ["sja_qiaomeng", trigger.player])
+				.forResult();
+		},
+		async content(event, trigger, player) {
+			const card = event.cards?.[0];
+			if (card && get.position(card) === "d") {
+				const subtype = get.subtype(card);
+				if (subtype === "equip3" || subtype === "equip4" || subtype === "equip6") {
+					await player.gain(card, "gain2");
+				}
+			}
+		},
+	},
 };

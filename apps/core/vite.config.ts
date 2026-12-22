@@ -18,7 +18,8 @@ export default defineConfig({
 	},
 	plugins: [vue()],
 	server: {
-		host: "127.0.0.1",
+		// 允许同局域网手机/电脑访问（勿再用仅本机 127.0.0.1）
+		host: "0.0.0.0",
 		port: port.client,
 		fs: {
 			allow: ["../.."],

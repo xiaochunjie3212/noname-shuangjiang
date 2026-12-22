@@ -49,5 +49,36 @@
 | 张角 | sja_zhangjiao | image/character/sja_zhangjiao.png | 新UI.SHU002.天公将军.张角.png |
 | 曹仁 | sja_caoren | image/character/sja_caoren.png | 新UI.WEI011.险不辞难.曹仁.png |
 | 徐晃 | sja_xuhuang | image/character/sja_xuhuang.png | 新UI.WEI027.周亚夫之风.徐晃.png |
+| 袁绍 | sja_yuanshao | image/character/sja_yuanshao.png | 新UI.QUN005.高贵的名门.袁绍.png |
+| 庞德 | sja_pangde | image/character/sja_pangde.png | 新UI.QUN011.人马一体.庞德.png |
+| 左慈 | sja_zuoci | image/character/sja_zuoci.png | 新UI.QUN017.迷之仙人.左慈.png |
+| 李儒 | sja_liru | image/character/sja_liru.png | 新UI.QUNXXX.魔仕.李儒.png |
+| 蔡文姬 | sja_caiwenji | image/character/sja_caiwenji.png | 新UI.QUN007.异乡的孤女.蔡文姬.png |
+| 张郃 | sja_zhanghe | image/character/sja_zhanghe.png | 新UI.WEI010.料敌机先.张郃.png |
+| 颜良文丑 | sja_yanwen | image/character/sja_yanwen.png | 新UI.QUN019.虎狼兄弟.颜良文丑.png |
+| 周泰 | sja_zhoutai | image/character/sja_zhoutai.png | 新UI.WU013.历战之躯.周泰.png |
+| 姜维 | sja_jiangwei | image/character/sja_jiangwei.png | 新UI.SHU011.龙的衣钵.姜维.png |
+| 徐庶 | sja_xushu | image/character/sja_xushu.png | 新UI.SHU017.忠孝的侠士.徐庶.png |
+| 刘禅 | sja_liushan | image/character/sja_liushan.png | 新UI.SHU013.樽酒逍遥.刘禅.png |
+| 法正 | sja_fazheng | image/character/sja_fazheng.png | 新UI.SHU024.上兵伐谋.法正.png |
+| 关兴张苞 | sja_guanzhang | image/character/sja_guanzhang.png | 新UI.SHU026..关兴&张苞.png |
+| 关平 | sja_guanping | image/character/sja_guanping.png | 新UI.SHU028.藏龙于锋.关平.png |
+| 简雍 | sja_jianyong | image/character/sja_jianyong.png | 新UI.SHU029.优游风议.简雍.png |
+| 周仓 | sja_zhoucang | image/character/sja_zhoucang.png | 新UI.SHU033.忠躯义感.周仓.png |
+| 李严 | sja_liyan | image/character/sja_liyan.png | 新UI.SHU038.矜风流务.李严.png |
+| 乐进 | sja_yuejin | image/character/sja_yuejin.png | 新UI.WEI016.蓄势猛击.乐进.png |
+| 李典 | sja_lidian | image/character/sja_lidian.png | 新UI.WEI017.深明大义.李典.png |
+| 曹洪 | sja_caohong | image/character/sja_caohong.png | 新UI.WEI018.福将.曹洪.png |
+| 于禁 | sja_yujin | image/character/sja_yujin.png | 新UI.WEI007.魏武之刚.于禁.png |
+| 曹彰 | sja_caozhang | image/character/sja_caozhang.png | 新UI.WEI019.黄须儿.曹彰.png |
+| 曹昂 | sja_caoang | image/character/sja_caoang.png | 新UI.WEIXXX.取义成仁.曹昂.png |
+| 袁术 | sja_yuanshu | image/character/sja_yuanshu.png | 新UI.QUN006.仲家帝.袁术.png |
+| 戏志才 | sja_xizhicai | image/character/sja_xizhicai.png | 新UI.WEIXXX.负玉之才.戏志才.png |
+| 张昭张纮 | sja_erzhang | image/character/sja_erzhang.png | 新UI.WUXXX.经天纬地.张昭&张纮.png |
+| 蒋钦 | sja_jiangqin | image/character/sja_jiangqin.png | 新UI.WUXXX.祁奚之器.蒋钦.png |
+| 步练师 | sja_bulianshi | image/character/sja_bulianshi.png | 新UI.WUXXX.无冕之后.步练师.png |
+| 韩当 | sja_handang | image/character/sja_handang.png | 新UI.WUXXX.恭孝勤俭.韩当.png |
+| 顾雍 | sja_guyong | image/character/sja_guyong.png | 新UI.WUXXX.庙堂的玉玺.顾雍.png |
+| 公孙瓒 | sja_gongsunzan | image/character/sja_gongsunzan.png | 新UI.QUNXXX.白马将军.公孙瓒.png |
 
 约定：左慈/姜维等多图角色只取一张主图；皮肤暂不做。

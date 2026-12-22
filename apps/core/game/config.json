@@ -136,6 +136,7 @@
 	"show_cardpile": true,
 	"only_fullskin": true,
 	"show_connect": true,
+	"new_tutorial": true,
 	"show_wuxie": false,
 	"show_wuxie_self": true,
 	"show_stat": true,
