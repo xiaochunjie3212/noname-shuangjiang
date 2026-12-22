@@ -8,6 +8,13 @@
   <a href="./LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/libnoname/noname?style=flat-square"></a>
 </p>
 
+## 双将暗三三联机精简版
+
+本分支保留联机大厅、身份、国战和双将暗三三。身份和国战共用标准与暗三三两个武将包，共 109 个版本。双将暗三三限 6 人，使用其中 76 个暗三三版本。
+
+- [联机开发、资源维护与回归指南](./docs/multiplayer-maintenance.md)
+- [109 个武将版本、立绘和技能 ID 索引](./docs/multiplayer-roster.md)
+
 ## 项目使用约定
 
 本项目基于 GPL 3.0 协议开源，使用此项目时请遵守开源协议。  
