@@ -31,14 +31,15 @@ export const chooseCharacterContent = async (event, _trigger, _player) => {
 	Reflect.set(event, "removeSetting", removeSetting);
 
 	// 再战的角色选择
-	const chosen = lib.config.continue_name || [];
+	const saved = lib.config.continue_name;
+	const chosen = Array.isArray(saved) && saved.length === 2 && saved.every(id => lib.characterPack.mode_guozhan[id] && !id.startsWith("gz_shibing")) ? saved : [];
 	game.saveConfig("continue_name");
 	Reflect.set(event, "chosen", chosen);
 
 	// 获取可选择的角色
 	/** @type {string[]} */
 	let characterList = [];
-	for (const character in lib.character) {
+	for (const character in lib.characterPack.mode_guozhan) {
 		if (character.indexOf("gz_shibing") == 0) {
 			continue;
 		}
@@ -47,14 +48,6 @@ export const chooseCharacterContent = async (event, _trigger, _player) => {
 		}
 		if (lib.filter.characterDisabled(character)) {
 			continue;
-		}
-		if (get.config("onlyguozhan")) {
-			if (!lib.characterGuozhanFilter.some(pack => lib.characterPack[pack][character])) {
-				continue;
-			}
-			if (get.is.jun(character)) {
-				continue;
-			}
 		}
 		if (lib.character[character].hasHiddenSkill) {
 			continue;
@@ -455,20 +448,12 @@ export const chooseCharacterContent = async (event, _trigger, _player) => {
 		const dialogxx = ui.create.characterDialog(
 			"heightset",
 			function (i) {
-				if (i.indexOf("gz_shibing") == 0) {
+				if (!lib.characterPack.mode_guozhan[i] || i.indexOf("gz_shibing") == 0) {
 					return true;
-				}
-				if (get.config("onlyguozhan")) {
-					if (!lib.characterGuozhanFilter.some(pack => lib.characterPack[pack][i])) {
-						return true;
-					}
-					if (get.is.jun(i)) {
-						return true;
-					}
 				}
 			},
 			get.config("onlyguozhanexpand") ? "expandall" : undefined,
-			get.config("onlyguozhan") ? "onlypack:mode_guozhan" : undefined
+			"onlypack:mode_guozhan"
 		);
 		Reflect.set(event, "dialogxx", dialogxx);
 

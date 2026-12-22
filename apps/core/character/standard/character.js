@@ -4,15 +4,14 @@ const characters = {
 		group: "wei",
 		hp: 4,
 		skills: ["stdxiaoguo"],
-		dieAudios: ["yuejin"],
-		img: "image/character/gz_yuejin.jpg",
+		dieAudios: ["yuejin.mp3"],
 	},
 	old_re_lidian: {
 		sex: "male",
 		group: "wei",
 		hp: 3,
 		skills: ["xunxun", "wangxi"],
-		dieAudios: ["lidian"],
+		dieAudios: ["lidian.mp3"],
 	},
 	ganfuren: {
 		sex: "female",
@@ -26,7 +25,7 @@ const characters = {
 		group: "qun",
 		hp: 4,
 		skills: ["stdkuangfu"],
-		dieAudios: ["re_panfeng"],
+		dieAudios: ["re_panfeng.mp3"],
 	},
 	caocao: {
 		sex: "male",

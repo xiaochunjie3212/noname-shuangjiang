@@ -5,39 +5,6 @@ import { applyDualHp } from "./flow/hp.js";
 import { ensureUnseenState } from "./flow/unseen.js";
 import { rollForFirst, offerLastSeatBonus } from "./flow/opening.js";
 
-const qunlangRevisions = {
-	gz_caocao: "gz_jiubian_caocao",
-	gz_caoren: "gz_jiubian_caoren",
-	gz_yuejin: "gz_jiubian_yuejin",
-	gz_bianfuren: "gz_jiubian_bianfuren",
-	gz_menghuo: "gz_jiubian_menghuo",
-	gz_ganning: "gz_jiubian_ganning",
-	gz_yanwen: "gz_jiubian_yanwen",
-	gz_zhangren: "gz_jiubian_zhangren",
-	gz_jiling: "gz_jiubian_jiling",
-	gz_jin_simashi: "gz_jiubian_simashi",
-	gz_jin_yanghuiyu: "gz_jiubian_yanghuiyu",
-	gz_xusheng: "gz_jiubian_xusheng",
-	gz_chendong: "gz_jiubian_chendong",
-	gz_lingtong: "gz_jiubian_lingtong",
-	gz_lukang: "gz_jiubian_lukang",
-	gz_caohong: "gz_jiubian_caohong",
-	gz_ganfuren: "gz_jiubian_ganfuren",
-};
-
-const applyQunlangRevisions = pack => {
-	const enabled = _status.connectMode ? lib.configOL.qunlangCharacters : get.config("qunlangCharacters");
-	if (enabled) {
-		for (const [origin, revision] of Object.entries(qunlangRevisions)) {
-			if (!pack[origin] || !pack[revision]) continue;
-			pack[origin] = new lib.element.Character(pack[revision]);
-		}
-	}
-	for (const revision of Object.values(qunlangRevisions)) {
-		delete pack[revision];
-	}
-};
-
 /**
  * @type {ContentFuncByAll}
  */
@@ -114,11 +81,6 @@ export const start = async (event, trigger, player) => {
 				const pack = lib.characterPack.mode_guozhan;
 				if (mode == "yingbian") {
 					delete lib.translate.shuiyanqijunx_info_guozhan;
-					// @ts-expect-error 祖宗之法就是这么写的
-					const pack2 = lib.yingbian_guozhan;
-					for (const i in pack2) {
-						pack[i] = pack2[i];
-					}
 				}
 				for (let i = 0; i < game.players.length; ++i) {
 					game.players[i].node.name.hide();
@@ -126,13 +88,6 @@ export const start = async (event, trigger, player) => {
 				}
 				for (const character in pack) {
 					lib.character[character] = pack[character];
-					if (!lib.translate["#" + character + ":die"] && !lib.character[character].dieAudios?.length) {
-						let list = lib.character?.[character.slice(3)]?.dieAudios;
-						lib.character[character].dieAudios = list?.length ? list : [character.slice(3)];
-					}
-					if (!lib.translate[character]) {
-						lib.translate[character] = lib.translate[character.slice(3)];
-					}
 				}
 				const shenInGuozhan = _status.connectMode ? lib.configOL.shenInGuozhan : get.config("shenInGuozhan");
 				for (const character in lib.character) {
@@ -320,75 +275,9 @@ export const start = async (event, trigger, player) => {
 	await game.phaseLoop(playerFirst);
 };
 
-const baseCharacterId = name => {
-	if (name.startsWith("sja_")) {
-		return name.slice(4);
-	}
-	if (name.startsWith("gz_")) {
-		return name.slice(3);
-	}
-	return name;
-};
-
+// 初次开局和断线重连均使用相同的武将定义，牌堆选项不再替换武将包。
 export const startBefore = () => {
-	const playback = localStorage.getItem(lib.configprefix + "playback");
-
-	// @ts-expect-error 祖宗之法就是这么写的
-	applyQunlangRevisions(lib.characterPack.mode_guozhan);
-
-	// @ts-expect-error 祖宗之法就是这么写的
-	for (let character in lib.characterPack.mode_guozhan) {
-		const base = baseCharacterId(character);
-		if (!get.config("onlyguozhan") && !playback) {
-			if (lib.character[base] && (!get.config("guozhanSkin") || !lib.characterPack.mode_guozhan[character].hasSkinInGuozhan)) {
-				lib.character[base].isUnseen = true;
-			}
-		}
-		// @ts-expect-error 祖宗之法就是这么写的
-		lib.character[character] = lib.characterPack.mode_guozhan[character];
-		if (!lib.translate["#" + character + ":die"] && !lib.character[character].dieAudios?.length) {
-			let list = lib.character?.[base]?.dieAudios;
-			lib.character[character].dieAudios = list?.length ? list : [base];
-		}
-		if (!lib.translate[character]) {
-			lib.translate[character] = lib.translate[base];
-		}
-	}
-	const shenInGuozhan = _status.connectMode ? lib.configOL.shenInGuozhan : get.config("shenInGuozhan");
-	for (const character in lib.character) {
-		if (shenInGuozhan && lib.selectGroup.includes(lib.character[character].group)) {
-			continue;
-		}
-		if (lib.character[character].groupInGuozhan) {
-			lib.character[character].group = lib.character[character].groupInGuozhan;
-		}
-	}
+	Object.assign(lib.character, lib.characterPack.mode_guozhan);
 };
 
-export const onreinit = () => {
-	// @ts-expect-error 祖宗之法就是这么写的
-	const pack = lib.characterPack.mode_guozhan;
-	applyQunlangRevisions(pack);
-
-	for (const character in pack) {
-		const base = baseCharacterId(character);
-		lib.character[character] = pack[character];
-		if (!lib.translate["#" + character + ":die"] && !lib.character[character].dieAudios?.length) {
-			let list = lib.character?.[base]?.dieAudios;
-			lib.character[character].dieAudios = list?.length ? list : [base];
-		}
-		if (!lib.translate[character]) {
-			lib.translate[character] = lib.translate[base];
-		}
-	}
-
-	const shenInGuozhan = _status.connectMode ? lib.configOL.shenInGuozhan : get.config("shenInGuozhan");
-	for (const character in lib.character) {
-		if (shenInGuozhan && lib.selectGroup.includes(lib.character[character].group)) {
-			continue;
-		}
-		if (lib.character[character].groupInGuozhan) {
-			lib.character[character].group = lib.character[character].groupInGuozhan;
-		}
-	}
-};
+export const onreinit = startBefore;

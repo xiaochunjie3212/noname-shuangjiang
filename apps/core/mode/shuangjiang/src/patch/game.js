@@ -31,20 +31,6 @@ export function createGuozhanVideoContent(base) {
 	};
 }
 
-const withoutGouniResultEffect = callback => {
-	const old = _status.gz_gouni_checkingResult;
-	_status.gz_gouni_checkingResult = true;
-	try {
-		return callback();
-	} finally {
-		if (old) {
-			_status.gz_gouni_checkingResult = old;
-		} else {
-			delete _status.gz_gouni_checkingResult;
-		}
-	}
-};
-
 export class GameGuozhan extends Game {
 	swapSeat(player1, player2, prompt, behind, noanimate) {
 		super.swapSeat(player1, player2, prompt, behind, noanimate);
@@ -293,38 +279,34 @@ export class GameGuozhan extends Game {
 	 * 死亡后检查是否已分出核心胜负
 	 */
 	tryResult() {
-		return withoutGouniResultEffect(() => {
-			const result = getCoreWinResult();
-			if (!result) {
-				return;
-			}
-			// @ts-expect-error 祖宗之法就是这么写的
-			_status.sjaWinSide = result;
-			game.checkResult();
-		});
+		const result = getCoreWinResult();
+		if (!result) {
+			return;
+		}
+		// @ts-expect-error 祖宗之法就是这么写的
+		_status.sjaWinSide = result;
+		game.checkResult();
 	}
 
 	/**
 	 * 核心胜负结算：内奸死→主方；主公死→反方；同死→平局
 	 */
 	checkResult() {
-		return withoutGouniResultEffect(() => {
-			// @ts-expect-error 祖宗之法就是这么写的
-			const result = _status.sjaWinSide || getCoreWinResult();
-			if (!result) {
-				return;
-			}
-			// @ts-expect-error 祖宗之法就是这么写的
-			_status.overing = true;
-			game.showIdentity(true);
+		// @ts-expect-error 祖宗之法就是这么写的
+		const result = _status.sjaWinSide || getCoreWinResult();
+		if (!result) {
+			return;
+		}
+		// @ts-expect-error 祖宗之法就是这么写的
+		_status.overing = true;
+		game.showIdentity(true);
 
-			const win = isCampWinner(result);
-			if (result === "draw" || win === null) {
-				game.over("游戏平局");
-			} else {
-				game.over(win);
-			}
-		});
+		const win = isCampWinner(result);
+		if (result === "draw" || win === null) {
+			game.over("游戏平局");
+		} else {
+			game.over(win);
+		}
 	}
 
 	/**
@@ -333,14 +315,12 @@ export class GameGuozhan extends Game {
 	 * @returns {boolean}
 	 */
 	checkOnlineResult(player) {
-		return withoutGouniResultEffect(() => {
-			// @ts-expect-error 祖宗之法就是这么写的
-			const result = _status.sjaWinSide || getCoreWinResult();
-			if (!result || result === "draw") {
-				return false;
-			}
-			return isCampWinner(result, player) === true;
-		});
+		// @ts-expect-error 祖宗之法就是这么写的
+		const result = _status.sjaWinSide || getCoreWinResult();
+		if (!result || result === "draw") {
+			return false;
+		}
+		return isCampWinner(result, player) === true;
 	}
 
 	chooseCharacter() {

@@ -1,13 +1,6 @@
 import { lib, game, ui, get, ai, _status } from "noname";
 
 const guozhanZhenfaEnabled = () => game.players.length >= (_status.mode == "jiubian" ? 3 : 4);
-const hasGouniRelation = (player, target) => {
-	if (_status.gz_gouni_checkingResult || !player || !target || player == target) {
-		return false;
-	}
-	return player.getStorage("gz_gouni_effect").includes(target) || target.getStorage("gz_gouni_effect").includes(player);
-};
-
 export class PlayerGuozhan extends lib.element.Player {
 	getName(forDialog = false) {
 		const seat = this.getSeatNum();
@@ -165,7 +158,6 @@ export class PlayerGuozhan extends lib.element.Player {
 	}
 
 	isFriendOf(player) {
-		if (hasGouniRelation(this, player)) return false;
 		return this.isVictoryFriendOf(player);
 	}
 
@@ -204,9 +196,6 @@ export class PlayerGuozhan extends lib.element.Player {
 		// @ts-expect-error 类型就是这么写的
 		if (this == target) {
 			return false;
-		}
-		if (hasGouniRelation(this, target)) {
-			return true;
 		}
 		//野心家建国情况
 		if (this.getStorage("yexinjia_friend").includes(target)) {
@@ -248,9 +237,6 @@ export class PlayerGuozhan extends lib.element.Player {
 	 * @returns { boolean }
 	 */
 	sameIdentityAs(target, shown) {
-		if (hasGouniRelation(this, target)) {
-			return false;
-		}
 		if (this.getStorage("yexinjia_friend").includes(target)) {
 			return true;
 		}
@@ -859,21 +845,6 @@ export class PlayerGuozhan extends lib.element.Player {
 		}
 		var name1 = this.name1;
 		var name2 = this.name2;
-		const isJiananfengPair = (name1, name2) => {
-			if (!name1 || !name2) {
-				return false;
-			}
-			if (name1 == "gz_jiananfeng") {
-				return get.character(name2)?.sex == "male";
-			}
-			if (name2 == "gz_jiananfeng") {
-				return get.character(name1)?.sex == "male";
-			}
-			return false;
-		};
-		if (isJiananfengPair(name1, name2)) {
-			return true;
-		}
 		const junFilter = (name1, name2, reverse) => {
 			if (reverse !== true && junFilter(name2, name1, true)) {
 				return true;

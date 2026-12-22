@@ -522,6 +522,10 @@ export async function boot() {
 		Object.values(lib.imported.character).forEach(loadCharacter);
 	}
 
+	// 头像和再战记录须在武将包注册完毕后校验，避免读取旧将的图片和技能。
+	if (!lib.character[lib.config.connect_avatar]) lib.config.connect_avatar = "caocao";
+	if (Array.isArray(lib.config.continue_name) && lib.config.continue_name.some((name: string) => !lib.character[name])) delete lib.config.continue_name;
+
 	loadCardPile();
 
 	if (lib.imported.card != null) {
@@ -865,6 +869,39 @@ async function loadConfig() {
 		await game.promises.removeFile("noname.config.txt").catch(e => console.error(e));
 	} else {
 		result = await game.getDB("config");
+	}
+
+	// 旧存档可能保留已移除的模式。只过滤这些内置入口，保留扩展模式和历史战绩。
+	const removedModes = new Set(["boss", "chess", "tafang", "stone", "brawl", "realtime", "versus", "doudizhu", "single"]);
+	if (removedModes.has(result.mode)) {
+		delete result.mode;
+		localStorage.removeItem(lib.configprefix + "playback");
+	}
+	if (removedModes.has(result.connect_mode)) {
+		delete result.tmp_owner_roomId;
+	}
+	for (const key of ["directstartmode", "connect_mode"]) {
+		if (removedModes.has(result[key])) delete result[key];
+	}
+	for (const key of ["modeorder", "favouriteMode"]) {
+		if (Array.isArray(result[key])) {
+			result[key] = result[key].filter((item: string) => typeof item === "string" && !removedModes.has(item.split("|")[0]));
+		}
+	}
+	if (Array.isArray(result.plays)) result.plays = result.plays.filter((name: string) => name !== "boss");
+
+	// 旧版存档没有暗三三武将包，也可能只启用了现已移除的包。
+	const retiredPacks = new Set(["bingshi", "clan", "collab", "diy", "extra", "huicui", "jsrg", "key", "mobile", "newjiang", "offline", "old", "onlyOL", "refresh", "sb", "shenhua", "shiji", "sixiang", "sp", "sp2", "sxrm", "tw", "xianding", "yijiang", "yingbian"]);
+	const legacyPacks = Array.isArray(result.characters) && result.characters.some((name: string) => retiredPacks.has(name));
+	for (const key of ["characters", "connect_characters", "hiddenCharacterPack"]) {
+		if (Array.isArray(result[key])) result[key] = result[key].filter((name: string) => !retiredPacks.has(name));
+	}
+	if (legacyPacks || (Array.isArray(result.characters) && result.characters.length === 0)) {
+		if (!result.characters.includes("sja")) result.characters.push("sja");
+		if (!result.characters.includes("standard")) result.characters.push("standard");
+	}
+	if (Array.isArray(result.connect_characters) && result.connect_characters.includes("standard") && result.connect_characters.includes("sja")) {
+		result.connect_characters = result.connect_characters.filter((name: string) => !["standard", "sja"].includes(name));
 	}
 
 	// 读取模式

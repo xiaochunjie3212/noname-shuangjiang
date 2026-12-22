@@ -3547,7 +3547,7 @@ export class Player extends HTMLDivElement {
 			var hujia2 = info2.hujia;
 			this.hujia += hujia2;
 			var double_hp;
-			if (_status.connectMode || (get.mode() == "single" && _status.mode == "changban")) {
+			if (_status.connectMode) {
 				double_hp = "pingjun";
 			} else {
 				double_hp = get.config("double_hp");
@@ -3886,7 +3886,7 @@ export class Player extends HTMLDivElement {
 				}
 
 				str += "　(" + info[0].slice(0, 12) + " 的房间)";
-				if (config.mode != "guozhan" && (config.mode != "doudizhu" || config.doudizhu_mode != "online")) {
+				if (config.mode != "guozhan") {
 					str += "【";
 					for (var i = 0; i < config.cardPack.length; i++) {
 						str += get.translation(config.cardPack[i] + "_card_config").slice(0, 2);
@@ -12892,13 +12892,6 @@ export class Player extends HTMLDivElement {
 					return target.identity == "ye" || lib.character[target.name1][1] != group;
 				});
 			}
-		} else if (mode == "doudizhu") {
-			targets = game[method](function (target) {
-				if (func && !func(target)) {
-					return false;
-				}
-				return target.identity != player.identity;
-			});
 		} else {
 			targets = game[method](function (target) {
 				if (func && !func(target)) {
@@ -12998,13 +12991,6 @@ export class Player extends HTMLDivElement {
 					return target.identity != "ye" && lib.character[target.name1][1] == group;
 				});
 			}
-		} else if (mode == "doudizhu") {
-			targets = game[method](function (target) {
-				if (func && !func(target)) {
-					return false;
-				}
-				return target.identity == player.identity;
-			});
 		} else {
 			targets = game[method](function (target) {
 				if (func && !func(target)) {
@@ -13037,9 +13023,6 @@ export class Player extends HTMLDivElement {
 			if (player.identity == "unknown" || player.identity == "ye") {
 				return false;
 			}
-			return this.identity == player.identity;
-		}
-		if (get.mode() == "doudizhu") {
 			return this.identity == player.identity;
 		}
 		if (this.side != undefined && typeof player.side == "boolean") {
@@ -13319,21 +13302,7 @@ export class Player extends HTMLDivElement {
 		if (_status.connectMode) {
 			return false;
 		}
-		if (lib.config.mode == "versus") {
-			if (_status.mode == "three") {
-				return this.side == me.side;
-			}
-			if (_status.mode == "standard") {
-				return lib.storage.single_control && this.side == me.side;
-			}
-			if (_status.mode == "four") {
-				return get.config("four_phaseswap") && this.side == me.side;
-			}
-			if (_status.mode == "two") {
-				return get.config("two_phaseswap") && this.side == me.side;
-			}
-			return false;
-		} else if (lib.config.mode == "boss") {
+		if (lib.config.mode == "boss") {
 			if (me.side) {
 				return false;
 			}
@@ -13710,9 +13679,6 @@ export class Player extends HTMLDivElement {
 			}
 			return true;
 		}
-		if (mode == "versus" && (_status.mode == "four" || _status.mode == "guandu")) {
-			return true;
-		}
 		return false;
 	}
 	isInitFilter(tag) {
@@ -13744,11 +13710,6 @@ export class Player extends HTMLDivElement {
 			var mode = get.mode();
 			if (mode == "identity" && _status.mode == "purple") {
 				if (this.identity.slice(0, 1) != player.identity.slice(0, 1)) {
-					return false;
-				}
-			}
-			if (mode == "versus" && (_status.mode == "four" || _status.mode == "guandu")) {
-				if (this.side != player.side) {
 					return false;
 				}
 			}

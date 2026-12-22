@@ -3735,7 +3735,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 				}
 			}
 
-			if (player.singleHp === true && get.mode() != "guozhan" && (lib.config.mode != "doudizhu" || _status.mode != "online")) {
+			if (player.singleHp === true && get.mode() != "guozhan") {
 				const next = player.doubleDraw();
 				waitings.push(next);
 			}
@@ -3745,7 +3745,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 		} while (player != end);
 
 		event.changeCard = get.config("change_card");
-		if (_status.connectMode || (lib.config.mode == "single" && _status.mode != "wuxianhuoli") || (lib.config.mode == "doudizhu" && _status.mode == "online") || (lib.config.mode != "identity" && lib.config.mode != "guozhan" && lib.config.mode != "doudizhu" && lib.config.mode != "single")) {
+		if (_status.connectMode || (lib.config.mode != "identity" && lib.config.mode != "guozhan")) {
 			event.changeCard = "disabled";
 		}
 
@@ -4421,7 +4421,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 		ui.refresh(ui.system);
 		ui.system.show();
 		ui.window.show();
-		if (lib.config.mode != "versus" && lib.config.mode != "boss") {
+		if (lib.config.mode != "boss") {
 			ui.arena.style.display = "";
 			ui.refresh(ui.arena);
 			ui.arena.show();

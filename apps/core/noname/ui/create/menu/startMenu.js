@@ -218,16 +218,12 @@ export const startMenuData = {
  */
 const connectDisplayMap = {
 	connect_player_number: null,
-	connect_versus_mode: null,
 };
 
 const updateConnectDisplayMap = function () {
 	if (_status.waitingForPlayer) {
 		if (connectDisplayMap.connect_player_number) {
 			connectDisplayMap.connect_player_number.style.display = "none";
-		}
-		if (connectDisplayMap.connect_versus_mode) {
-			connectDisplayMap.connect_versus_mode.style.display = "none";
 		}
 	}
 };

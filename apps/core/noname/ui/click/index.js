@@ -2850,9 +2850,6 @@ export class Click {
 			if (game.online) {
 				if (game.onlinezhu) {
 					if (!this.playerid && game.connectPlayers) {
-						if (lib.configOL.mode == "versus" || lib.configOL.mode == "doudizhu") {
-							return;
-						}
 						if (lib.configOL.mode == "identity" && lib.configOL.identity_mode == "zhong") {
 							return;
 						}
@@ -2893,9 +2890,6 @@ export class Click {
 					}
 				}
 			} else {
-				if (lib.configOL.mode == "versus" || lib.configOL.mode == "doudizhu" || lib.configOL.mode == "single") {
-					return;
-				}
 				if (lib.configOL.mode == "identity" && (lib.configOL.identity_mode == "zhong" || lib.configOL.identity_mode == "purple")) {
 					return;
 				}

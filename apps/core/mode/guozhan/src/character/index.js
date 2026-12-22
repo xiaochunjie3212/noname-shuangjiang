@@ -1,17 +1,9 @@
 import { lib } from "noname";
 const Character = lib.element.Character;
 
-import normal from "./normal.js";
-import zhen from "./zhen.js";
-import shi from "./shi.js";
-import bian from "./bian.js";
-import quan from "./quan.js";
-import jiubian from "./jiubian.js";
-import zifeng from "./zifeng.js";
-import yingbian from "./yingbian.js";
-import wushuang from "./wushuang.js";
-
-import restCharacter from "./rest.js";
+import standard from "../../../../character/standard/character.js";
+import sja from "../../../shuangjiang/src/character/sja.js";
+import { characterSort } from "../../../../character/standard/sort.js";
 
 /** @type {Record<string, Character>} */
 export const pack = {
@@ -128,18 +120,8 @@ export const pack = {
 		isUnseen: true,
 	}),
 
-	...restCharacter,
-	...normal,
-	...zhen,
-	...shi,
-	...bian,
-	...quan,
-	...jiubian,
-	...zifeng,
-	...yingbian,
-	...wushuang,
+	...Object.fromEntries(Object.entries(standard).map(([id, info]) => [id, new Character({ ...info, img: `image/character/${id}.jpg` })])),
+	...sja,
 };
 
-export { default as intro } from "./intro.js";
-export { default as sort } from "./sort.js";
-export { default as yingbian } from "./yingbian.js";
+export const sort = { ...characterSort, sja_exclusive: Object.keys(sja) };

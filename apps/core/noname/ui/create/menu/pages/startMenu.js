@@ -140,15 +140,11 @@ export const startMenu = function (connectMenu) {
 		node.mode = mode;
 		var connectDisplayMap = {
 			connect_player_number: null,
-			connect_versus_mode: null,
 		};
 		var updateConnectDisplayMap = function () {
 			if (_status.waitingForPlayer) {
 				if (connectDisplayMap.connect_player_number) {
 					connectDisplayMap.connect_player_number.style.display = "none";
-				}
-				if (connectDisplayMap.connect_versus_mode) {
-					connectDisplayMap.connect_versus_mode.style.display = "none";
 				}
 			}
 		};
@@ -336,7 +332,6 @@ export const startMenu = function (connectMenu) {
 			}
 			if (connectMenu) {
 				connectDisplayMap.connect_player_number = map.connect_player_number;
-				connectDisplayMap.connect_versus_mode = map.connect_versus_mode;
 				updateConnectDisplayMap();
 			}
 		};

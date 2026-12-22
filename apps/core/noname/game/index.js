@@ -3569,9 +3569,6 @@ ${e instanceof Error ? e.stack : String(e)}`);
 			if (game.chess) {
 				return;
 			}
-			if (lib.config.mode == "versus") {
-				players.bool = players.pop();
-			}
 			ui.arena.setNumber(players.length);
 			ui.arena.classList.add("video");
 			game.players.length = 0;
@@ -3582,21 +3579,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 			ui.handcards2 = game.me.node.handcards2;
 			ui.handcards1Container.appendChild(ui.handcards1);
 			ui.handcards2Container.appendChild(ui.handcards2);
-			if (lib.config.mode == "versus") {
-				if (players.bool) {
-					ui.arena.setNumber(parseInt(ui.arena.dataset.number) + 1);
-					for (var i = 0; i < game.players.length; i++) {
-						game.players[i].dataset.position = parseInt(game.players[i].dataset.position) + 1;
-					}
-					game.singleHandcard = true;
-					ui.arena.classList.add("single-handcard");
-					ui.window.classList.add("single-handcard");
-					ui.fakeme = ui.create.div(".fakeme.avatar", ui.me);
-				}
-				ui.arena.style.display = "";
-				ui.refresh(ui.arena);
-				ui.arena.show();
-			} else if (lib.config.mode == "boss") {
+			if (lib.config.mode == "boss") {
 				if (!players.boss) {
 					game.singleHandcard = true;
 					ui.arena.classList.add("single-handcard");
@@ -3619,10 +3602,6 @@ ${e instanceof Error ? e.stack : String(e)}`);
 						game.players[i].setIdentity(players[i].identity);
 					}
 					game.players[i].setNickname(players[i].nickname);
-				} else if (lib.config.mode == "doudizhu" || lib.config.mode == "single") {
-					game.players[i].init(players[i].name, players[i].name2);
-					game.players[i].setIdentity(players[i].identity);
-					game.players[i].setNickname(players[i].nickname);
 				} else if (lib.config.mode == "stone") {
 					game.players[i].init(players[i].name, players[i].name2);
 					game.players[i].classList.add("noidentity");
@@ -3631,11 +3610,6 @@ ${e instanceof Error ? e.stack : String(e)}`);
 					game.players[i].init(players[i].name, players[i].name2);
 					game.players[i].setIdentity(players[i].identity);
 					game.players[i].dataset.position = players[i].position;
-					game.players[i].node.action.innerHTML = "行动";
-				} else if (lib.config.mode == "versus") {
-					game.players[i].init(players[i].name, players[i].name2);
-					game.players[i].node.identity.firstChild.innerHTML = players[i].identity;
-					game.players[i].node.identity.dataset.color = players[i].color;
 					game.players[i].node.action.innerHTML = "行动";
 				} else if (lib.config.mode == "guozhan") {
 					game.players[i].name = players[i].name;
@@ -3663,11 +3637,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 				game.playerMap[game.players[i].dataset.position] = game.players[i];
 			}
 
-			if (lib.config.mode == "versus") {
-				if (players.bool) {
-					game.onSwapControl();
-				}
-			} else if (lib.config.mode == "boss") {
+			if (lib.config.mode == "boss") {
 				if (!players.boss) {
 					game.onSwapControl();
 				}
@@ -6700,11 +6670,6 @@ ${e instanceof Error ? e.stack : String(e)}`);
 						}
 						added = added * (game.players.length + game.dead.length);
 						break;
-					case "versus":
-						if (_status.friend) {
-							added = 5 * (game.players.length + _status.friend.length);
-						}
-						break;
 					default:
 						added = 10;
 				}
@@ -6726,48 +6691,6 @@ ${e instanceof Error ? e.stack : String(e)}`);
 				dialog.add(ui.create.div("", "（下注赢得10金）"));
 			}
 			game.changeCoin(_status.coin);
-		}
-		if (get.mode() == "versus" && _status.ladder) {
-			let mmr = _status.ladder_mmr;
-			mmr += 10 - get.rank(game.me.name, true) * 2;
-			if (result == "战斗胜利") {
-				mmr = 20 + Math.round(mmr);
-				if (mmr > 40) {
-					mmr = 40;
-				} else if (mmr < 10) {
-					mmr = 10;
-				}
-				dialog.add(ui.create.div("", "获得 " + mmr + " 积分"));
-			} else {
-				mmr = -30 + Math.round(mmr / 2);
-				if (mmr > -20) {
-					mmr = -20;
-				} else if (mmr < -35) {
-					mmr = -35;
-				}
-				if (lib.storage.ladder.current < 900) {
-					mmr = Math.round(mmr / 4);
-				} else if (lib.storage.ladder.current < 1400) {
-					mmr = Math.round(mmr / 2);
-				} else if (lib.storage.ladder.current < 2000) {
-					mmr = Math.round(mmr / 1.5);
-				} else if (lib.storage.ladder.current > 2500) {
-					mmr = Math.round(mmr * 1.5);
-				}
-				dialog.add(ui.create.div("", "失去 " + -mmr + " 积分"));
-			}
-			if (_status.ladder_tmp) {
-				lib.storage.ladder.current += 40;
-				delete _status.ladder_tmp;
-			}
-			lib.storage.ladder.current += mmr;
-			if (lib.storage.ladder.top < lib.storage.ladder.current) {
-				lib.storage.ladder.top = lib.storage.ladder.current;
-			}
-			game.save("ladder", lib.storage.ladder);
-			if (ui.ladder && game.getLadderName) {
-				ui.ladder.innerHTML = game.getLadderName(lib.storage.ladder.current);
-			}
 		}
 		if (game.players.length) {
 			table = document.createElement("table");
@@ -7136,18 +7059,6 @@ ${e instanceof Error ? e.stack : String(e)}`);
 						game.saveConfig("mode", "guozhan");
 						break;
 					case "guozhan":
-						game.saveConfig("mode", "versus");
-						break;
-					case "versus":
-						game.saveConfig("mode", "boss");
-						break;
-					case "boss":
-						game.saveConfig("mode", "chess");
-						break;
-					case "chess":
-						game.saveConfig("mode", "stone");
-						break;
-					case "stone":
 						game.saveConfig("mode", "identity");
 						break;
 				}
@@ -7177,19 +7088,6 @@ ${e instanceof Error ? e.stack : String(e)}`);
 					localStorage.setItem(lib.configprefix + "directstart", true);
 					game.reload();
 				});
-			} else if (lib.config.mode == "versus") {
-				if (_status.mode == "standard" || _status.mode == "three") {
-					ui.create.control("再战", function () {
-						game.saveConfig("continue_name_versus" + (_status.mode == "three" ? "_three" : ""), {
-							friend: _status.friendBackup,
-							enemy: _status.enemyBackup,
-							color: _status.color,
-						});
-						game.saveConfig("mode", lib.config.mode);
-						localStorage.setItem(lib.configprefix + "directstart", true);
-						game.reload();
-					});
-				}
 			} else if (!_status.connectMode && get.config("continue_game") && !ui.continue_game && !_status.brawl && !game.no_continue_game) {
 				ui.continue_game = ui.create.control("再战", game.reloadCurrent);
 			}

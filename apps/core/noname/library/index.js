@@ -28,6 +28,11 @@ import help from "./help";
 
 const html = dedent;
 
+// 共用大厅可能包含其他版本创建的房间。保留空房，只展示本地支持的联机模式。
+function isSupportedRoom(room) {
+	return !room?.[2]?.mode || !!lib.mode[room[2].mode]?.connect;
+}
+
 export class Library {
 	configprefix = "noname_0.9_";
 	versionOL = 27;
@@ -236,7 +241,7 @@ export class Library {
 		function () {
 			_status.skillOwner = {};
 			//武将包排序
-			let packSort = ["standard", "shenhua", "yijiang", "refresh", "extra", "sp", "xinghuoliaoyuan", "sp2", "mobile", "tw", "yingbian", "offline", "sb", "clan", "huicui", "shiji", "bingshi", "xianding", "jsrg", "onlyOL", "newjiang", "sixiang", "sxrm"];
+			let packSort = ["standard", "sja"];
 			packSort = packSort.reverse();
 			const packs = Object.keys(lib.characterPack).sort((a, b) => {
 				return packSort.indexOf(b) - packSort.indexOf(a);
@@ -451,7 +456,7 @@ export class Library {
 	 * @type { { character?: Record<string, importCharacterConfig>, card?: Record<string, importCardConfig>, mode?: Record<string, importModeConfig>, player?: Record<string, importPlayerConfig>, extension?: Record<string, importExtensionConfig>, play?: Record<string, importPlayConfig> } }
 	 */
 	imported = {};
-	layoutfixed = ["chess", "tafang", "stone"];
+	layoutfixed = [];
 	pinyins = {
 		_metadata: {
 			shengmu: ["zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "l", "n", "g", "k", "h", "j", "q", "x", "r", "z", "c", "s", "y", "w"],
@@ -1091,7 +1096,7 @@ export class Library {
 				tao_enemy: {
 					name: "不对敌方出桃",
 					init: false,
-					intro: "双方阵营明确的模式中（如对决），敌方角色濒死时不询问出桃",
+					intro: "双方阵营明确的模式中，敌方角色濒死时不询问出桃",
 					unfrequent: true,
 				},
 				enable_drag: {
@@ -3215,7 +3220,7 @@ export class Library {
 						} else {
 							ui.arena.classList.remove("mslim_player");
 						}
-						if (item == "normal" && lib.config.mode != "brawl" && (game.layout == "long" || game.layout == "long2")) {
+						if (item == "normal" && (game.layout == "long" || game.layout == "long2")) {
 							ui.arena.classList.add("lslim_player");
 						} else {
 							ui.arena.classList.remove("lslim_player");
@@ -4098,11 +4103,6 @@ export class Library {
 			name: "显示",
 			config: {
 				update: function (config, map) {
-					if (lib.config.mode == "versus" || lib.config.mode == "chess" || lib.config.mode == "tafang" || lib.config.mode == "boss") {
-						map.show_handcardbutton.show();
-					} else {
-						map.show_handcardbutton.hide();
-					}
 					if (lib.config.touchscreen) {
 						map.pop_logv.hide();
 					} else {
@@ -4734,14 +4734,6 @@ export class Library {
 						} else {
 							ui.cardPileNumber.style.display = "none";
 						}
-					},
-				},
-				show_handcardbutton: {
-					name: "显示手牌按钮",
-					init: true,
-					unfrequent: true,
-					onclick(bool) {
-						game.saveConfig("show_handcardbutton", bool);
 					},
 				},
 				show_giveup: {
@@ -5465,71 +5457,6 @@ export class Library {
 				},
 			},
 		},
-		boss: {
-			enable: {
-				name: "开启",
-				init: false,
-				restart: true,
-				onswitch: function (bool) {
-					if (bool) {
-						var storage = { boss: {}, versus: {}, translate: {} };
-						var loadversus = function () {
-							game.loadModeAsync("versus", function (mode) {
-								for (var i in mode.translate) {
-									storage.translate[i] = mode.translate[i];
-								}
-								for (var i in mode.jiangeboss) {
-									if (mode.jiangeboss[i].isBossAllowed) {
-										storage.versus[i] = mode.jiangeboss[i];
-									}
-								}
-								localStorage.setItem("boss_storage_playpackconfig", JSON.stringify(storage));
-							});
-						};
-						game.loadModeAsync("boss", function (mode) {
-							for (var i in mode.translate) {
-								storage.translate[i] = mode.translate[i];
-							}
-							for (var i in mode.characterPack.mode_boss) {
-								if (mode.characterPack.mode_boss[i].isBossAllowed) {
-									storage.boss[i] = mode.characterPack.mode_boss[i];
-								}
-							}
-							loadversus();
-						});
-					} else {
-						localStorage.removeItem("boss_storage_playpackconfig");
-					}
-				},
-			},
-			intro: {
-				name: "将剑阁和挑战模式的武将添加到其它模式",
-				clear: true,
-				nopointer: true,
-			},
-			enableai: {
-				name: "随机选将可用",
-				init: false,
-			},
-			hide: {
-				name: "隐藏此扩展",
-				clear: true,
-				onclick() {
-					if (this.firstChild.innerHTML == "隐藏此扩展") {
-						this.firstChild.innerHTML = "此扩展将在重启后隐藏";
-						lib.config.hiddenPlayPack.add("boss");
-						if (!lib.config.prompt_hidepack) {
-							alert("隐藏的扩展包可通过选项-其它-重置隐藏内容恢复");
-							game.saveConfig("prompt_hidepack", true);
-						}
-					} else {
-						this.firstChild.innerHTML = "隐藏此扩展";
-						lib.config.hiddenPlayPack.remove("boss");
-					}
-					game.saveConfig("hiddenPlayPack", lib.config.hiddenPlayPack);
-				},
-			},
-		},
 		coin: {
 			enable: {
 				name: "开启",
@@ -5894,11 +5821,11 @@ export class Library {
 					init: "off",
 					item: {
 						sixiang: "四象标记",
-						specific: "专属技能",
+						specific: "天命",
 						off: "关闭",
 					},
 					restart: true,
-					intro: "为主公增加一个额外技能。<br><li>四象标记：主公随机获得一个四象标记（限发动一次）；每个回合结束时，若场上没有反贼，主公失去此标记。<br><li>专属技能：至少三名反贼的身份场，主公获得一个专属技能（无则改为〖天命〗）；一名角色阵亡后，若存活反贼数小于3，主公失去此技能。",
+					intro: "为主公增加一个额外技能。<br><li>四象标记：主公随机获得一个四象标记（限发动一次）；每个回合结束时，若场上没有反贼，主公失去此标记。<br><li>天命：至少三名反贼的身份场，主公获得〖天命〗；一名角色阵亡后，若存活反贼数小于3，主公失去此技能。",
 				},
 				connect_enable_mingcha: {
 					name: "启用明察",
@@ -6192,10 +6119,10 @@ export class Library {
 					item: {
 						off: "关闭",
 						sixiang: "四象标记",
-						specific: "专属技能",
+						specific: "天命",
 					},
 					restart: true,
-					intro: "为主公增加一个额外技能。<br><li>四象标记：主公随机获得一个四象标记（限发动一次）；每个回合结束时，若场上没有反贼，主公失去此标记。<br><li>专属技能：至少三名反贼的身份场，主公获得一个专属技能（无则改为〖天命〗）；一名角色阵亡后，若存活反贼数小于3，主公失去此技能。",
+					intro: "为主公增加一个额外技能。<br><li>四象标记：主公随机获得一个四象标记（限发动一次）；每个回合结束时，若场上没有反贼，主公失去此标记。<br><li>天命：至少三名反贼的身份场，主公获得〖天命〗；一名角色阵亡后，若存活反贼数小于3，主公失去此技能。",
 				},
 				free_choose: {
 					name: "自由选将",
@@ -6553,13 +6480,6 @@ export class Library {
 					frequent: true,
 					restart: true,
 				},
-				connect_qunlangCharacters: {
-					name: "使用群狼环鼎武将",
-					init: false,
-					frequent: true,
-					restart: true,
-					intro: "开启后，部分旧国战武将将替换为群狼环鼎修订版本，并隐藏对应的九变篇独立武将。",
-				},
 				get connect_separatism() {
 					return lib.mode.guozhan.config.separatism;
 				},
@@ -6588,19 +6508,6 @@ export class Library {
 					// frequent:true,
 					intro: "主将和副将都明置后，若为特定组合，可获得【珠联璧合】标记",
 				},
-				connect_junzhu: {
-					name: "替换君主",
-					init: true,
-					// frequent:true,
-					restart: true,
-					intro: "若开启此选项，玩家的第一个回合开始时，若其主武将牌有对应的君主武将牌且场上没有同势力的君主，则其可以将此武将牌替换为对应的君主武将牌，然后重新调整体力上限。若玩家的体力上限因此增大，则玩家回复等量的体力。",
-				},
-				connect_jinEx: {
-					name: "文德武备",
-					init: true,
-					restart: true,
-					intro: "若开启此选项，晋势力武将将使用OL【文德武备】版本；否则使用线下【紫气东来】【受命于天】版本。",
-				},
 				connect_change_card: {
 					name: "启用手气卡",
 					init: false,
@@ -6610,11 +6517,6 @@ export class Library {
 			},
 			config: {
 				update: function (config, map) {
-					if (config.onlyguozhan) {
-						map.junzhu.show();
-					} else {
-						map.junzhu.hide();
-					}
 					ui.aozhan_bgm = map.aozhan_bgm;
 					map.aozhan_bgm._link.config.updatex.call(map.aozhan_bgm, []);
 				},
@@ -6658,13 +6560,6 @@ export class Library {
 					frequent: true,
 					restart: true,
 					intro: "◇原鏖战：进入鏖战后，【桃】只能当做【杀】或【闪】使用或打出，不能用来回复体力。<br>◇九变鏖战：进入鏖战后，【桃】只能当做【酒】使用或打出，并且每轮开始时翻开一张场景牌并执行对应效果。<br>◇场景牌包括：不进则退、胜者为王、激励、祸起、落石、贱礼。",
-				},
-				qunlangCharacters: {
-					name: "使用群狼环鼎武将",
-					init: false,
-					frequent: true,
-					restart: true,
-					intro: "开启后，部分旧国战武将将替换为群狼环鼎修订版本，并隐藏对应的九变篇独立武将。",
 				},
 				separatism: {
 					name: "群雄割据",
@@ -6755,33 +6650,6 @@ export class Library {
 					},
 					frequent: true,
 					restart: true,
-				},
-				onlyguozhan: {
-					name: "使用国战武将",
-					init: true,
-					frequent: true,
-					restart: true,
-					intro: "开启武将技能将替换为国战版本并禁用非国战武将",
-				},
-				guozhanSkin: {
-					name: "使用国战皮肤",
-					init: true,
-					frequent: true,
-					restart: true,
-					intro: "开启此选项后，将会把有国战专属皮肤的武将替换为国战皮肤",
-				},
-				junzhu: {
-					name: "替换君主",
-					init: true,
-					// frequent:true,
-					restart: true,
-					intro: "若开启此选项，玩家的第一个回合开始时，若其主武将牌有对应的君主武将牌，则其可以将此武将牌替换为对应的君主武将牌，然后重新调整体力上限。若玩家的体力上限因此增大，则玩家回复等量的体力。",
-				},
-				jinEx: {
-					name: "文德武备",
-					init: true,
-					restart: true,
-					intro: "若开启此选项，晋势力武将将使用OL【文德武备】版本；否则使用线下【紫气东来】【受命于天】版本。",
 				},
 				double_hp: {
 					name: "双将体力上限",
@@ -7026,458 +6894,6 @@ export class Library {
 				},
 			},
 		},
-		versus: {
-			name: "对决",
-			connect: {
-				update: function (config, map) {
-					if (config.connect_versus_mode == "1v1") {
-						map.connect_choice_num.show();
-						map.connect_replace_number.show();
-					} else {
-						map.connect_choice_num.hide();
-						map.connect_replace_number.hide();
-					}
-					if (config.connect_versus_mode == "2v2" || config.connect_versus_mode == "3v3") {
-						map.connect_replace_handcard.show();
-						if (config.connect_versus_mode == "2v2") {
-							map.connect_olfeiyang_four.show();
-						} else {
-							map.connect_olfeiyang_four.hide();
-						}
-					} else {
-						map.connect_replace_handcard.hide();
-						map.connect_olfeiyang_four.hide();
-					}
-				},
-				connect_versus_mode: {
-					name: "游戏模式",
-					init: "1v1",
-					item: {
-						"1v1": "1v1",
-						"2v2": "2v2",
-						"3v3": "3v3",
-						"4v4": "4v4",
-						guandu: "官渡",
-					},
-					frequent: true,
-				},
-				connect_replace_handcard: {
-					name: "四号位保护",
-					init: true,
-					frequent: true,
-					intro: "最后行动的角色起始手牌数+1",
-				},
-				connect_olfeiyang_four: {
-					name: "四号位获得【飞扬】",
-					init: true,
-					frequent: true,
-					intro: "最后行动的角色获得技能【飞扬】（限定技，准备阶段，你可以弃置两张牌，然后弃置判定区的一张牌）",
-				},
-				connect_choice_num: {
-					name: "候选武将数",
-					init: "20",
-					frequent: true,
-					item: {
-						12: "12人",
-						16: "16人",
-						20: "20人",
-						24: "24人",
-						40: "40人",
-					},
-				},
-				connect_replace_number: {
-					name: "替补人数",
-					init: "2",
-					frequent: true,
-					item: {
-						0: "无",
-						1: "1人",
-						2: "2人",
-						3: "3人",
-						4: "4人",
-						5: "5人",
-					},
-				},
-			},
-			config: {
-				update: function (config, map) {
-					if (config.versus_mode == "four") {
-						map.change_choice.hide();
-						map.ladder.show();
-						if (config.ladder) {
-							map.ladder_monthly.show();
-							map.ladder_reset.show();
-						} else {
-							map.ladder_monthly.hide();
-							map.ladder_reset.hide();
-						}
-						map.enable_all.show();
-						map.enable_all_cards_four.show();
-						map.four_assign.show();
-						map.four_phaseswap.show();
-						map.expand_dialog.show();
-						map.fouralign.show();
-						map.edit_character_four.show();
-						map.reset_character_four.show();
-					} else {
-						map.change_choice.show();
-						map.ladder.hide();
-						map.ladder_monthly.hide();
-						map.ladder_reset.hide();
-						map.enable_all.hide();
-						map.enable_all_cards_four.hide();
-						map.four_assign.hide();
-						map.four_phaseswap.hide();
-						map.expand_dialog.hide();
-						map.fouralign.hide();
-						map.edit_character_four.hide();
-						map.reset_character_four.hide();
-					}
-					if (config.versus_mode == "three") {
-						map.edit_character_three.show();
-						map.reset_character_three.show();
-					} else {
-						map.edit_character_three.hide();
-						map.reset_character_three.hide();
-					}
-					if (config.versus_mode == "three" || config.versus_mode == "one") {
-						map.enable_all_three.show();
-						map.enable_all_cards.show();
-					} else {
-						map.enable_all_three.hide();
-						map.enable_all_cards.hide();
-					}
-					if (config.versus_mode == "jiange" || config.versus_mode == "two" || config.versus_mode == "endless" || config.versus_mode == "three" || config.versus_mode == "one" || config.versus_mode == "siguo") {
-						map.free_choose.show();
-					} else {
-						map.free_choose.hide();
-					}
-					if (config.versus_mode == "jiange") {
-						map.double_character_jiange.show();
-					} else {
-						map.double_character_jiange.hide();
-					}
-					if (config.versus_mode == "two") {
-						map.replace_handcard_two.show();
-						map.olfeiyang_four.show();
-						map.replace_character_two.show();
-						map.two_assign.show();
-						map.two_phaseswap.show();
-					} else {
-						map.replace_handcard_two.hide();
-						map.olfeiyang_four.hide();
-						map.replace_character_two.hide();
-						map.two_assign.hide();
-						map.two_phaseswap.hide();
-					}
-					if (config.versus_mode == "two" || config.versus_mode == "siguo" || config.versus_mode == "four") {
-						if (config.versus_mode == "four" && (config.four_assign || config.four_phaseswap)) {
-							map.change_identity.hide();
-						} else {
-							map.change_identity.show();
-						}
-					} else {
-						map.change_identity.hide();
-					}
-					if (config.versus_mode == "siguo") {
-						map.siguo_character.show();
-					} else {
-						map.siguo_character.hide();
-					}
-				},
-				versus_mode: {
-					name: "游戏模式",
-					init: "two",
-					item: {
-						four: "对抗",
-						three: "统率",
-						two: "欢乐",
-						guandu: "官渡",
-						jiange: "剑阁",
-						siguo: "四国",
-						standard: "自由",
-						// endless:'无尽',
-						// triple:'血战',
-						// one:'<span style="display:inline-block;width:100%;text-align:center">1v1</span>',
-					},
-					restart: true,
-					frequent: true,
-				},
-				ladder: {
-					name: "天梯模式",
-					init: true,
-					frequent: true,
-					restart: true,
-				},
-				ladder_monthly: {
-					name: "每月重置天梯",
-					init: true,
-					frequent: true,
-				},
-				enable_all: {
-					name: "启用全部武将",
-					init: false,
-					frequent: true,
-					restart: true,
-				},
-				enable_all_cards_four: {
-					name: "启用全部卡牌",
-					init: false,
-					frequent: true,
-					restart: true,
-				},
-				enable_all_three: {
-					name: "启用全部武将",
-					init: false,
-					frequent: true,
-					restart: true,
-				},
-				enable_all_cards: {
-					name: "启用全部卡牌",
-					init: false,
-					frequent: true,
-					restart: true,
-				},
-				four_assign: {
-					name: "代替队友选将",
-					init: false,
-					restart: true,
-				},
-				four_phaseswap: {
-					name: "代替队友行动",
-					init: false,
-					restart: true,
-				},
-				two_assign: {
-					name: "代替队友选将",
-					init: false,
-					restart: true,
-				},
-				two_phaseswap: {
-					name: "代替队友行动",
-					init: false,
-					restart: true,
-				},
-				free_choose: {
-					name: "自由选将",
-					init: true,
-					frequent: true,
-					onclick(bool) {
-						game.saveConfig("free_choose", bool, this._link.config.mode);
-						if (!ui.create.cheat2) {
-							return;
-						}
-						if (get.mode() != this._link.config.mode || (!_status.event.getParent().showConfig && !_status.event.showConfig)) {
-							return;
-						}
-						if (!ui.cheat2 && get.config("free_choose")) {
-							ui.create.cheat2();
-						} else if (ui.cheat2 && !get.config("free_choose")) {
-							ui.cheat2.close();
-							delete ui.cheat2;
-						}
-					},
-				},
-				fouralign: {
-					name: "自由选择阵型",
-					init: false,
-				},
-				change_identity: {
-					name: "自由选择座位",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("change_identity", bool, this._link.config.mode);
-						if (!_status.event.getParent().showConfig && !_status.event.showConfig) {
-							return;
-						}
-						if (_status.mode == "four") {
-							if (get.config("four_assign") || get.config("four_phaseswap")) {
-								return;
-							}
-							if (bool) {
-								if (_status.event.parent.addSetting) {
-									_status.event.parent.addSetting();
-								}
-							} else {
-								var seats = _status.event.parent.seatsbutton;
-								if (seats) {
-									while (seats.length) {
-										seats.shift().remove();
-									}
-									delete _status.event.parent.seatsbutton;
-								}
-							}
-						} else {
-							var dialog;
-							if (ui.cheat2 && ui.cheat2.backup) {
-								dialog = ui.cheat2.backup;
-							} else {
-								dialog = _status.event.dialog;
-							}
-							if (!_status.brawl || !_status.brawl.noAddSetting) {
-								if (!dialog.querySelector("table") && get.config("change_identity")) {
-									_status.event.getParent().addSetting(dialog);
-								} else {
-									_status.event.getParent().removeSetting(dialog);
-								}
-							}
-							ui.update();
-						}
-					},
-				},
-				change_choice: {
-					name: "开启换将卡",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("change_choice", bool, this._link.config.mode);
-						if (!_status.event.getParent().showConfig && !_status.event.showConfig) {
-							return;
-						}
-						if (!ui.cheat && get.config("change_choice")) {
-							ui.create.cheat();
-						} else if (ui.cheat && !get.config("change_choice")) {
-							ui.cheat.close();
-							delete ui.cheat;
-						}
-					},
-					frequent: true,
-				},
-				double_character_jiange: {
-					name: "双将模式",
-					init: false,
-					frequent: true,
-				},
-				replace_handcard_two: {
-					name: "四号位保护",
-					init: true,
-					frequent: true,
-					intro: "最后行动的角色起始手牌+1",
-				},
-				olfeiyang_four: {
-					name: "四号位获得【飞扬】",
-					init: true,
-					frequent: true,
-					intro: "最后行动的角色获得技能【飞扬】（限定技，准备阶段，你可以弃置两张牌，然后弃置判定区的一张牌）",
-				},
-				replace_character_two: {
-					name: "替补模式",
-					init: false,
-					frequent: true,
-					intro: "每个额外选择一名武将，死亡后用该武将代替重新上场，替补武将用完时失败",
-				},
-				expand_dialog: {
-					name: "默认展开选将框",
-					intro: "选将框打开时直接显示全部武将（可能使游戏在开始时卡顿）",
-					init: false,
-				},
-				siguo_character: {
-					name: "专属武将出场率",
-					init: "increase",
-					item: {
-						increase: "大概率",
-						normal: "默认概率",
-						off: "不出现",
-					},
-					frequent: true,
-				},
-				ladder_reset: {
-					name: "重置天梯数据",
-					onclick() {
-						var node = this;
-						if (node._clearing) {
-							game.save("ladder", {
-								current: 900,
-								top: 900,
-								month: new Date().getMonth(),
-							});
-							ui.ladder.innerHTML = "卫士五";
-							clearTimeout(node._clearing);
-							node.firstChild.innerHTML = "重置天梯数据";
-							delete node._clearing;
-							return;
-						}
-						node.firstChild.innerHTML = "单击以确认 (3)";
-						node._clearing = setTimeout(function () {
-							node.firstChild.innerHTML = "单击以确认 (2)";
-							node._clearing = setTimeout(function () {
-								node.firstChild.innerHTML = "单击以确认 (1)";
-								node._clearing = setTimeout(function () {
-									node.firstChild.innerHTML = "重置天梯数据";
-									delete node._clearing;
-								}, 1000);
-							}, 1000);
-						}, 1000);
-					},
-					clear: true,
-				},
-				edit_character_three: {
-					name: "编辑统率将池",
-					clear: true,
-					onclick() {
-						if (get.mode() != "versus") {
-							alert("请进入对决模式，然后再编辑将池");
-							return;
-						}
-						var map = get.config("character_three") || lib.choiceThree;
-						ui.create.editor({
-							language: "json",
-							value: JSON.stringify(map, null, 2),
-							saveInput: result => {
-								const character = JSON.parse(result);
-								if (!Array.isArray(character)) {
-									throw new Error("代码格式有错误，请对比示例代码仔细检查");
-								}
-								game.saveConfig("character_three", character, "versus");
-							},
-						});
-					},
-				},
-				reset_character_three: {
-					name: "重置统率将池",
-					intro: "将统率三军模式下的将池重置为默认将池",
-					clear: true,
-					onclick() {
-						if (confirm("该操作不可撤销！是否清除统率三军模式的自定义将池，并将其重置为默认将池？")) {
-							game.saveConfig("character_three", null, "versus");
-							alert("将池已重置");
-						}
-					},
-				},
-				edit_character_four: {
-					name: "编辑4v4将池",
-					clear: true,
-					onclick() {
-						if (get.mode() != "versus") {
-							alert("请进入对决模式，然后再编辑将池");
-							return;
-						}
-						var map = get.config("character_four") || lib.choiceFour;
-						ui.create.editor({
-							language: "json",
-							value: JSON.stringify(map, null, 2),
-							saveInput: result => {
-								const character = JSON.parse(result);
-								if (!Array.isArray(character)) {
-									throw new Error("代码格式有错误，请对比示例代码仔细检查");
-								}
-								game.saveConfig("character_four", character, "versus");
-							},
-						});
-					},
-				},
-				reset_character_four: {
-					name: "重置4v4将池",
-					intro: "将4v4模式下的将池重置为默认将池",
-					clear: true,
-					onclick() {
-						if (confirm("该操作不可撤销！是否清除4v4模式的自定义将池，并将其重置为默认将池？")) {
-							game.saveConfig("character_four", null, "versus");
-							alert("将池已重置");
-						}
-					},
-				},
-			},
-		},
 		connect: {
 			name: "联机",
 			config: {
@@ -7625,1130 +7041,6 @@ export class Library {
 						}
 					},
 					clear: true,
-				},
-			},
-		},
-		boss: {
-			name: "挑战",
-			config: {
-				free_choose: {
-					name: "自由选将",
-					init: true,
-					frequent: true,
-					onclick(bool) {
-						game.saveConfig("free_choose", bool, this._link.config.mode);
-						if (get.mode() != this._link.config.mode || (!_status.event.getParent().showConfig && !_status.event.showConfig)) {
-							return;
-						}
-						if (!ui.cheat2 && get.config("free_choose")) {
-							ui.create.cheat2();
-						} else if (ui.cheat2 && !get.config("free_choose")) {
-							ui.cheat2.close();
-							delete ui.cheat2;
-						}
-					},
-				},
-				change_choice: {
-					name: "开启换将卡",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("change_choice", bool, this._link.config.mode);
-						if (!_status.event.getParent().showConfig && !_status.event.showConfig) {
-							return;
-						}
-						if (!ui.cheat && get.config("change_choice")) {
-							ui.create.cheat();
-						} else if (ui.cheat && !get.config("change_choice")) {
-							ui.cheat.close();
-							delete ui.cheat;
-						}
-					},
-					frequent: true,
-				},
-				single_control: {
-					name: "单人控制",
-					init: true,
-					frequent: true,
-					onclick(bool) {
-						game.saveConfig("single_control", bool, this._link.config.mode);
-						if (ui.single_swap && game.me != game.boss) {
-							if (bool) {
-								ui.single_swap.style.display = "none";
-							} else {
-								ui.single_swap.style.display = "";
-							}
-						}
-					},
-					intro: "只控制一名角色，其他角色由AI控制",
-				},
-			},
-		},
-		doudizhu: {
-			name: "斗地主",
-			connect: {
-				update: function (config, map) {
-					if (config.connect_doudizhu_mode == "online") {
-						map.connect_change_card.hide();
-					} else {
-						map.connect_change_card.show();
-					}
-					if (config.connect_doudizhu_mode !== "normal") {
-						map.connect_double_character.hide();
-						if (config.connect_doudizhu_mode !== "kaihei") {
-							map.connect_choice_zhu.hide();
-							map.connect_choice_fan.hide();
-						} else {
-							map.connect_choice_zhu.show();
-							map.connect_choice_fan.show();
-						}
-						map.connect_enhance_dizhu.hide();
-						map.connect_enhance_nongmin.hide();
-						map.connect_feiyang_version.hide();
-					} else {
-						map.connect_double_character.show();
-						map.connect_choice_zhu.show();
-						map.connect_choice_fan.show();
-						map.connect_enhance_dizhu.show();
-						map.connect_enhance_nongmin.show();
-						map.connect_feiyang_version.show();
-					}
-				},
-				connect_doudizhu_mode: {
-					name: "游戏模式",
-					init: "normal",
-					item: {
-						normal: "休闲",
-						kaihei: "开黑",
-						huanle: "欢乐",
-						binglin: "兵临",
-						online: "智斗",
-					},
-					restart: true,
-					frequent: true,
-				},
-				connect_double_character: {
-					name: "双将模式",
-					init: false,
-					frequent: true,
-					restart: true,
-				},
-				connect_choice_zhu: {
-					name: "地主候选武将数",
-					init: 5,
-					input: true,
-					restart: true,
-					onblur(e) {
-						let text = e.target,
-							num = Number(text.innerText);
-						if (isNaN(num) || num < 1) {
-							num = 1;
-						} else if (!Number.isInteger(num)) {
-							num = Math.round(num);
-						}
-						text.innerText = num;
-						game.saveConfig("connect_choice_zhu", num, "doudizhu");
-					},
-				},
-				connect_choice_fan: {
-					name: "农民候选武将数",
-					init: 3,
-					input: true,
-					restart: true,
-					onblur(e) {
-						let text = e.target,
-							num = Number(text.innerText);
-						if (isNaN(num) || num < 1) {
-							num = 1;
-						} else if (!Number.isInteger(num)) {
-							num = Math.round(num);
-						}
-						text.innerText = num;
-						game.saveConfig("connect_choice_fan", num, "doudizhu");
-					},
-				},
-				connect_change_card: {
-					name: "启用手气卡",
-					init: false,
-					frequent: true,
-					restart: true,
-				},
-				connect_enhance_dizhu: {
-					name: "加强地主",
-					init: "disabled",
-					restart: true,
-					textMenu: this.setDoudizhuConfigIntro,
-					item: {
-						disabled: "禁用",
-						yinfu: "获得〖殷富〗",
-						kaihei: "获得〖强易〗",
-						qiangyi: "获得削弱〖强易〗",
-						oldshiqiang: "获得〖恃强〗",
-						shiqiang: "获得削弱〖恃强〗",
-					},
-				},
-				connect_enhance_nongmin: {
-					name: "农民遗产",
-					init: "mobile",
-					restart: true,
-					textMenu: this.setDoudizhuConfigIntro,
-					item: {
-						online: "OL版本",
-						mobile: "手杀版本",
-						decade: "十周年版本",
-					},
-				},
-				connect_feiyang_version: {
-					name: "〖飞扬〗版本",
-					init: "online",
-					restart: true,
-					textMenu: this.setDoudizhuConfigIntro,
-					item: {
-						online: "OL版本",
-						mobile: "手杀版本",
-						decade: "十周年版本",
-					},
-				},
-			},
-			config: {
-				update: function (config, map) {
-					if (config.doudizhu_mode == "online") {
-						map.change_card.hide();
-						map.edit_character.show();
-						map.reset_character.show();
-					} else {
-						map.change_card.show();
-						map.edit_character.hide();
-						map.reset_character.hide();
-					}
-					if (config.doudizhu_mode !== "normal") {
-						if (config.doudizhu_mode === "kaihei") {
-							map.choice_zhu.show();
-							map.choice_fan.show();
-						} else {
-							map.choice_zhu.hide();
-							map.choice_fan.hide();
-						}
-						map.double_character.hide();
-						map.free_choose.hide();
-						map.change_identity.hide();
-						map.change_choice.hide();
-						map.continue_game.hide();
-						map.dierestart.hide();
-						map.revive.hide();
-						map.enhance_dizhu.hide();
-						map.enhance_nongmin.hide();
-						map.feiyang_version.hide();
-					} else {
-						map.double_character.show();
-						map.choice_zhu.show();
-						map.choice_fan.show();
-						map.free_choose.show();
-						map.change_identity.show();
-						map.change_choice.show();
-						map.continue_game.show();
-						map.dierestart.show();
-						map.revive.show();
-						map.enhance_dizhu.show();
-						map.enhance_nongmin.show();
-						map.feiyang_version.show();
-					}
-					if (config.double_character && config.doudizhu_mode == "normal") {
-						map.double_hp.show();
-					} else {
-						map.double_hp.hide();
-					}
-				},
-				doudizhu_mode: {
-					name: "游戏模式",
-					init: "normal",
-					item: {
-						normal: "休闲",
-						kaihei: "开黑",
-						huanle: "欢乐",
-						binglin: "兵临",
-						online: "智斗",
-					},
-					restart: true,
-					frequent: true,
-				},
-				double_character: {
-					name: "双将模式",
-					init: false,
-					frequent: true,
-					restart: true,
-				},
-				double_hp: {
-					name: "双将体力上限",
-					init: "pingjun",
-					item: {
-						hejiansan: "和减三",
-						pingjun: "平均值",
-						zuidazhi: "最大值",
-						zuixiaozhi: "最小值",
-						zonghe: "相加",
-					},
-					restart: true,
-				},
-				choice_zhu: {
-					name: "地主候选武将数",
-					init: 5,
-					input: true,
-					restart: true,
-					onblur(e) {
-						let text = e.target,
-							num = Number(text.innerText);
-						if (isNaN(num) || num < 1) {
-							num = 1;
-						} else if (!Number.isInteger(num)) {
-							num = Math.round(num);
-						}
-						text.innerText = num;
-						game.saveConfig("choice_zhu", num, "doudizhu");
-					},
-				},
-				choice_fan: {
-					name: "农民候选武将数",
-					init: 3,
-					input: true,
-					restart: true,
-					onblur(e) {
-						let text = e.target,
-							num = Number(text.innerText);
-						if (isNaN(num) || num < 1) {
-							num = 1;
-						} else if (!Number.isInteger(num)) {
-							num = Math.round(num);
-						}
-						text.innerText = num;
-						game.saveConfig("choice_fan", num, "doudizhu");
-					},
-				},
-				free_choose: {
-					name: "自由选将",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("free_choose", bool, this._link.config.mode);
-						if (get.mode() != this._link.config.mode || (!_status.event.getParent().showConfig && !_status.event.showConfig)) {
-							return;
-						}
-						if (!ui.cheat2 && get.config("free_choose")) {
-							ui.create.cheat2();
-						} else if (ui.cheat2 && !get.config("free_choose")) {
-							ui.cheat2.close();
-							delete ui.cheat2;
-						}
-					},
-				},
-				change_identity: {
-					name: "自由选择身份和座位",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("change_identity", bool, this._link.config.mode);
-						if (!_status.event.getParent().showConfig && !_status.event.showConfig) {
-							return;
-						}
-						var dialog;
-						if (ui.cheat2 && ui.cheat2.backup) {
-							dialog = ui.cheat2.backup;
-						} else {
-							dialog = _status.event.dialog;
-						}
-						if (!_status.brawl || !_status.brawl.noAddSetting) {
-							if (!dialog.querySelector("table") && get.config("change_identity")) {
-								_status.event.getParent().addSetting(dialog);
-							} else {
-								_status.event.getParent().removeSetting(dialog);
-							}
-						}
-						ui.update();
-					},
-				},
-				change_choice: {
-					name: "开启换将卡",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("change_choice", bool, this._link.config.mode);
-						if (!_status.event.getParent().showConfig && !_status.event.showConfig) {
-							return;
-						}
-						if (!ui.cheat && get.config("change_choice")) {
-							ui.create.cheat();
-						} else if (ui.cheat && !get.config("change_choice")) {
-							ui.cheat.close();
-							delete ui.cheat;
-						}
-					},
-				},
-				change_card: {
-					name: "开启手气卡",
-					init: "disabled",
-					item: {
-						disabled: "禁用",
-						once: "一次",
-						twice: "两次",
-						unlimited: "无限",
-					},
-				},
-				continue_game: {
-					name: "显示再战",
-					init: false,
-					onclick(bool) {
-						game.saveConfig("continue_game", bool, this._link.config.mode);
-						if (get.config("continue_game")) {
-							if (!ui.continue_game && _status.over && !_status.brawl && !game.no_continue_game) {
-								ui.continue_game = ui.create.control("再战", game.reloadCurrent);
-							}
-						} else if (ui.continue_game) {
-							ui.continue_game.close();
-							delete ui.continue_game;
-						}
-					},
-					intro: "游戏结束后可选择用相同的武将再进行一局游戏",
-				},
-				dierestart: {
-					name: "死亡后显示重来",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("dierestart", bool, this._link.config.mode);
-						if (get.config("dierestart")) {
-							if (!ui.restart && game.me.isDead() && !_status.connectMode) {
-								ui.restart = ui.create.control("restart", game.reload);
-							}
-						} else if (ui.restart) {
-							ui.restart.close();
-							delete ui.restart;
-						}
-					},
-				},
-				revive: {
-					name: "死亡后显示复活",
-					init: false,
-					onclick(bool) {
-						game.saveConfig("revive", bool, this._link.config.mode);
-						if (get.config("revive")) {
-							if (!ui.revive && game.me.isDead()) {
-								ui.revive = ui.create.control("revive", ui.click.dierevive);
-							}
-						} else if (ui.revive) {
-							ui.revive.close();
-							delete ui.revive;
-						}
-					},
-				},
-				enhance_dizhu: {
-					name: "加强地主",
-					init: "disabled",
-					restart: true,
-					textMenu: this.setDoudizhuConfigIntro,
-					item: {
-						disabled: "禁用",
-						yinfu: "获得〖殷富〗",
-						kaihei: "获得〖强易〗",
-						qiangyi: "获得削弱〖强易〗",
-						oldshiqiang: "获得〖恃强〗",
-						shiqiang: "获得削弱〖恃强〗",
-					},
-				},
-				enhance_nongmin: {
-					name: "农民遗产",
-					init: "mobile",
-					restart: true,
-					textMenu: this.setDoudizhuConfigIntro,
-					item: {
-						online: "OL版本",
-						mobile: "手杀版本",
-						decade: "十周年版本",
-					},
-				},
-				feiyang_version: {
-					name: "〖飞扬〗版本",
-					init: "online",
-					restart: true,
-					textMenu: this.setDoudizhuConfigIntro,
-					item: {
-						online: "OL版本",
-						mobile: "手杀版本",
-						decade: "十周年版本",
-					},
-				},
-				edit_character: {
-					name: "编辑将池",
-					intro: "这里是智斗三国模式的武将将池。<br/>您可以在这里编辑对武将将池进行编辑，然后点击“保存”按钮即可保存。<br/>将池中的Key势力武将，仅同时在没有被禁用的情况下，才会出现在选将框中。<br/>而非Key势力的武将，只要所在的武将包没有被隐藏，即可出现在选将框中。<br/>该将池为单机模式/联机模式通用将池。在这里编辑后，即使进入联机模式，也依然会生效。<br/>但联机模式本身禁用的武将（如神貂蝉）不会出现在联机模式的选将框中。",
-					clear: true,
-					onclick() {
-						if (get.mode() != "doudizhu") {
-							alert("请进入斗地主模式，然后再编辑将池");
-							return;
-						}
-						var map = get.config("character_online") || lib.characterOnline;
-						ui.create.editor({
-							language: "json",
-							value: JSON.stringify(map, null, 2),
-							saveInput: result => {
-								const character = JSON.parse(result);
-								if (!get.is.object(character)) {
-									throw new Error("代码格式有错误，请对比示例代码仔细检查");
-								}
-								var groups = [];
-								for (var i in character) {
-									if (!Array.isArray(character[i])) {
-										throw new Error("请严格按照格式填写，不要写入不为数组的数据");
-									}
-									if (character[i].length >= 3) {
-										groups.push(i);
-									}
-								}
-								if (groups.length < 3) {
-									throw new Error("请保证至少写入了3个势力，且每个势力至少有3个武将");
-								}
-								game.saveConfig("character_online", character, "doudizhu");
-							},
-						});
-					},
-				},
-				reset_character: {
-					name: "重置将池",
-					intro: "将智斗三国模式下的将池重置为默认将池",
-					clear: true,
-					onclick() {
-						if (confirm("该操作不可撤销！是否清除智斗三国模式的自定义将池，并将其重置为默认将池？")) {
-							game.saveConfig("character_online", null, "doudizhu");
-							alert("将池已重置");
-						}
-					},
-				},
-			},
-		},
-		single: {
-			name: "单挑",
-			connect: {
-				connect_single_mode: {
-					name: "游戏模式",
-					init: "normal",
-					item: {
-						normal: "新1v1",
-						dianjiang: "点将单挑",
-						changban: "血战长坂坡",
-						wuxianhuoli: "无限火力",
-					},
-					restart: true,
-					frequent: true,
-					intro: "血战长坂坡和无限火力模式详见帮助",
-				},
-				connect_enable_jin: {
-					name: "启用晋势力武将",
-					init: false,
-					restart: true,
-					frequent: true,
-				},
-				connect_change_card: {
-					name: "启用手气卡",
-					init: false,
-					frequent: true,
-				},
-				connect_double_character: {
-					name: "启用双将",
-					init: "single",
-					item: {
-						single: "不启用",
-						double: "启用双将",
-						singble: "单双任选",
-					},
-					restart: true,
-				},
-				connect_double_hp: {
-					name: "双将体力上限",
-					init: "pingjun",
-					item: {
-						hejiansan: "和减三",
-						pingjun: "平均值",
-						zuidazhi: "最大值",
-						zuixiaozhi: "最小值",
-						zonghe: "相加",
-					},
-					restart: true,
-				},
-				update: function (config, map) {
-					if (config.connect_single_mode != "normal") {
-						map.connect_enable_jin.hide();
-					} else {
-						map.connect_enable_jin.show();
-					}
-					if (config.connect_single_mode != "wuxianhuoli") {
-						map.connect_change_card.hide();
-					} else {
-						map.connect_change_card.show();
-					}
-					if (config.connect_single_mode != "dianjiang") {
-						map.connect_double_character.hide();
-						map.connect_double_hp.hide();
-					} else {
-						map.connect_double_character.show();
-						if (["double", "singble"].includes(config.connect_double_character)) {
-							map.connect_double_hp.show();
-						} else {
-							map.connect_double_hp.hide();
-						}
-					}
-				},
-			},
-			config: {
-				single_mode: {
-					name: "游戏模式",
-					init: "normal",
-					item: {
-						normal: "新1v1",
-						dianjiang: "点将单挑",
-						changban: "血战长坂坡",
-						wuxianhuoli: "无限火力",
-					},
-					restart: true,
-					frequent: true,
-					intro: "血战长坂坡和无限火力模式详见帮助",
-				},
-				enable_jin: {
-					name: "启用晋势力武将",
-					init: false,
-					restart: true,
-					frequent: true,
-				},
-				change_card: {
-					name: "开启手气卡",
-					init: "disabled",
-					item: {
-						disabled: "禁用",
-						once: "一次",
-						twice: "两次",
-						unlimited: "无限",
-					},
-				},
-				double_character: {
-					name: "启用双将",
-					init: "single",
-					item: {
-						single: "不启用",
-						double: "启用双将",
-						singble: "单双任选",
-					},
-					restart: true,
-				},
-				double_hp: {
-					name: "双将体力上限",
-					init: "pingjun",
-					item: {
-						hejiansan: "和减三",
-						pingjun: "平均值",
-						zuidazhi: "最大值",
-						zuixiaozhi: "最小值",
-						zonghe: "相加",
-					},
-					restart: true,
-				},
-				single_control: {
-					name: "单人控制",
-					intro: "由玩家操作点将单挑的两名游戏角色",
-					init: false,
-					restart: true,
-				},
-				free_choose: {
-					name: "自由选将",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("free_choose", bool, this._link.config.mode);
-						if (get.mode() != this._link.config.mode || (!_status.event.getParent().showConfig && !_status.event.showConfig)) {
-							return;
-						}
-						if (!ui.cheat2 && get.config("free_choose")) {
-							ui.create.cheat2();
-						} else if (ui.cheat2 && !get.config("free_choose")) {
-							ui.cheat2.close();
-							delete ui.cheat2;
-						}
-					},
-				},
-				update: function (config, map) {
-					if (config.single_mode != "normal") {
-						map.enable_jin.hide();
-					} else {
-						map.enable_jin.show();
-					}
-					if (config.single_mode != "wuxianhuoli") {
-						map.change_card.hide();
-					} else {
-						map.change_card.show();
-					}
-					if (config.single_mode != "dianjiang") {
-						map.double_character.hide();
-						map.double_hp.hide();
-						map.single_control.hide();
-					} else {
-						map.double_character.show();
-						map.single_control.show();
-						if (["double", "singble"].includes(config.double_character)) {
-							map.double_hp.show();
-						} else {
-							map.double_hp.hide();
-						}
-					}
-					if (config.single_mode == "wuxianhuoli" || config.single_mode == "dianjiang") {
-						map.free_choose.show();
-					} else {
-						map.free_choose.hide();
-					}
-				},
-			},
-		},
-		chess: {
-			name: "战棋",
-			config: {
-				chess_mode: {
-					name: "游戏模式",
-					init: "combat",
-					item: {
-						combat: "自由",
-						three: "统率",
-						leader: "君主",
-					},
-					restart: true,
-					frequent: true,
-				},
-				update: function (config, map) {
-					if (config.chess_mode == "leader") {
-						map.chess_leader_save.show();
-						map.chess_leader_clear.show();
-						map.chess_leader_allcharacter.show();
-						map.chess_character.hide();
-					} else {
-						map.chess_leader_save.hide();
-						map.chess_leader_clear.hide();
-						map.chess_leader_allcharacter.hide();
-						map.chess_character.show();
-					}
-					if (config.chess_mode == "combat") {
-						// map.battle_number.show();
-						// map.chess_ordered.show();
-						map.free_choose.show();
-						map.change_choice.show();
-					} else {
-						// map.battle_number.hide();
-						// map.chess_ordered.hide();
-						map.free_choose.hide();
-						map.change_choice.hide();
-					}
-				},
-				chess_leader_save: {
-					name: "选择历程",
-					init: "save1",
-					item: {
-						save1: "一",
-						save2: "二",
-						save3: "三",
-						save4: "四",
-						save5: "五",
-					},
-					restart: true,
-					frequent: true,
-				},
-				chess_leader_allcharacter: {
-					name: "启用全部角色",
-					init: true,
-					onclick(bool) {
-						if (confirm("调整该设置将清除所有进度，是否继续？")) {
-							for (var i = 1; i < 6; i++) {
-								game.save("save" + i, null, "chess");
-							}
-							game.saveConfig("chess_leader_allcharacter", bool, "chess");
-							if (get.mode() == "chess") {
-								game.reload();
-							}
-							return;
-						} else {
-							this.classList.toggle("on");
-						}
-					},
-				},
-				chess_leader_clear: {
-					name: "清除进度",
-					onclick() {
-						var node = this;
-						if (node._clearing) {
-							for (var i = 1; i < 6; i++) {
-								game.save("save" + i, null, "chess");
-							}
-							game.reload();
-							return;
-						}
-						node._clearing = true;
-						node.firstChild.innerHTML = "单击以确认 (3)";
-						setTimeout(function () {
-							node.firstChild.innerHTML = "单击以确认 (2)";
-							setTimeout(function () {
-								node.firstChild.innerHTML = "单击以确认 (1)";
-								setTimeout(function () {
-									node.firstChild.innerHTML = "清除进度";
-									delete node._clearing;
-								}, 1000);
-							}, 1000);
-						}, 1000);
-					},
-					clear: true,
-					frequent: true,
-				},
-				// chess_treasure:{
-				// 	name:'战场机关',
-				// 	init:'0',
-				// 	frequent:true,
-				// 	item:{
-				// 		'0':'关闭',
-				// 		'0.1':'较少出现',
-				// 		'0.2':'偶尔出现',
-				// 		'0.333':'时常出现',
-				// 		'0.5':'频繁出现',
-				// 	}
-				// },
-				chess_obstacle: {
-					name: "随机路障",
-					init: "0.2",
-					item: {
-						0: "关闭",
-						0.2: "少量",
-						0.333: "中量",
-						0.5: "大量",
-					},
-					frequent: true,
-				},
-				show_range: {
-					name: "显示卡牌范围",
-					init: true,
-				},
-				show_distance: {
-					name: "显示距离",
-					init: true,
-				},
-				chess_character: {
-					name: "战棋武将",
-					init: true,
-					frequent: true,
-				},
-				chess_card: {
-					name: "战棋卡牌",
-					init: true,
-					frequent: true,
-				},
-				free_choose: {
-					name: "自由选将",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("free_choose", bool, this._link.config.mode);
-						if (get.mode() != this._link.config.mode || (!_status.event.getParent().showConfig && !_status.event.showConfig)) {
-							return;
-						}
-						if (!ui.cheat2 && get.config("free_choose")) {
-							ui.create.cheat2();
-						} else if (ui.cheat2 && !get.config("free_choose")) {
-							ui.cheat2.close();
-							delete ui.cheat2;
-						}
-					},
-				},
-				change_choice: {
-					name: "开启换将卡",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("change_choice", bool, this._link.config.mode);
-						if (!_status.event.getParent().showConfig && !_status.event.showConfig) {
-							return;
-						}
-						if (!ui.cheat && get.config("change_choice")) {
-							ui.create.cheat();
-						} else if (ui.cheat && !get.config("change_choice")) {
-							ui.cheat.close();
-							delete ui.cheat;
-						}
-					},
-				},
-				chessscroll_speed: {
-					name: "边缘滚动速度",
-					init: "20",
-					intro: "鼠标移至屏幕边缘时自动滚屏",
-					item: {
-						0: "不滚动",
-						10: "10格/秒",
-						20: "20格/秒",
-						30: "30格/秒",
-					},
-				},
-			},
-		},
-		tafang: {
-			name: "塔防",
-			config: {
-				tafang_turn: {
-					name: "游戏胜利",
-					init: "10",
-					frequent: true,
-					item: {
-						10: "十回合",
-						20: "二十回合",
-						30: "三十回合",
-						1000: "无限",
-					},
-				},
-				// tafang_size:{
-				// 	name:'战场大小',
-				// 	init:'9',
-				// 	frequent:true,
-				// 	item:{
-				// 		'6':'小',
-				// 		'9':'中',
-				// 		'12':'大',
-				// 	}
-				// },
-				tafang_difficulty: {
-					name: "战斗难度",
-					init: "2",
-					frequent: true,
-					item: {
-						1: "简单",
-						2: "普通",
-						3: "困难",
-					},
-				},
-				show_range: {
-					name: "显示卡牌范围",
-					init: true,
-				},
-				show_distance: {
-					name: "显示距离",
-					init: true,
-				},
-				chessscroll_speed: {
-					name: "边缘滚动速度",
-					intro: "鼠标移至屏幕边缘时自动滚屏",
-					init: "20",
-					item: {
-						0: "不滚动",
-						10: "10格/秒",
-						20: "20格/秒",
-						30: "30格/秒",
-					},
-				},
-			},
-		},
-		brawl: {
-			name: "乱斗",
-			config: {
-				huanhuazhizhan: {
-					name: "幻化之战",
-					init: true,
-					frequent: true,
-				},
-				new_huanhuazhizhan: {
-					name: "幻化三国",
-					init: true,
-					frequent: true,
-				},
-				duzhansanguo: {
-					name: "毒战三国",
-					init: true,
-					frequent: true,
-				},
-				daozhiyueying: {
-					name: "导师月英",
-					init: true,
-					frequent: true,
-				},
-				weiwoduzun: {
-					name: "唯我独尊",
-					init: true,
-					frequent: true,
-				},
-				tongxingzhizheng: {
-					name: "同姓之争",
-					init: true,
-					frequent: true,
-				},
-				jiazuzhizheng: {
-					name: "家族之争",
-					init: true,
-					frequent: true,
-				},
-				tongqueduopao: {
-					name: "铜雀夺袍",
-					init: true,
-					frequent: true,
-				},
-				tongjiangmoshi: {
-					name: "同将模式",
-					init: true,
-					frequent: true,
-				},
-				baiyidujiang: {
-					name: "白衣渡江",
-					init: true,
-					frequent: true,
-				},
-				qianlidanji: {
-					name: "千里单骑",
-					init: true,
-					frequent: true,
-				},
-				liangjunduilei: {
-					name: "两军对垒",
-					init: true,
-					frequent: true,
-				},
-				scene: {
-					name: "创建场景",
-					init: true,
-					frequent: true,
-				},
-			},
-		},
-		stone: {
-			name: "炉石",
-			config: {
-				// update:function(config,map){
-				// 	if(config.stone_mode=='deck'){
-				// 		// map.deck_length.show();
-				// 		// map.deck_repeat.show();
-				// 		map.random_length.hide();
-				// 		map.skill_bar.show();
-				// 	}
-				// 	else{
-				// 		// map.deck_length.hide();
-				// 		// map.deck_repeat.hide();
-				// 		map.random_length.show();
-				// 		map.skill_bar.hide();
-				// 	}
-				// },
-				// stone_mode:{
-				// 	name:'游戏模式',
-				// 	init:'deck',
-				// 	item:{
-				// 		deck:'构筑',
-				// 		random:'随机'
-				// 	},
-				// 	restart:true,
-				// 	frequent:true,
-				// },
-				// deck_length:{
-				// 	name:'卡组长度',
-				// 	init:'30',
-				// 	item:{
-				// 		'30':'30张',
-				// 		'50':'50张',
-				// 		'80':'80张',
-				// 	},
-				// 	frequent:true,
-				// },
-				// deck_repeat:{
-				// 	name:'重复卡牌',
-				// 	init:'2',
-				// 	item:{
-				// 		'2':'2张',
-				// 		'3':'3张',
-				// 		'5':'5张',
-				// 		'80':'无限',
-				// 	},
-				// 	frequent:true,
-				// },
-				// random_length:{
-				// 	name:'随从牌数量',
-				// 	init:'1/80',
-				// 	item:{
-				// 		'1/120':'少',
-				// 		'1/80':'中',
-				// 		'1/50':'多',
-				// 	},
-				// 	frequent:true,
-				// },
-				battle_number: {
-					name: "出场人数",
-					init: "1",
-					frequent: true,
-					item: {
-						1: "一人",
-						2: "两人",
-						3: "三人",
-						4: "四人",
-						6: "六人",
-						8: "八人",
-						10: "十人",
-					},
-					onclick(num) {
-						game.saveConfig("battle_number", num, this._link.config.mode);
-						if (_status.connectMode) {
-							return;
-						}
-						if (!_status.event.getParent().showConfig && !_status.event.showConfig) {
-							return;
-						}
-						if (_status.event.getParent().changeDialog) {
-							_status.event.getParent().changeDialog();
-						}
-					},
-				},
-				mana_mode: {
-					name: "行动值变化",
-					init: "inc",
-					item: {
-						inf: "涨落",
-						inc: "递增",
-					},
-					frequent: true,
-				},
-				skill_bar: {
-					name: "怒气值",
-					init: true,
-					frequent: true,
-					restart: true,
-				},
-				double_character: {
-					name: "双将模式",
-					init: false,
-					frequent: true,
-					restart: function () {
-						return _status.event.getParent().name != "chooseCharacter" || _status.event.name != "chooseButton";
-					},
-				},
-				free_choose: {
-					name: "自由选将",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("free_choose", bool, this._link.config.mode);
-						if (_status.connectMode) {
-							return;
-						}
-						if (get.mode() != this._link.config.mode || (!_status.event.getParent().showConfig && !_status.event.showConfig)) {
-							return;
-						}
-						if (!ui.cheat2 && get.config("free_choose")) {
-							ui.create.cheat2();
-						} else if (ui.cheat2 && !get.config("free_choose")) {
-							ui.cheat2.close();
-							delete ui.cheat2;
-						}
-					},
-				},
-				change_choice: {
-					name: "开启换将卡",
-					init: true,
-					onclick(bool) {
-						game.saveConfig("change_choice", bool, this._link.config.mode);
-						if (_status.connectMode) {
-							return;
-						}
-						if (!_status.event.getParent().showConfig && !_status.event.showConfig) {
-							return;
-						}
-						if (!ui.cheat && get.config("change_choice")) {
-							ui.create.cheat();
-						} else if (ui.cheat && !get.config("change_choice")) {
-							ui.cheat.close();
-							delete ui.cheat;
-						}
-					},
 				},
 			},
 		},
@@ -9183,12 +7475,10 @@ export class Library {
 		cfg() {
 			const mode = lib.config.all.mode.slice(0);
 			mode.remove("connect");
-			mode.remove("brawl");
 			const banned = ["shen_guanyu", "shen_caocao", "caopi", "re_daqiao", "caorui", "daqiao", "lingcao", "liuzan", "lusu", "luxun", "yanwen", "zhouyu", "ns_wangyue", "gw_yenaifa", "old_caozhen", "swd_jiangziya", "xuhuang", "maliang", "guojia", "simayi", "swd_kangnalishi", "hs_siwangzhiyi", "hs_nozdormu", "old_zhuzhi"];
 			const bannedcards = ["zengbin"];
 			const favs = ["hs_tuoqi", "hs_siwangxianzhi", "hs_xukongzhiying", "hs_hsjiasha", "gjqt_xieyi", "gjqt_yunwuyue", "gjqt_beiluo", "gjqt_cenying", "shen_lvmeng", "shen_zhaoyun", "shen_zhugeliang", "ow_ana", "chenlin", "ns_guanlu", "hs_guldan", "swd_guyue", "pal_jiangyunfan", "mtg_jiesi", "swd_lanyin", "pal_liumengli", "swd_muyun", "pal_nangonghuang", "swd_muyue", "pal_murongziying", "swd_qiner", "pal_shenqishuang", "hs_taisi", "wangji", "pal_xingxuan", "xunyou", "hs_yelise", "pal_yuejinzhao", "pal_yueqi", "gjqt_yuewuyi", "swd_yuxiaoxue", "ow_zhaliya", "zhangchunhua", "hs_zhihuanhua", "swd_zhiyin", "old_zhonghui", "gjqt_bailitusu", "hs_barnes", "ow_dva", "swd_hengai", "pal_jushifang", "hs_kazhakusi", "hs_lafamu", "ow_liekong", "hs_lreno", "pal_mingxiu", "swd_murongshi", "gw_oudimu", "gjqt_ouyangshaogong", "hs_pyros", "qinmi", "gw_sanhanya", "hs_selajin", "swd_shuwaner", "swd_situqiang", "hs_xialikeer", "pal_xuejian", "swd_yuchiyanhong", "swd_yuwentuo", "swd_zhaoyun", "zhugeliang", "gw_aigeleisi", "gw_aimin", "gjqt_aruan", "hs_aya", "swd_cheyun", "swd_chenjingchou", "gw_diandian", "swd_huzhongxian", "hs_jinglinglong", "hs_kaituozhe", "hs_kalimosi", "gw_linjing", "ow_luxiao", "re_luxun", "hs_morgl", "swd_sikongyu", "hs_sthrall", "sunquan", "sunshangxiang", "gw_yioufeisisp", "gw_yisilinni", "hs_yogg", "hs_ysera", "pal_yuntianhe", "zhugejin", "zhugeke", "gw_zhuoertan", "hs_anduin", "swd_anka", "ow_banzang", "ow_chanyata", "diaochan", "swd_duguningke", "sp_diaochan", "hetaihou", "ns_huamulan", "swd_huanglei", "swd_huanyuanzhi", "re_huatuo", "gw_huoge", "pal_jiangcheng", "yj_jushou", "swd_kendi", "yxs_libai", "mtg_lilianna", "xin_liru", "liuxie", "pal_lixiaoyao", "pal_longkui", "ns_nanhua", "swd_qi", "swd_septem", "gw_shasixiwusi", "ow_tianshi", "swd_weida", "gjqt_xiayize", "swd_xiyan", "hs_xsylvanas", "hs_yelinlonghou", "ow_yuanshi", "zuoci"];
 			const vintage = ["tianjian", "shuiyun", "zhuyue", "zhimeng", "poyun", "qianfang", "xfenxin", "danqing", "ywuhun", "tianwu", "xuelu", "shahun", "yuling", "duhun", "liaoyuan", "touxi", "wangchen", "poyue", "kunlunjing", "huanhun", "yunchou", "tuzhen", "cyqiaoxie", "mufeng", "duanyi", "guozao", "yaotong", "pozhen", "tanlin", "susheng", "jikong", "shouyin", "jilve", "hxunzhi", "huodan", "shanxian", "ziyu", "kuoyin", "feiren", "zihui", "jidong", "baoxue", "aqianghua", "maoding", "bfengshi", "zhongdun", "pingzhang", "maichong", "guozai", "jingxiang", "yuelu", "liechao", "fengnu", "hanshuang", "enze", "malymowang", "xshixin", "qingzun"];
-			const favmodes = ["versus|three", "versus|four", "versus|two", "chess|combat"];
 			for (let i = 0; i < mode.length; i++) {
 				game.saveConfig(mode[i] + "_banned", banned);
 				game.saveConfig(mode[i] + "_bannedcards", bannedcards);
@@ -9197,7 +7487,7 @@ export class Library {
 			characters.remove("standard");
 			characters.remove("old");
 			game.saveConfig("favouriteCharacter", favs);
-			game.saveConfig("favouriteMode", favmodes);
+			game.saveConfig("favouriteMode", []);
 			game.saveConfig("theme", "simple");
 			game.saveConfig("player_border", "slim");
 			game.saveConfig("cards", lib.config.all.cards);
@@ -9587,55 +7877,6 @@ export class Library {
 			for (let i = 0; i < Math.min(args.length, ui.dialog.buttons.length); i++) {
 				ui.dialog.buttons[i].link = args[i];
 			}
-		},
-		/**
-		 * 炉石模式可用，使用'spell_yexinglanghun'卡牌
-		 * @param { boolean } [me] 决定是自己还是对手使用'spell_yexinglanghun'卡牌
-		 */
-		uy(me) {
-			if (me) {
-				game.me.useCard({ name: "spell_yexinglanghun" }, game.me);
-			} else {
-				// player.getEnemy是炉石模式的函数
-				const enemy = game.me.getEnemy();
-				enemy.useCard({ name: "spell_yexinglanghun" }, enemy);
-			}
-		},
-		/**
-		 * 炉石模式可用，使用`spell_${name}`卡牌
-		 * @param { string } [name]
-		 * @param { boolean } [act]
-		 */
-		gs(name = "yexinglanghun", act) {
-			const card = game.createCard("spell_" + name);
-			game.me.node.handcards1.appendChild(card);
-			if (!act) {
-				game.me.actused = -99;
-			}
-			ui.updatehl();
-			delete _status.event._buttonChoice;
-			delete _status.event._cardChoice;
-			delete _status.event._targetChoice;
-			delete _status.event._skillChoice;
-			setTimeout(game.check, 300);
-		},
-		/**
-		 * 炉石模式可用，获得`stone_${name}_stonecharacter`卡牌
-		 * @param { string } [name]
-		 * @param { boolean } [act]
-		 */
-		gc(name = "falifulong", act) {
-			var card = game.createCard("stone_" + name + "_stonecharacter");
-			game.me.node.handcards1.appendChild(card);
-			if (!act) {
-				game.me.actused = -99;
-			}
-			ui.updatehl();
-			delete _status.event._buttonChoice;
-			delete _status.event._cardChoice;
-			delete _status.event._targetChoice;
-			delete _status.event._skillChoice;
-			setTimeout(game.check, 300);
 		},
 		/**
 		 * 进入/关闭快速自动测试模式(游戏速度最快)，只有游戏记录界面
@@ -10967,7 +9208,7 @@ export class Library {
 				if (lib.configOL.banned.includes(name) || lib.connectBanned.includes(name)) {
 					return true;
 				}
-				const doubleCharacter = lib.configOL.mode === "guozhan" || (lib.configOL.double_character && (lib.configOL.mode === "identity" || lib.configOL.mode === "stone")) || (lib.configOL.double_character_jiange && lib.configOL.mode === "versus" && _status.mode === "jiange");
+				const doubleCharacter = lib.configOL.mode === "guozhan" || (lib.configOL.double_character && lib.configOL.mode === "identity");
 				if (doubleCharacter && lib.config.forbiddouble.includes(name)) {
 					return true;
 				}
@@ -10975,7 +9216,7 @@ export class Library {
 				if (lib.config.banned.includes(name)) {
 					return true;
 				}
-				const doubleCharacter = get.mode() === "guozhan" || (get.config("double_character") && (lib.config.mode === "identity" || lib.config.mode === "stone")) || (get.config("double_character_jiange") && lib.config.mode === "versus" && _status.mode === "jiange");
+				const doubleCharacter = get.mode() === "guozhan" || (get.config("double_character") && lib.config.mode === "identity");
 				if (doubleCharacter && lib.config.forbiddouble.includes(name)) {
 					return true;
 				}
@@ -12509,6 +10750,8 @@ export class Library {
 				ui.create.connecting(true);
 			},
 			roomlist: function (list, events, clients, wsid) {
+				const unsupportedRooms = new Set(list.filter(room => !isSupportedRoom(room)).map(room => room[4]));
+				list = list.filter(isSupportedRoom);
 				game.send("server", "key", [game.onlineKey, lib.version]);
 				game.online = true;
 				game.onlinehall = true;
@@ -12580,14 +10823,14 @@ export class Library {
 						return false;
 					};
 					if (typeof lib.config.tmp_owner_roomId == "string") {
-						if (typeof game.roomId != "string" && !findRoom(lib.config.tmp_owner_roomId)) {
+						if (typeof game.roomId != "string" && !unsupportedRooms.has(lib.config.tmp_owner_roomId) && !findRoom(lib.config.tmp_owner_roomId)) {
 							lib.configOL.mode = lib.config.connect_mode;
 							game.roomId = lib.config.tmp_owner_roomId;
 						}
 						game.saveConfig("tmp_owner_roomId");
 					}
 					if (typeof lib.config.tmp_user_roomId == "string") {
-						if (typeof game.roomId != "string") {
+						if (typeof game.roomId != "string" && !unsupportedRooms.has(lib.config.tmp_user_roomId)) {
 							if (findRoom(lib.config.tmp_user_roomId)) {
 								game.roomId = lib.config.tmp_user_roomId;
 							} else {
@@ -12614,9 +10857,9 @@ export class Library {
 					}
 
 					if (typeof game.roomId == "string") {
-						var room = findRoom(game.roomId);
-						if (game.roomIdServer && room && (room.serving || !room.version)) {
-							console.log();
+						const roomId = game.roomId;
+						const room = findRoom(roomId);
+						if (unsupportedRooms.has(roomId) || (game.roomIdServer && room && (room.serving || !room.version))) {
 							if (lib.config.reconnect_info) {
 								lib.config.reconnect_info[2] = null;
 								game.saveConfig("reconnect_info", lib.config.reconnect_info);
@@ -12635,6 +10878,7 @@ export class Library {
 				}
 			},
 			updaterooms: function (list, clients) {
+				list = list.filter(isSupportedRoom);
 				if (ui.rooms) {
 					var map = {},
 						map2 = {};
@@ -12649,11 +10893,12 @@ export class Library {
 					}
 					ui.window.classList.add("more_room");
 					for (var i = 0; i < ui.rooms.length; i++) {
-						if (!map[ui.rooms[i].key]) {
+						const info = map[ui.rooms[i].key];
+						if (!info) {
 							ui.rooms[i].remove();
 							ui.rooms.splice(i--, 1);
 						} else {
-							ui.rooms[i].initRoom(list[i]);
+							ui.rooms[i].initRoom(info);
 						}
 					}
 					for (var i of list) {

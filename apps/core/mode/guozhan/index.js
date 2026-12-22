@@ -1,11 +1,10 @@
 import { lib, game, ui, get, ai, _status } from "noname";
 
 import { start, startBefore, onreinit } from "./src/main.js";
-import { pack, intro, sort, yingbian } from "./src/character/index.js";
+import { pack, sort } from "./src/character/index.js";
 import card from "./src/card/index.js";
 import skill from "./src/skill/index.js";
-import translate, { dynamic } from "./src/translate/index.js";
-import voices from "./src/voices/index.js";
+import translate from "./src/translate/index.js";
 import * as info from "./src/info/index.js";
 import { gamePatch, getPatch, contentPatch, playerPatch } from "./src/patch/index.js";
 import help from "./src/help/index.js";
@@ -31,24 +30,20 @@ export default {
 	characterPack: {
 		mode_guozhan: pack,
 	},
-	characterIntro: intro,
+
 	card,
 	guozhanPile: info.pile.normal,
 	skill,
 	translate: {
 		...translate,
-		...voices,
 	},
-	dynamicTranslate: dynamic,
-	characterSubstitute: info.substitute,
 
 	// 模式的其余内容（诸如武将等级）
 	aozhanRank: info.rank.aozhan,
 	guozhanRank: info.rank.guozhan,
 
 	// 特定配置下所需要的内容
-	junList: info.junList,
-	yingbian_guozhan: yingbian,
+
 	guozhanPile_yingbian: info.pile.yingbian,
 	guozhanPile_old: info.pile.old,
 	guozhanPile_jiubian: info.pile.jiubian,

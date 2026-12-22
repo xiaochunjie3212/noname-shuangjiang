@@ -162,7 +162,7 @@ Reflect.defineProperty(HTMLDivElement.prototype, "setBackground", {
 					if (mode === "guozhan") {
 						if (name.startsWith("gz_shibing")) {
 							name = name.slice(3, 11);
-						} else {
+						} else if (name.startsWith("gz_")) {
 							if (lib.config.mode_config.guozhan.guozhanSkin && nameinfo && nameinfo.hasSkinInGuozhan) {
 								gzbool = true;
 							}

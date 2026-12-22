@@ -142,14 +142,7 @@ export function loadCharacter(character: importCharacterConfig) {
 				break;
 			case "character":
 				if (!lib.config.characters.includes(name) && lib.config.mode !== "connect") {
-					if (lib.config.mode === "chess" && get.config("chess_mode") === "leader" && get.config("chess_leader_allcharacter")) {
-						for (const charaName in value) {
-							// @ts-expect-error ignore
-							lib.hiddenCharacters.push(charaName);
-						}
-					} else if (lib.config.mode !== "boss" || name !== "boss") {
-						break;
-					}
+					break;
 				}
 			// [falls through]
 			default:

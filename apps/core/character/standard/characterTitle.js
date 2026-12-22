@@ -28,7 +28,6 @@ export default {
 	xf_yiji: "礼仁同渡",
 	re_yuanshu: "野心渐增",
 	gongsunzan: "白马义从",
-	caozhang: "黄须儿",
 	std_panfeng: "桀骜不驯",
 	ganfuren: "昭烈皇后",
 	old_re_lidian: "学而不厌",

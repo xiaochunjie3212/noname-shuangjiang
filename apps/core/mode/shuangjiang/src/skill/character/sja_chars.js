@@ -7,17 +7,14 @@ import { lib, game, ui, get, _status } from "noname";
 export default {
 	/** 观星：结束阶段观星；若全部置于牌堆底，可再发动一次 */
 	sja_guanxing: {
-		audio: "guanxing",
+		audio: ["guanxing1.mp3", "guanxing2.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		frequent: true,
 		preHidden: true,
 		async content(event, trigger, player) {
 			const doGuanxing = async () => {
 				const num = Math.min(5, game.countPlayer());
-				const result = await player
-					.chooseToGuanxing(num)
-					.set("prompt", "观星：点击或拖动将牌移动到牌堆顶或牌堆底")
-					.forResult();
+				const result = await player.chooseToGuanxing(num).set("prompt", "观星：点击或拖动将牌移动到牌堆顶或牌堆底").forResult();
 				return result;
 			};
 			const first = await doGuanxing();
@@ -42,7 +39,7 @@ export default {
 
 	/** 空城：无手牌时不能成为杀/决斗目标 */
 	sja_kongcheng: {
-		audio: "kongcheng",
+		audio: ["kongcheng11.mp3", "kongcheng12.mp3"],
 		locked: true,
 		mod: {
 			targetEnabled(card, player, target) {
@@ -64,7 +61,7 @@ export default {
 		},
 	},
 	sja_kongcheng_log: {
-		audio: "kongcheng",
+		audio: ["kongcheng11.mp3", "kongcheng12.mp3"],
 		trigger: { player: "loseEnd" },
 		forced: true,
 		firstDo: true,
@@ -82,7 +79,7 @@ export default {
 	 * 洛神：准备阶段判定；黑获得并可重复；红获得后结束
 	 */
 	sja_luoshen: {
-		audio: "luoshen",
+		audio: ["luoshen1.mp3", "luoshen2.mp3"],
 		trigger: { player: "phaseZhunbeiBegin" },
 		frequent: true,
 		preHidden: true,
@@ -129,7 +126,7 @@ export default {
 
 	/** 傾國：黑色手牌当闪 */
 	sja_qingguo: {
-		audio: "qingguo",
+		audio: ["qingguo1.mp3", "qingguo2.mp3"],
 		enable: ["chooseToRespond", "chooseToUse"],
 		filterCard(card) {
 			return get.color(card) === "black";
@@ -163,7 +160,7 @@ export default {
 
 	/** 结姻 */
 	sja_jieyin: {
-		audio: "jieyin",
+		audio: ["jieyin1.mp3", "jieyin2.mp3"],
 		enable: "phaseUse",
 		filterCard: true,
 		usable: 1,
@@ -209,7 +206,7 @@ export default {
 
 	/** 枭姬 */
 	sja_xiaoji: {
-		audio: "xiaoji",
+		audio: ["xiaoji1.mp3", "xiaoji2.mp3"],
 		trigger: {
 			player: "loseAfter",
 			global: ["equipAfter", "addJudgeAfter", "gainAfter", "loseAsyncAfter", "addToExpansionAfter"],
@@ -244,7 +241,7 @@ export default {
 
 	/** 咆哮：杀无限次；本回合第二张杀摸一张 */
 	sja_paoxiao: {
-		audio: "paoxiao",
+		audio: ["paoxiao1.mp3", "paoxiao2.mp3"],
 		forced: true,
 		locked: true,
 		mod: {
@@ -265,7 +262,7 @@ export default {
 
 	/** 奸雄：受伤后获得伤害牌并摸一张 */
 	sja_jianxiong: {
-		audio: "jianxiong",
+		audio: ["jianxiong1.mp3", "jianxiong2.mp3"],
 		preHidden: true,
 		trigger: { player: "damageEnd" },
 		filter(event, player) {
@@ -298,7 +295,7 @@ export default {
 
 	/** 护驾：令其他魏势力角色替你出闪（非主公技） */
 	sja_hujia: {
-		audio: "hujia",
+		audio: ["hujia1.mp3", "hujia2.mp3"],
 		trigger: { player: ["chooseToRespondBefore", "chooseToUseBefore"] },
 		filter(event, player) {
 			if (event.responded || player.storage.sja_hujiaing) {
@@ -360,7 +357,7 @@ export default {
 	 * 奇袭：令目标猜花色；猜错可重选；最后展示手牌并按其错误次数弃其区域牌
 	 */
 	sja_qixi: {
-		audio: "qixi",
+		audio: ["qixi1.mp3", "qixi2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filter(event, player) {
@@ -380,10 +377,7 @@ export default {
 			while (remain.length) {
 				const result = await target
 					.chooseControl(remain)
-					.set(
-						"prompt",
-						`奇袭：请选择一个花色（${get.translation(player)}手牌中数量最多的花色为正确）`
-					)
+					.set("prompt", `奇袭：请选择一个花色（${get.translation(player)}手牌中数量最多的花色为正确）`)
 					.set("ai", () => {
 						const list = get.event().controls;
 						return list.randomGet();
@@ -429,7 +423,7 @@ export default {
 
 	/** 奋威：限定技，多目标锦囊对任意目标无效 */
 	sja_fenwei: {
-		audio: "fenwei",
+		audio: ["fenwei1.mp3", "fenwei2.mp3"],
 		limited: true,
 		skillAnimation: true,
 		animationColor: "wood",
@@ -468,7 +462,7 @@ export default {
 
 	/** 谦逊 */
 	sja_qianxun: {
-		audio: "qianxun",
+		audio: ["qianxun1.mp3", "qianxun2.mp3"],
 		locked: true,
 		mod: {
 			targetEnabled(card, player, target) {
@@ -481,7 +475,7 @@ export default {
 
 	/** 连营：失去全部手牌后，令至多X人各摸一张（仁德不触发） */
 	sja_lianying: {
-		audio: "lianying",
+		audio: ["lianying1.mp3", "lianying2.mp3"],
 		trigger: {
 			player: "loseAfter",
 			global: ["equipAfter", "addJudgeAfter", "gainAfter", "loseAsyncAfter", "addToExpansionAfter"],
@@ -521,11 +515,11 @@ export default {
 
 	/** 龙胆 */
 	sja_longdan: {
-		audio: "longdan_sha",
+		audio: ["longdan_sha1.mp3", "longdan_sha2.mp3"],
 		group: ["sja_longdan_sha", "sja_longdan_shan"],
 		subSkill: {
 			sha: {
-				audio: "longdan_sha",
+				audio: ["longdan_sha1.mp3", "longdan_sha2.mp3"],
 				enable: ["chooseToUse", "chooseToRespond"],
 				filterCard: { name: "shan" },
 				viewAs: { name: "sha" },
@@ -548,7 +542,7 @@ export default {
 				},
 			},
 			shan: {
-				audio: "longdan_sha",
+				audio: ["longdan_sha1.mp3", "longdan_sha2.mp3"],
 				enable: ["chooseToUse", "chooseToRespond"],
 				filterCard: { name: "sha" },
 				viewAs: { name: "shan" },
@@ -575,7 +569,7 @@ export default {
 
 	/** 涯角：回合外使用/打出手牌后亮牌堆顶 */
 	sja_yajiao: {
-		audio: "reyajiao",
+		audio: ["reyajiao1.mp3", "reyajiao2.mp3"],
 		trigger: { player: ["respond", "useCard"] },
 		frequent: true,
 		filter(event, player) {
@@ -628,7 +622,7 @@ export default {
 
 	/** 天妒 */
 	sja_tiandu: {
-		audio: "tiandu",
+		audio: ["tiandu1.mp3", "tiandu2.mp3"],
 		trigger: { player: "judgeEnd" },
 		preHidden: true,
 		frequent(event) {
@@ -647,7 +641,7 @@ export default {
 
 	/** 遗计：受伤后观看牌堆顶两张并分配 */
 	sja_yiji: {
-		audio: "yiji",
+		audio: ["yiji1.mp3", "yiji2.mp3"],
 		trigger: { player: "damageEnd" },
 		frequent: true,
 		filter(event) {
@@ -692,7 +686,7 @@ export default {
 
 	/** 刚烈：受伤后判定，红造成伤害，黑弃其一张牌 */
 	sja_ganglie: {
-		audio: "reganglie",
+		audio: ["reganglie1.mp3", "reganglie2.mp3"],
 		trigger: { player: "damageEnd" },
 		getIndex(event) {
 			return event.num;
@@ -709,9 +703,7 @@ export default {
 		logTarget: "source",
 		async content(event, trigger, player) {
 			const source = trigger.source;
-			const result = await player
-				.judge(card => (get.color(card) === "red" ? 1 : 0))
-				.forResult();
+			const result = await player.judge(card => (get.color(card) === "red" ? 1 : 0)).forResult();
 			if (!source?.isIn()) {
 				return;
 			}
@@ -729,7 +721,7 @@ export default {
 
 	/** 清俭：摸牌阶段外获得牌后交给其他角色，当前回合角色手牌上限+类别数 */
 	sja_qingjian: {
-		audio: "qingjian",
+		audio: ["qingjian1.mp3", "qingjian2.mp3"],
 		trigger: { player: "gainAfter" },
 		usable: 1,
 		filter(event, player) {
@@ -803,7 +795,7 @@ export default {
 
 	/** 仁德：交任意手牌；本阶段给出第二张时回复 */
 	sja_rende: {
-		audio: "rende",
+		audio: ["rende1.mp3", "rende2.mp3"],
 		enable: "phaseUse",
 		filterCard: true,
 		selectCard: [1, Infinity],
@@ -845,7 +837,7 @@ export default {
 
 	/** 武圣 */
 	sja_wusheng: {
-		audio: "wusheng",
+		audio: ["wusheng1.mp3", "wusheng2.mp3"],
 		enable: ["chooseToRespond", "chooseToUse"],
 		filterCard(card) {
 			return get.color(card) === "red";
@@ -871,7 +863,7 @@ export default {
 
 	/** 单骑：觉醒技 */
 	sja_danji: {
-		audio: "danji",
+		audio: ["danji1.mp3", "danji2.mp3"],
 		skillAnimation: true,
 		animationColor: "water",
 		trigger: { player: "phaseZhunbeiBegin" },
@@ -890,7 +882,7 @@ export default {
 
 	/** 马术 */
 	sja_mashu: {
-		audio: "mashu",
+		audio: false,
 		locked: true,
 		mod: {
 			globalFrom(from, to, distance) {
@@ -901,7 +893,7 @@ export default {
 
 	/** 怒斩 */
 	sja_nuzhan: {
-		audio: "nuzhan",
+		audio: false,
 		forced: true,
 		locked: true,
 		group: ["sja_nuzhan_trick", "sja_nuzhan_equip"],
@@ -911,12 +903,7 @@ export default {
 				forced: true,
 				popup: false,
 				filter(event) {
-					return (
-						event.card?.name === "sha" &&
-						event.addCount !== false &&
-						event.cards?.length === 1 &&
-						get.type(event.cards[0], "trick") === "trick"
-					);
+					return event.card?.name === "sha" && event.addCount !== false && event.cards?.length === 1 && get.type(event.cards[0], "trick") === "trick";
 				},
 				async content(event, trigger, player) {
 					trigger.addCount = false;
@@ -927,7 +914,7 @@ export default {
 				},
 			},
 			equip: {
-				audio: "nuzhan",
+				audio: false,
 				trigger: { player: "useCard1" },
 				forced: true,
 				popup: false,
@@ -943,7 +930,7 @@ export default {
 
 	/** 英姿 */
 	sja_yingzi: {
-		audio: "reyingzi",
+		audio: ["reyingzi1.mp3", "reyingzi2.mp3"],
 		forced: true,
 		locked: true,
 		trigger: { player: "phaseDrawBegin2" },
@@ -965,7 +952,7 @@ export default {
 	 * 反间：盖置手牌，目标选花色；对则拿走；错则你选展示弃同花色或造成伤害
 	 */
 	sja_fanjian: {
-		audio: "fanjian",
+		audio: ["fanjian1.mp3", "fanjian2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filter(event, player) {
@@ -1026,13 +1013,13 @@ export default {
 
 	/** 无双 */
 	sja_wushuang: {
-		audio: "wushuang",
+		audio: ["wushuang1.mp3", "wushuang2.mp3"],
 		forced: true,
 		locked: true,
 		group: ["sja_wushuang_sha", "sja_wushuang_juedou", "sja_wushuang_extra"],
 		subSkill: {
 			sha: {
-				audio: "wushuang",
+				audio: ["wushuang1.mp3", "wushuang2.mp3"],
 				trigger: { player: "useCardToPlayered" },
 				forced: true,
 				filter(event) {
@@ -1050,7 +1037,7 @@ export default {
 				},
 			},
 			juedou: {
-				audio: "wushuang",
+				audio: ["wushuang1.mp3", "wushuang2.mp3"],
 				trigger: { player: "useCardToPlayered", target: "useCardToTargeted" },
 				forced: true,
 				filter(event) {
@@ -1089,7 +1076,7 @@ export default {
 
 	/** 轻狡：结束阶段，若本回合对其他群势力造成过伤害则摸一张 */
 	sja_qingjiao: {
-		audio: "stdqingjiao",
+		audio: false,
 		forced: true,
 		locked: true,
 		trigger: { player: "phaseJieshuBegin" },
@@ -1103,7 +1090,7 @@ export default {
 
 	/** 反馈 */
 	sja_fankui: {
-		audio: "fankui",
+		audio: ["fankui1.mp3", "fankui2.mp3"],
 		trigger: { player: "damageEnd" },
 		logTarget: "source",
 		getIndex(event) {
@@ -1124,7 +1111,7 @@ export default {
 
 	/** 鬼才 */
 	sja_guicai: {
-		audio: "guicai",
+		audio: ["guicai1.mp3", "guicai2.mp3"],
 		trigger: { global: "judge" },
 		popup: false,
 		filter(event, player) {
@@ -1205,9 +1192,7 @@ export default {
 		async content(event, trigger, player) {
 			const target = event.target;
 			await player.damage(target);
-			const result = await player
-				.judge(card => (get.suit(card) === "heart" ? 1.5 : -1.5))
-				.forResult();
+			const result = await player.judge(card => (get.suit(card) === "heart" ? 1.5 : -1.5)).forResult();
 			if (result?.suit === "heart") {
 				await player.recover();
 			}
@@ -1230,12 +1215,12 @@ export default {
 
 	/** 落英：其他角色弃置/判定的♣入弃牌堆时可获得 */
 	sja_luoying: {
-		audio: "luoying",
+		audio: ["luoying1.mp3", "luoying2.mp3"],
 		group: ["sja_luoying_discard", "sja_luoying_judge"],
 		subfrequent: ["judge"],
 		subSkill: {
 			discard: {
-				audio: "luoying",
+				audio: ["luoying1.mp3", "luoying2.mp3"],
 				trigger: { global: "loseAfter" },
 				filter(event, player) {
 					if (event.type !== "discard" || event.getlx === false) {
@@ -1246,9 +1231,7 @@ export default {
 					if (evt?.cards) {
 						cards.removeArray(evt.cards);
 					}
-					return cards.some(
-						card => card.original !== "j" && get.suit(card, event.player) === "club" && get.position(card, true) === "d"
-					);
+					return cards.some(card => card.original !== "j" && get.suit(card, event.player) === "club" && get.position(card, true) === "d");
 				},
 				async cost(event, trigger, player) {
 					if (trigger.delay === false) {
@@ -1259,9 +1242,7 @@ export default {
 					if (evt?.cards) {
 						cards2.removeArray(evt.cards);
 					}
-					const cards = cards2.filter(
-						card => card.original !== "j" && get.suit(card, trigger.player) === "club" && get.position(card, true) === "d"
-					);
+					const cards = cards2.filter(card => card.original !== "j" && get.suit(card, trigger.player) === "club" && get.position(card, true) === "d");
 					if (!cards.length) {
 						return;
 					}
@@ -1285,7 +1266,7 @@ export default {
 				},
 			},
 			judge: {
-				audio: "luoying",
+				audio: ["luoying1.mp3", "luoying2.mp3"],
 				trigger: { global: "cardsDiscardAfter" },
 				filter(event, player) {
 					const evt = event.getParent()?.relatedEvent;
@@ -1325,11 +1306,11 @@ export default {
 
 	/** 酒诗：翻面视为用酒；受伤后若背面向上可翻回 */
 	sja_jiushi: {
-		audio: "jiushi1",
+		audio: ["jiushi11.mp3", "jiushi12.mp3"],
 		group: ["sja_jiushi_use", "sja_jiushi_turn"],
 		subSkill: {
 			use: {
-				audio: "jiushi1",
+				audio: ["jiushi11.mp3", "jiushi12.mp3"],
 				enable: "chooseToUse",
 				hiddenCard(player, name) {
 					return name === "jiu" && !player.isTurnedOver();
@@ -1374,7 +1355,7 @@ export default {
 				},
 			},
 			turn: {
-				audio: "jiushi1",
+				audio: ["jiushi11.mp3", "jiushi12.mp3"],
 				trigger: { player: "damageEnd" },
 				filter(event) {
 					return !!event.checkJiushi;
@@ -1392,7 +1373,7 @@ export default {
 
 	/** 天义：拼点；赢则杀增强，没赢则本回合不能出杀 */
 	sja_tianyi: {
-		audio: "tianyi",
+		audio: ["tianyi1.mp3", "tianyi2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filterTarget(card, player, target) {
@@ -1482,7 +1463,7 @@ export default {
 
 	/** 酣战：拼点前指定对方拼点牌；拼点后可获最大点数【杀】 */
 	sja_hanzhan: {
-		audio: "hanzhan",
+		audio: ["hanzhan1.mp3", "hanzhan2.mp3"],
 		trigger: { global: "chooseToCompareBegin" },
 		filter(event, player) {
 			if (player === event.player) {
@@ -1500,12 +1481,7 @@ export default {
 			return event.targets || event.target;
 		},
 		async cost(event, trigger, player) {
-			const targets =
-				player === trigger.player
-					? trigger.targets
-						? trigger.targets.slice(0)
-						: [trigger.target]
-					: [trigger.player];
+			const targets = player === trigger.player ? (trigger.targets ? trigger.targets.slice(0) : [trigger.target]) : [trigger.player];
 			const target = targets.find(t => t?.countCards("h"));
 			if (!target) {
 				return;
@@ -1545,7 +1521,7 @@ export default {
 		subfrequent: ["gain"],
 		subSkill: {
 			gain: {
-				audio: "hanzhan",
+				audio: ["hanzhan1.mp3", "hanzhan2.mp3"],
 				trigger: { global: "chooseToCompareAfter" },
 				filter(event, player) {
 					if (event.preserve) {
@@ -1616,7 +1592,7 @@ export default {
 
 	/** 散谣：出牌阶段各限一次，弃牌对体力/手牌最大者造成伤害 */
 	sja_sanyao: {
-		audio: "sanyao",
+		audio: ["sanyao1.mp3", "sanyao2.mp3"],
 		enable: "phaseUse",
 		filter(event, player) {
 			return player.countCards("he") > 0 && player.getStorage("sja_sanyao_used").length < 2;
@@ -1625,10 +1601,7 @@ export default {
 			dialog() {
 				const list = ["选择手牌数最多的一名角色", "选择体力值最大的一名角色"];
 				const choiceList = ui.create.dialog("散谣：请选择一项", "forcebutton", "hidden");
-				choiceList.add([
-					list.map((item, i) => [i, item]),
-					"textbutton",
-				]);
+				choiceList.add([list.map((item, i) => [i, item]), "textbutton"]);
 				return choiceList;
 			},
 			filter(button, player) {
@@ -1649,7 +1622,7 @@ export default {
 			},
 			backup(links) {
 				return {
-					audio: "sanyao",
+					audio: ["sanyao1.mp3", "sanyao2.mp3"],
 					filterTarget: [
 						(card, player, target) => {
 							const num = target.countCards("h");
@@ -1696,7 +1669,7 @@ export default {
 
 	/** 制蛮：造成伤害时可防止并获得其区域内一张牌 */
 	sja_zhiman: {
-		audio: "zhiman",
+		audio: ["zhiman1.mp3", "zhiman2.mp3"],
 		trigger: { source: "damageBegin2" },
 		filter(event, player) {
 			return player !== event.player;
@@ -1725,7 +1698,7 @@ export default {
 
 	/** 明策：交装备/杀，目标选摸牌或出杀 */
 	sja_mingce: {
-		audio: "mingce",
+		audio: ["mingce1.mp3", "mingce2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		position: "he",
@@ -1800,7 +1773,7 @@ export default {
 
 	/** 智迟：回合外受伤后本回合杀/普通锦囊无效 */
 	sja_zhichi: {
-		audio: "zhichi",
+		audio: ["zhichi1.mp3", "zhichi2.mp3"],
 		trigger: { player: "damageEnd" },
 		forced: true,
 		filter(event, player) {
@@ -1811,7 +1784,7 @@ export default {
 		},
 		subSkill: {
 			block: {
-				audio: "zhichi",
+				audio: ["zhichi1.mp3", "zhichi2.mp3"],
 				trigger: { target: "useCardToBefore" },
 				forced: true,
 				charlotte: true,
@@ -1842,7 +1815,7 @@ export default {
 
 	/** 奇策：全部手牌当任意普通锦囊 */
 	sja_qice: {
-		audio: "qice",
+		audio: ["qice1.mp3", "qice2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filter(event, player) {
@@ -1893,7 +1866,7 @@ export default {
 			},
 			backup(links) {
 				return {
-					audio: "qice",
+					audio: ["qice1.mp3", "qice2.mp3"],
 					filterCard: true,
 					selectCard: -1,
 					position: "h",
@@ -1928,7 +1901,7 @@ export default {
 
 	/** 智愚：受伤摸牌展示；同色则来源弃手牌 */
 	sja_zhiyu: {
-		audio: "zhiyu",
+		audio: ["zhiyu1.mp3", "zhiyu2.mp3"],
 		trigger: { player: "damageEnd" },
 		frequent: true,
 		preHidden: true,
@@ -1958,7 +1931,7 @@ export default {
 
 	/** 驱虎：与体力更大者拼点 */
 	sja_quhu: {
-		audio: "quhu",
+		audio: ["quhu1.mp3", "quhu2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filter(event, player) {
@@ -1999,11 +1972,7 @@ export default {
 			result: {
 				target(player, target) {
 					const att = get.attitude(player, target);
-					if (
-						game.hasPlayer(
-							current => current !== target && current !== player && target.inRange(current) && get.damageEffect(current, target, player) > 0
-						)
-					) {
+					if (game.hasPlayer(current => current !== target && current !== player && target.inRange(current) && get.damageEffect(current, target, player) > 0)) {
 						return att > 0 ? att / 2 : att;
 					}
 					return 0;
@@ -2015,7 +1984,7 @@ export default {
 
 	/** 节命：受伤令一名角色摸至体力上限 */
 	sja_jieming: {
-		audio: "jieming",
+		audio: ["jieming1.mp3", "jieming2.mp3"],
 		trigger: { player: "damageEnd" },
 		getIndex(event) {
 			return event.num;
@@ -2048,7 +2017,7 @@ export default {
 
 	/** 烈弓：指定杀目标后择一强化 */
 	sja_liegong: {
-		audio: "liegong",
+		audio: ["liegong1.mp3", "liegong2.mp3"],
 		trigger: { player: "useCardToTargeted" },
 		logTarget: "target",
 		filter(event, player) {
@@ -2095,19 +2064,14 @@ export default {
 			threaten: 0.5,
 			directHit_ai: true,
 			skillTagFilter(player, tag, arg) {
-				return (
-					arg?.target &&
-					arg?.card?.name === "sha" &&
-					get.attitude(player, arg.target) <= 0 &&
-					player.countCards("h") >= arg.target.countCards("h")
-				);
+				return arg?.target && arg?.card?.name === "sha" && get.attitude(player, arg.target) <= 0 && player.countCards("h") >= arg.target.countCards("h");
 			},
 		},
 	},
 
 	/** 国色：♦当乐或不乐后摸牌 */
 	sja_guose: {
-		audio: "guose",
+		audio: ["guose1.mp3", "guose2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		discard: false,
@@ -2119,11 +2083,7 @@ export default {
 		position: "hes",
 		filterCard: { suit: "diamond" },
 		filterTarget(card, player, target) {
-			if (
-				get.position(ui.selected.cards[0]) !== "s" &&
-				lib.filter.cardDiscardable(ui.selected.cards[0], player, "sja_guose") &&
-				target.hasJudge("lebu")
-			) {
+			if (get.position(ui.selected.cards[0]) !== "s" && lib.filter.cardDiscardable(ui.selected.cards[0], player, "sja_guose") && target.hasJudge("lebu")) {
 				return true;
 			}
 			if (player === target) {
@@ -2162,31 +2122,21 @@ export default {
 
 	/** 流离：转移杀 */
 	sja_liuli: {
-		audio: "liuli",
+		audio: ["liuli1.mp3", "liuli2.mp3"],
 		trigger: { target: "useCardToTarget" },
 		preHidden: true,
 		filter(event, player) {
 			if (event.card.name !== "sha" || !player.hasCards("he")) {
 				return false;
 			}
-			return game.hasPlayer(
-				current =>
-					player.inRange(current) &&
-					current !== event.player &&
-					current !== player &&
-					!!lib.filter.targetEnabled(event.card, event.player, current)
-			);
+			return game.hasPlayer(current => player.inRange(current) && current !== event.player && current !== player && !!lib.filter.targetEnabled(event.card, event.player, current));
 		},
 		async cost(event, trigger, player) {
 			event.result = await player
 				.chooseCardTarget({
 					filterTarget(card, player, target) {
 						const trigger = _status.event;
-						return (
-							player.inRange(target) &&
-							target !== trigger.source &&
-							!!lib.filter.targetEnabled(trigger.card, trigger.source, target)
-						);
+						return player.inRange(target) && target !== trigger.source && !!lib.filter.targetEnabled(trigger.card, trigger.source, target);
 					},
 					filterCard: lib.filter.cardDiscardable,
 					position: "he",
@@ -2215,11 +2165,11 @@ export default {
 
 	/** 安娴：杀伤害可防并弃摸；成为杀目标可弃牌无效 */
 	sja_anxian: {
-		audio: "anxian",
+		audio: ["anxian1.mp3", "anxian2.mp3"],
 		group: ["sja_anxian_source", "sja_anxian_target"],
 		subSkill: {
 			source: {
-				audio: "anxian",
+				audio: ["anxian1.mp3", "anxian2.mp3"],
 				trigger: { source: "damageBegin2" },
 				filter(event) {
 					return event.card?.name === "sha";
@@ -2237,7 +2187,7 @@ export default {
 				},
 			},
 			target: {
-				audio: "anxian",
+				audio: ["anxian1.mp3", "anxian2.mp3"],
 				trigger: { target: "useCardToTargeted" },
 				filter(event, player) {
 					return event.card.name === "sha" && event.player !== player && player.hasCards("h");
@@ -2268,7 +2218,7 @@ export default {
 
 	/** 离间：弃牌令一名角色对另一男性使用决斗 */
 	sja_lijian: {
-		audio: "lijian",
+		audio: ["lijian1.mp3", "lijian2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filter(event, player) {
@@ -2321,7 +2271,7 @@ export default {
 
 	/** 闭月：结束阶段摸1，无手牌摸2 */
 	sja_biyue: {
-		audio: "biyue",
+		audio: ["biyue1.mp3", "biyue2.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		frequent: true,
 		async content(event, trigger, player) {
@@ -2331,7 +2281,7 @@ export default {
 
 	/** 裸衣：亮顶3；可跳过摸牌获基本/武器/决斗，下回合前杀/决斗伤害+1 */
 	sja_luoyi: {
-		audio: "luoyi",
+		audio: ["luoyi1.mp3", "luoyi2.mp3"],
 		trigger: { player: "phaseDrawBegin1" },
 		forced: true,
 		locked: false,
@@ -2386,7 +2336,7 @@ export default {
 
 	/** 制衡：弃任意牌摸等量；与枭姬交互见 sja_xiaoji */
 	sja_zhiheng: {
-		audio: "zhiheng",
+		audio: ["zhiheng1.mp3", "zhiheng2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		position: "he",
@@ -2409,7 +2359,7 @@ export default {
 
 	/** 铁骑：判定；红则不可闪，黑则弃其一张 */
 	sja_tieji: {
-		audio: "tieji",
+		audio: ["tieji1.mp3", "tieji2.mp3"],
 		trigger: { player: "useCardToPlayered" },
 		filter(event) {
 			return event.card.name === "sha";
@@ -2420,9 +2370,7 @@ export default {
 		},
 		preHidden: true,
 		async content(event, trigger, player) {
-			const result = await player
-				.judge(card => (get.color(card) === "red" ? 2 : -0.5))
-				.forResult();
+			const result = await player.judge(card => (get.color(card) === "red" ? 2 : -0.5)).forResult();
 			if (result?.color === "red") {
 				trigger.getParent()?.directHit.add(trigger.target);
 			} else if (result?.color === "black" && trigger.target.countDiscardableCards(player, "he")) {
@@ -2441,22 +2389,14 @@ export default {
 
 	/** 好施：多摸2；手牌>5则交出半数给最少者 */
 	sja_haoshi: {
-		audio: "haoshi",
+		audio: ["haoshi1.mp3", "haoshi2.mp3"],
 		trigger: { player: "phaseDrawBegin2" },
 		filter(event) {
 			return !event.numFixed;
 		},
 		preHidden: true,
 		check(event, player) {
-			return (
-				player.countCards("h") + 2 + event.num <= 5 ||
-				game.hasPlayer(
-					target =>
-						player !== target &&
-						!game.hasPlayer(current => current !== player && current !== target && current.countCards("h") < target.countCards("h")) &&
-						get.attitude(player, target) > 0
-				)
-			);
+			return player.countCards("h") + 2 + event.num <= 5 || game.hasPlayer(target => player !== target && !game.hasPlayer(current => current !== player && current !== target && current.countCards("h") < target.countCards("h")) && get.attitude(player, target) > 0);
 		},
 		async content(event, trigger, player) {
 			trigger.num += 2;
@@ -2497,7 +2437,7 @@ export default {
 
 	/** 缔盟：弃X交换两名其他角色手牌 */
 	sja_dimeng: {
-		audio: "dimeng",
+		audio: ["dimeng1.mp3", "dimeng2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		position: "he",
@@ -2556,7 +2496,7 @@ export default {
 	/** 完杀：回合内濒死仅你与濒死者可用桃 */
 	sja_wansha: {
 		locked: true,
-		audio: "wansha",
+		audio: ["wansha1.mp3", "wansha2.mp3"],
 		global: "sja_wansha_block",
 		trigger: { global: "dying" },
 		priority: 15,
@@ -2571,24 +2511,12 @@ export default {
 				charlotte: true,
 				mod: {
 					cardSavable(card, player) {
-						if (
-							card.name === "tao" &&
-							_status.currentPhase?.isIn() &&
-							_status.currentPhase.hasSkill("sja_wansha") &&
-							_status.currentPhase !== player &&
-							!player.isDying()
-						) {
+						if (card.name === "tao" && _status.currentPhase?.isIn() && _status.currentPhase.hasSkill("sja_wansha") && _status.currentPhase !== player && !player.isDying()) {
 							return false;
 						}
 					},
 					cardEnabled(card, player) {
-						if (
-							card.name === "tao" &&
-							_status.currentPhase?.isIn() &&
-							_status.currentPhase.hasSkill("sja_wansha") &&
-							_status.currentPhase !== player &&
-							!player.isDying()
-						) {
+						if (card.name === "tao" && _status.currentPhase?.isIn() && _status.currentPhase.hasSkill("sja_wansha") && _status.currentPhase !== player && !player.isDying()) {
 							return false;
 						}
 					},
@@ -2599,7 +2527,7 @@ export default {
 
 	/** 乱武：限定；其他角色对最近目标出杀否则失体力 */
 	sja_luanwu: {
-		audio: "luanwu",
+		audio: ["luanwu1.mp3", "luanwu2.mp3"],
 		enable: "phaseUse",
 		filter(event, player) {
 			return game.hasPlayer(current => player !== current);
@@ -2629,10 +2557,7 @@ export default {
 							return false;
 						}
 						const dist = get.distance(player, aim);
-						if (
-							dist > 1 &&
-							game.hasPlayer(current => current !== player && get.distance(player, current) < dist)
-						) {
+						if (dist > 1 && game.hasPlayer(current => current !== player && get.distance(player, current) < dist)) {
 							return false;
 						}
 						return lib.filter.filterTarget.apply(this, arguments);
@@ -2660,7 +2585,7 @@ export default {
 
 	/** 帷幕：不能成为黑色锦囊目标 */
 	sja_weimu: {
-		audio: "weimu",
+		audio: ["weimu1.mp3", "weimu2.mp3"],
 		forced: true,
 		locked: true,
 		mod: {
@@ -2674,7 +2599,7 @@ export default {
 
 	/** 强袭：失1体力或弃武器，对攻击范围内造成1伤 */
 	sja_qiangxi: {
-		audio: "qiangxi",
+		audio: ["qiangxi1.mp3", "qiangxi2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filterCard(card) {
@@ -2717,7 +2642,7 @@ export default {
 
 	/** 狞恶：每回合第二次受伤后，若目标/来源为你则摸牌并弃其场上牌 */
 	sja_ninge: {
-		audio: "olninge",
+		audio: ["olninge1.mp3", "olninge2.mp3"],
 		trigger: { global: "damageEnd" },
 		forced: true,
 		logTarget: "player",
@@ -2739,23 +2664,14 @@ export default {
 
 	/** 突袭：少摸任意张，获得等量其他角色各一张手牌 */
 	sja_tuxi: {
-		audio: "retuxi",
+		audio: ["retuxi1.mp3", "retuxi2.mp3"],
 		trigger: { player: "phaseDrawBegin2" },
 		filter(event, player) {
-			return (
-				event.num > 0 &&
-				!event.numFixed &&
-				game.hasPlayer(target => target.countCards("h") > 0 && player !== target)
-			);
+			return event.num > 0 && !event.numFixed && game.hasPlayer(target => target.countCards("h") > 0 && player !== target);
 		},
 		async cost(event, trigger, player) {
 			event.result = await player
-				.chooseTarget(
-					get.prompt(event.skill),
-					`获得至多${get.cnNumber(trigger.num)}名角色的各一张手牌，然后少摸等量的牌`,
-					[1, trigger.num],
-					(card, player, target) => target.countCards("h") > 0 && player !== target
-				)
+				.chooseTarget(get.prompt(event.skill), `获得至多${get.cnNumber(trigger.num)}名角色的各一张手牌，然后少摸等量的牌`, [1, trigger.num], (card, player, target) => target.countCards("h") > 0 && player !== target)
 				.set("ai", target => 1 - get.attitude(get.player(), target))
 				.forResult();
 		},
@@ -2772,7 +2688,7 @@ export default {
 
 	/** 集智：用锦囊摸牌；摸到基本可弃并手牌上限+1 */
 	sja_jizhi: {
-		audio: "jizhi",
+		audio: ["jizhi1.mp3", "jizhi2.mp3"],
 		trigger: { player: "useCard" },
 		frequent: true,
 		filter(event) {
@@ -2822,7 +2738,7 @@ export default {
 
 	/** 奇才：锦囊无限距离；防具不可被其他角色弃置 */
 	sja_qicai: {
-		audio: "qicai",
+		audio: false,
 		forced: true,
 		locked: true,
 		mod: {
@@ -2842,7 +2758,7 @@ export default {
 
 	/** 英魂：已受伤时令其他角色摸弃；破虏使X+1 */
 	sja_yinghun: {
-		audio: "yinghun",
+		audio: ["yinghun1.mp3", "yinghun2.mp3"],
 		trigger: { player: "phaseZhunbeiBegin" },
 		filter(event, player) {
 			return player.getDamagedHp() > 0;
@@ -2894,7 +2810,7 @@ export default {
 
 	/** 破虏：击杀或死亡令任意角色摸X；并令英魂X+1 */
 	sja_polu: {
-		audio: "repolu",
+		audio: ["repolu1.mp3"],
 		trigger: {
 			source: "dieAfter",
 			player: "die",
@@ -2921,7 +2837,7 @@ export default {
 
 	/** 武烈：失去体力给目标防下一次伤害 */
 	sja_wulie: {
-		audio: "wulie",
+		audio: ["wulie1.mp3", "wulie2.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		limited: true,
 		skillAnimation: true,
@@ -2970,7 +2886,7 @@ export default {
 
 	/** 连环：♣当铁索（阶段限一次）或重铸；未横置目标随机弃手牌；升级可加目标 */
 	sja_lianhuan: {
-		audio: "lianhuan",
+		audio: ["lianhuan1.mp3", "lianhuan2.mp3"],
 		enable: "phaseUse",
 		filter(event, player) {
 			return player.hasCards("hs", card => get.suit(card) === "club");
@@ -3054,7 +2970,7 @@ export default {
 		subSkill: {
 			used: { charlotte: true },
 			discard: {
-				audio: "lianhuan",
+				audio: ["lianhuan1.mp3", "lianhuan2.mp3"],
 				trigger: { player: "useCardToPlayered" },
 				forced: true,
 				locked: false,
@@ -3076,11 +2992,7 @@ export default {
 			add: {
 				trigger: { player: "useCard2" },
 				filter(event, player) {
-					return (
-						event.card.name === "tiesuo" &&
-						player.storage.sja_lianhuan &&
-						game.hasPlayer(current => !event.targets.includes(current) && player.canUse(event.card, current))
-					);
+					return event.card.name === "tiesuo" && player.storage.sja_lianhuan && game.hasPlayer(current => !event.targets.includes(current) && player.canUse(event.card, current));
 				},
 				async cost(event, trigger, player) {
 					event.result = await player
@@ -3088,8 +3000,7 @@ export default {
 							prompt: get.prompt("sja_lianhuan_add"),
 							prompt2: `为${get.translation(trigger.card)}额外指定任意个目标`,
 							selectTarget: [1, Infinity],
-							filterTarget: (card, player, target) =>
-								!_status.event.sourcex.includes(target) && player.canUse(_status.event.card, target),
+							filterTarget: (card, player, target) => !_status.event.sourcex.includes(target) && player.canUse(_status.event.card, target),
 							ai: target => get.effect(target, _status.event.card, _status.event.player, _status.event.player),
 						})
 						.set("sourcex", trigger.targets)
@@ -3105,7 +3016,7 @@ export default {
 
 	/** 涅槃：濒死弃牌复原摸2回2，升级连环 */
 	sja_niepan: {
-		audio: "niepan",
+		audio: ["niepan1.mp3", "niepan2.mp3"],
 		enable: "chooseToUse",
 		mark: true,
 		skillAnimation: true,
@@ -3139,7 +3050,7 @@ export default {
 
 	/** 狂骨：对距离≤1造成伤害；满血摸牌否则回复 */
 	sja_kuanggu: {
-		audio: "kuanggu",
+		audio: ["kuanggu1.mp3", "kuanggu2.mp3"],
 		trigger: { source: "damageSource" },
 		filter(event) {
 			return event.checkKuanggu && event.num > 0;
@@ -3166,7 +3077,7 @@ export default {
 
 	/** 奇谋：失去任意体力，本回合距离-X且杀次数+X */
 	sja_qimou: {
-		audio: "qimou",
+		audio: ["qimou1.mp3", "qimou2.mp3"],
 		limited: true,
 		enable: "phaseUse",
 		skillAnimation: true,
@@ -3228,7 +3139,7 @@ export default {
 
 	/** 行殇：其他角色死亡时获其牌或回复 */
 	sja_xingshang: {
-		audio: "xingshang",
+		audio: ["xingshang1.mp3", "xingshang2.mp3"],
 		trigger: { global: "die" },
 		filter(event, player) {
 			return player.isDamaged() || event.player.countCards("hej") > 0;
@@ -3262,7 +3173,7 @@ export default {
 
 	/** 放逐：令其他角色弃X失体力或摸X翻面 */
 	sja_fangzhu: {
-		audio: "fangzhu",
+		audio: ["fangzhu1.mp3", "fangzhu2.mp3"],
 		trigger: { player: "damageEnd" },
 		async cost(event, trigger, player) {
 			event.result = await player
@@ -3286,10 +3197,7 @@ export default {
 			if (num > 0 && target.countCards("he")) {
 				const result = await target
 					.chooseToDiscard("he", num)
-					.set(
-						"prompt",
-						`弃置${get.cnNumber(num)}张牌并失去1点体力；或取消，摸${get.cnNumber(num)}张牌并将武将牌翻面`
-					)
+					.set("prompt", `弃置${get.cnNumber(num)}张牌并失去1点体力；或取消，摸${get.cnNumber(num)}张牌并将武将牌翻面`)
 					.set("ai", card => {
 						const p = get.player();
 						if (p.isTurnedOver() || get.event().num > 2) {
@@ -3315,7 +3223,7 @@ export default {
 
 	/** 颂威：每回合一次，其他魏势力黑色判定生效后摸牌 */
 	sja_songwei: {
-		audio: "songwei",
+		audio: ["songwei21.mp3", "songwei22.mp3"],
 		trigger: { global: "judgeEnd" },
 		usable: 1,
 		forced: true,
@@ -3332,7 +3240,7 @@ export default {
 
 	/** 克己：出牌阶段未用过不同色牌则本回合手牌上限+4 */
 	sja_keji: {
-		audio: "keji",
+		audio: ["keji1.mp3", "keji2.mp3"],
 		forced: true,
 		locked: true,
 		mod: {
@@ -3355,7 +3263,7 @@ export default {
 
 	/** 勤学：手牌比体力多≥3则减上限并获攻心 */
 	sja_qinxue: {
-		audio: "qinxue",
+		audio: ["qinxue1.mp3", "qinxue2.mp3"],
 		skillAnimation: true,
 		animationColor: "wood",
 		juexingji: true,
@@ -3374,7 +3282,7 @@ export default {
 
 	/** 攻心：看手牌，展示♥弃置或置顶 */
 	sja_gongxin: {
-		audio: "gongxin",
+		audio: ["gongxin1.mp3", "gongxin2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filterTarget(card, player, target) {
@@ -3416,19 +3324,15 @@ export default {
 
 	/** 神速：三项跳过并各视为出杀 */
 	sja_shensu: {
-		audio: "shensu1",
+		audio: ["shensu11.mp3", "shensu12.mp3"],
 		group: ["sja_shensu_judge", "sja_shensu_use", "sja_shensu_discard"],
 		subSkill: {
 			judge: {
-				audio: "shensu1",
+				audio: ["shensu11.mp3", "shensu12.mp3"],
 				trigger: { player: "phaseJudgeBefore" },
 				async cost(event, trigger, player) {
 					event.result = await player
-						.chooseTarget(
-							get.prompt("sja_shensu"),
-							"跳过判定阶段和摸牌阶段，视为使用一张无距离限制的【杀】",
-							(card, player, target) => player !== target && player.canUse({ name: "sha" }, target, false)
-						)
+						.chooseTarget(get.prompt("sja_shensu"), "跳过判定阶段和摸牌阶段，视为使用一张无距离限制的【杀】", (card, player, target) => player !== target && player.canUse({ name: "sha" }, target, false))
 						.set("ai", target => get.effect(target, { name: "sha" }, get.player(), get.player()))
 						.forResult();
 				},
@@ -3439,7 +3343,7 @@ export default {
 				},
 			},
 			use: {
-				audio: "shensu1",
+				audio: ["shensu11.mp3", "shensu12.mp3"],
 				trigger: { player: "phaseUseBefore" },
 				filter(event, player) {
 					return player.countCards("he", card => get.type(card) === "equip") > 0;
@@ -3472,15 +3376,11 @@ export default {
 				},
 			},
 			discard: {
-				audio: "shensu1",
+				audio: ["shensu11.mp3", "shensu12.mp3"],
 				trigger: { player: "phaseDiscardBefore" },
 				async cost(event, trigger, player) {
 					event.result = await player
-						.chooseTarget(
-							get.prompt("sja_shensu"),
-							"跳过弃牌阶段并将武将牌翻面，视为使用一张无距离限制的【杀】",
-							(card, player, target) => player !== target && player.canUse({ name: "sha" }, target, false)
-						)
+						.chooseTarget(get.prompt("sja_shensu"), "跳过弃牌阶段并将武将牌翻面，视为使用一张无距离限制的【杀】", (card, player, target) => player !== target && player.canUse({ name: "sha" }, target, false))
 						.set("ai", target => {
 							const p = get.player();
 							if (!p.needsToDiscard() && !p.isTurnedOver()) {
@@ -3501,7 +3401,7 @@ export default {
 
 	/** 祸首：南蛮无效；其他南蛮你为伤害来源 */
 	sja_huoshou: {
-		audio: "huoshou1",
+		audio: ["huoshou11.mp3", "huoshou12.mp3"],
 		locked: true,
 		group: ["sja_huoshou_immune", "sja_huoshou_source"],
 		ai: {
@@ -3515,7 +3415,7 @@ export default {
 		},
 		subSkill: {
 			immune: {
-				audio: "huoshou1",
+				audio: ["huoshou11.mp3", "huoshou12.mp3"],
 				trigger: { target: "useCardToBefore" },
 				forced: true,
 				priority: 15,
@@ -3527,7 +3427,7 @@ export default {
 				},
 			},
 			source: {
-				audio: "huoshou1",
+				audio: ["huoshou11.mp3", "huoshou12.mp3"],
 				trigger: { global: "useCard" },
 				forced: true,
 				filter(event, player) {
@@ -3542,7 +3442,7 @@ export default {
 
 	/** 再起：亮X+1张，♥回体力，其余获得 */
 	sja_zaiqi: {
-		audio: "zaiqi",
+		audio: ["zaiqi1.mp3", "zaiqi2.mp3"],
 		trigger: { player: "phaseDrawBegin1" },
 		filter(event, player) {
 			return !event.numFixed && player.isDamaged();
@@ -3553,11 +3453,7 @@ export default {
 		async content(event, trigger, player) {
 			trigger.changeToZero();
 			let cards = get.cards(player.getDamagedHp() + 1, true);
-			cards = (
-				await player
-					.showCards(cards, `${get.translation(player)}发动了【再起】`, true)
-					.forResult()
-			).cards;
+			cards = (await player.showCards(cards, `${get.translation(player)}发动了【再起】`, true).forResult()).cards;
 			let num = 0;
 			for (let i = 0; i < cards.length; i++) {
 				if (get.suit(cards[i]) === "heart") {
@@ -3576,7 +3472,7 @@ export default {
 
 	/** 巨象：南蛮无效；其他南蛮结算后获得 */
 	sja_juxiang: {
-		audio: "juxiang1",
+		audio: ["juxiang11.mp3", "juxiang12.mp3"],
 		locked: true,
 		group: ["sja_juxiang_immune", "sja_juxiang_gain"],
 		ai: {
@@ -3590,7 +3486,7 @@ export default {
 		},
 		subSkill: {
 			immune: {
-				audio: "juxiang1",
+				audio: ["juxiang11.mp3", "juxiang12.mp3"],
 				trigger: { target: "useCardToBefore" },
 				forced: true,
 				priority: 15,
@@ -3602,7 +3498,7 @@ export default {
 				},
 			},
 			gain: {
-				audio: "juxiang1",
+				audio: ["juxiang11.mp3", "juxiang12.mp3"],
 				trigger: { global: "useCardAfter" },
 				forced: true,
 				filter(event, player) {
@@ -3617,7 +3513,7 @@ export default {
 
 	/** 烈刃：杀指定目标后拼点；赢获牌，没赢互换拼点牌 */
 	sja_lieren: {
-		audio: "lieren",
+		audio: ["lieren1.mp3", "lieren2.mp3"],
 		trigger: { player: "useCardToPlayered" },
 		filter(event, player) {
 			return event.card.name === "sha" && player.canCompare(event.target);
@@ -3649,7 +3545,7 @@ export default {
 
 	/** 激昂：决斗/红杀指定或成为目标后摸牌 */
 	sja_jiang: {
-		audio: "jiang",
+		audio: ["jiang1.mp3", "jiang2.mp3"],
 		trigger: {
 			player: "useCardToPlayered",
 			target: "useCardToTargeted",
@@ -3668,7 +3564,7 @@ export default {
 
 	/** 魂姿：体力≤2减上限，获英姿英魂 */
 	sja_hunzi: {
-		audio: "hunzi",
+		audio: ["hunzi1.mp3", "hunzi2.mp3"],
 		skillAnimation: true,
 		animationColor: "wood",
 		juexingji: true,
@@ -3687,7 +3583,7 @@ export default {
 
 	/** 屯田：回合外失牌判定，非♥置为田；距离-田数 */
 	sja_tuntian: {
-		audio: "tuntian",
+		audio: ["tuntian1.mp3", "tuntian2.mp3"],
 		trigger: {
 			player: "loseAfter",
 			global: ["equipAfter", "addJudgeAfter", "gainAfter", "loseAsyncAfter", "addToExpansionAfter"],
@@ -3742,7 +3638,7 @@ export default {
 
 	/** 凿险：田≥3减上限获急袭 */
 	sja_zaoxian: {
-		audio: "zaoxian",
+		audio: ["zaoxian1.mp3", "zaoxian2.mp3"],
 		skillAnimation: true,
 		animationColor: "thunder",
 		juexingji: true,
@@ -3762,7 +3658,7 @@ export default {
 
 	/** 急袭：田当顺手 */
 	sja_jixi: {
-		audio: "jixi",
+		audio: ["jixi1.mp3", "jixi2.mp3"],
 		enable: "phaseUse",
 		filter(event, player) {
 			return player.getExpansions("sja_tuntian").length > 0 && event.filterCard({ name: "shunshou" }, player, event);
@@ -3781,7 +3677,7 @@ export default {
 			},
 			backup(links) {
 				return {
-					audio: "jixi",
+					audio: ["jixi1.mp3", "jixi2.mp3"],
 					selectCard: -1,
 					position: "x",
 					filterCard: card => card === lib.skill.sja_jixi_backup.card,
@@ -3807,7 +3703,7 @@ export default {
 
 	/** 雷击：用/打出闪后判定；♠2雷伤，♣回体力并1伤 */
 	sja_leiji: {
-		audio: "leiji",
+		audio: ["leiji1.mp3", "leiji2.mp3"],
 		trigger: { player: ["useCard", "respond"] },
 		filter(event) {
 			return event.card.name === "shan";
@@ -3845,32 +3741,28 @@ export default {
 
 	/** 鬼道：黑色牌改判定 */
 	sja_guidao: {
-		audio: "guidao",
+		audio: ["guidao1.mp3", "guidao2.mp3"],
 		trigger: { global: "judge" },
 		filter(event, player) {
 			return player.countCards("hes", { color: "black" }) > 0;
 		},
 		async cost(event, trigger, player) {
 			event.result = await player
-				.chooseCard(
-					`${get.translation(trigger.player)}的${trigger.judgestr || ""}判定为${get.translation(trigger.player.judging[0])}，${get.prompt(event.skill)}`,
-					"hes",
-					card => {
-						if (get.color(card) !== "black") {
-							return false;
-						}
-						const p = get.player();
-						const mod2 = game.checkMod(card, p, "unchanged", "cardEnabled2", p);
-						if (mod2 !== "unchanged") {
-							return !!mod2;
-						}
-						const mod = game.checkMod(card, p, "unchanged", "cardRespondable", p);
-						if (mod !== "unchanged") {
-							return !!mod;
-						}
-						return true;
+				.chooseCard(`${get.translation(trigger.player)}的${trigger.judgestr || ""}判定为${get.translation(trigger.player.judging[0])}，${get.prompt(event.skill)}`, "hes", card => {
+					if (get.color(card) !== "black") {
+						return false;
 					}
-				)
+					const p = get.player();
+					const mod2 = game.checkMod(card, p, "unchanged", "cardEnabled2", p);
+					if (mod2 !== "unchanged") {
+						return !!mod2;
+					}
+					const mod = game.checkMod(card, p, "unchanged", "cardRespondable", p);
+					if (mod !== "unchanged") {
+						return !!mod;
+					}
+					return true;
+				})
 				.set("ai", card => {
 					const trigger = get.event().getTrigger();
 					const p = get.player();
@@ -3912,7 +3804,7 @@ export default {
 
 	/** 据守：结束阶段翻面摸4弃1，装备则使用 */
 	sja_jushou: {
-		audio: "xinjushou",
+		audio: ["xinjushou1.mp3", "xinjushou2.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		async content(event, trigger, player) {
 			await player.turnOver();
@@ -3935,7 +3827,7 @@ export default {
 
 	/** 解围：装备当无懈；翻至正面可弃牌移场上牌（双将含孙尚香时不可移） */
 	sja_jiewei: {
-		audio: "jiewei",
+		audio: ["xinjiewei1.mp3", "xinjiewei2.mp3"],
 		enable: "chooseToUse",
 		filterCard: true,
 		position: "e",
@@ -3953,7 +3845,7 @@ export default {
 		group: "sja_jiewei_move",
 		subSkill: {
 			move: {
-				audio: "jiewei",
+				audio: ["xinjiewei1.mp3", "xinjiewei2.mp3"],
 				trigger: { player: "turnOverEnd" },
 				filter(event, player) {
 					if (player.isTurnedOver() || !player.canMoveCard()) {
@@ -3981,12 +3873,12 @@ export default {
 
 	/** 断粮：黑色非锦囊当兵粮；距离2可用 */
 	sja_duanliang: {
-		audio: "duanliang1",
+		audio: ["duanliang11.mp3", "duanliang12.mp3"],
 		group: ["sja_duanliang_view", "sja_duanliang_range"],
 		ai: { threaten: 1.2 },
 		subSkill: {
 			view: {
-				audio: "duanliang1",
+				audio: ["duanliang11.mp3", "duanliang12.mp3"],
 				enable: "chooseToUse",
 				filterCard(card) {
 					return get.color(card) === "black" && get.type(card) !== "trick" && get.type(card) !== "delay";
@@ -4016,7 +3908,7 @@ export default {
 
 	/** 截辎：其他角色非因兵粮跳过摸牌后摸一张 */
 	sja_jiezi: {
-		audio: "jiezi",
+		audio: ["jiezi1.mp3", "jiezi2.mp3"],
 		trigger: { global: ["phaseDrawSkipped", "phaseDrawCancelled"] },
 		forced: true,
 		filter(event, player) {
@@ -4041,7 +3933,7 @@ export default {
 
 	/** 乱击：两张同花色手牌当万箭 */
 	sja_luanji: {
-		audio: "luanji",
+		audio: ["luanji1.mp3", "luanji2.mp3"],
 		enable: "phaseUse",
 		position: "hs",
 		viewAs: { name: "wanjian" },
@@ -4063,23 +3955,19 @@ export default {
 
 	/** 血裔：锁定，手牌上限+2×其他群势力数（主公技文案，始终生效） */
 	sja_xueyi: {
-		audio: "xueyi",
+		audio: ["xueyi1.mp3", "xueyi2.mp3"],
 		forced: true,
 		locked: true,
 		mod: {
 			maxHandcard(player, num) {
-				return (
-					num +
-					2 *
-						game.countPlayer(current => current !== player && current.group === "qun")
-				);
+				return num + 2 * game.countPlayer(current => current !== player && current.group === "qun");
 			},
 		},
 	},
 
 	/** 猛进：杀被闪后弃其一张牌 */
 	sja_mengjin: {
-		audio: "mengjin",
+		audio: ["mengjin1.mp3", "mengjin2.mp3"],
 		trigger: { player: "shaMiss" },
 		filter(event) {
 			return event.target?.countCards("he") > 0;
@@ -4095,7 +3983,7 @@ export default {
 
 	/** 化身（简化）：准备阶段声明基本/普通锦囊牌名，本回合手牌可当该牌使用 */
 	sja_huashen: {
-		audio: "huashen2",
+		audio: ["huashen21.mp3", "huashen22.mp3"],
 		trigger: { player: "phaseZhunbeiBegin" },
 		async cost(event, trigger, player) {
 			const list = [];
@@ -4139,7 +4027,7 @@ export default {
 		onremove: true,
 		subSkill: {
 			view: {
-				audio: "huashen2",
+				audio: ["huashen21.mp3", "huashen22.mp3"],
 				enable: "chooseToUse",
 				filter(event, player) {
 					const name = player.storage.sja_huashen;
@@ -4172,7 +4060,7 @@ export default {
 
 	/** 新生（简化）：受到伤害后摸一张牌 */
 	sja_xinsheng: {
-		audio: "xinsheng",
+		audio: ["xinsheng1.mp3", "xinsheng2.mp3"],
 		trigger: { player: "damageEnd" },
 		frequent: true,
 		getIndex(event) {
@@ -4186,7 +4074,7 @@ export default {
 
 	/** 绝策：结束阶段对一名没有手牌的角色造成1伤 */
 	sja_juece: {
-		audio: "juece",
+		audio: ["juece1.mp3", "juece2.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		filter(event, player) {
 			return game.hasPlayer(current => current.countCards("h") === 0);
@@ -4204,7 +4092,7 @@ export default {
 
 	/** 灭计：黑色普通锦囊唯一目标时可额外指定一个目标 */
 	sja_mieji: {
-		audio: "mieji",
+		audio: ["mieji1.mp3", "mieji2.mp3"],
 		trigger: { player: "useCard2" },
 		filter(event, player) {
 			if (get.type(event.card) !== "trick" || get.color(event.card) !== "black") {
@@ -4217,12 +4105,7 @@ export default {
 			if (info.allowMultiple === false || info.multitarget) {
 				return false;
 			}
-			return game.hasPlayer(
-				current =>
-					!event.targets.includes(current) &&
-					lib.filter.targetEnabled2(event.card, player, current) &&
-					lib.filter.targetInRange(event.card, player, current)
-			);
+			return game.hasPlayer(current => !event.targets.includes(current) && lib.filter.targetEnabled2(event.card, player, current) && lib.filter.targetInRange(event.card, player, current));
 		},
 		async cost(event, trigger, player) {
 			event.result = await player
@@ -4245,7 +4128,7 @@ export default {
 
 	/** 焚城：限定技，其他角色弃X张（X=装备数且至少1）或受1点火伤 */
 	sja_fencheng: {
-		audio: "xinfencheng",
+		audio: ["xinfencheng1.mp3", "xinfencheng2.mp3"],
 		skillAnimation: "epic",
 		animationColor: "gray",
 		enable: "phaseUse",
@@ -4307,7 +4190,7 @@ export default {
 
 	/** 悲歌：有角色受杀伤害后弃牌判定 */
 	sja_beige: {
-		audio: "beige",
+		audio: ["beige1.mp3", "beige2.mp3"],
 		trigger: { global: "damageEnd" },
 		filter(event, player) {
 			return event.card?.name === "sha" && event.source?.isIn() && event.player?.isIn() && player.countCards("he") > 0;
@@ -4346,7 +4229,7 @@ export default {
 
 	/** 断肠：锁定技，死亡时令伤害来源失去所有技能 */
 	sja_duanchang: {
-		audio: "duanchang",
+		audio: ["duanchang1.mp3", "duanchang2.mp3"],
 		trigger: { player: "die" },
 		forced: true,
 		forceDie: true,
@@ -4369,7 +4252,7 @@ export default {
 
 	/** 巧变：弃一张手牌跳过判定/摸牌/出牌/弃牌阶段 */
 	sja_qiaobian: {
-		audio: "qiaobian",
+		audio: ["qiaobian1.mp3", "qiaobian2.mp3"],
 		trigger: {
 			player: ["phaseJudgeBefore", "phaseDrawBefore", "phaseUseBefore", "phaseDiscardBefore"],
 		},
@@ -4429,11 +4312,11 @@ export default {
 
 	/** 双雄：放弃摸牌判定，本回合异色手牌当决斗并获得判定牌 */
 	sja_shuangxiong: {
-		audio: "shuangxiong",
+		audio: ["shuangxiong1.mp3", "shuangxiong2.mp3"],
 		group: "sja_shuangxiong_judge",
 		subSkill: {
 			judge: {
-				audio: "shuangxiong",
+				audio: ["shuangxiong1.mp3", "shuangxiong2.mp3"],
 				trigger: { player: "phaseDrawBegin1" },
 				filter(event) {
 					return !event.numFixed;
@@ -4456,7 +4339,7 @@ export default {
 			view: {
 				charlotte: true,
 				onremove: true,
-				audio: "shuangxiong",
+				audio: ["shuangxiong1.mp3", "shuangxiong2.mp3"],
 				enable: "chooseToUse",
 				viewAs: { name: "juedou" },
 				position: "hs",
@@ -4483,7 +4366,7 @@ export default {
 
 	/** 不屈：濒死亮牌堆顶作创；点数重复则弃此创失败，否则回至1；手牌上限=创数 */
 	sja_buqu: {
-		audio: "buqu",
+		audio: ["buqu1.mp3", "buqu2.mp3"],
 		trigger: { player: "chooseToUseBefore" },
 		forced: true,
 		filter(event, player) {
@@ -4540,7 +4423,7 @@ export default {
 
 	/** 奋激：因弃置失手牌后若其没手牌，可失去1体力令其摸两张 */
 	sja_fenji: {
-		audio: "fenji",
+		audio: ["fenji1.mp3", "fenji2.mp3"],
 		trigger: { global: ["loseAfter", "loseAsyncAfter"] },
 		filter(event, player) {
 			if (event.type !== "discard") {
@@ -4575,7 +4458,7 @@ export default {
 
 	/** 挑衅：出牌阶段限一次，令攻击范围内角色对你用杀否则弃其牌 */
 	sja_tiaoxin: {
-		audio: "tiaoxin",
+		audio: ["tiaoxin1.mp3", "tiaoxin2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filterTarget(card, player, target) {
@@ -4584,12 +4467,15 @@ export default {
 		async content(event, trigger, player) {
 			const target = event.target;
 			const result = await target
-				.chooseToUse(function (card, player, event) {
-					if (get.name(card) !== "sha") {
-						return false;
-					}
-					return lib.filter.filterCard.apply(this, arguments);
-				}, `挑衅：对${get.translation(player)}使用一张【杀】，或令其弃置你的一张牌`)
+				.chooseToUse(
+					function (card, player, event) {
+						if (get.name(card) !== "sha") {
+							return false;
+						}
+						return lib.filter.filterCard.apply(this, arguments);
+					},
+					`挑衅：对${get.translation(player)}使用一张【杀】，或令其弃置你的一张牌`
+				)
 				.set("targetRequired", true)
 				.set("complexSelect", true)
 				.set("complexTarget", true)
@@ -4626,7 +4512,7 @@ export default {
 
 	/** 志继：觉醒技，准备阶段无手牌则摸/回、减上限、获观星 */
 	sja_zhiji: {
-		audio: "zhiji",
+		audio: ["zhiji1.mp3", "zhiji2.mp3"],
 		skillAnimation: true,
 		animationColor: "fire",
 		juexingji: true,
@@ -4646,7 +4532,7 @@ export default {
 
 	/** 无言：锁定技，你使用的锦囊与你成为锦囊目标均不造成伤害 */
 	sja_wuyan: {
-		audio: "wuyan",
+		audio: ["wuyan1.mp3", "wuyan2.mp3"],
 		trigger: { source: "damageBegin2", player: "damageBegin4" },
 		forced: true,
 		filter(event) {
@@ -4675,7 +4561,7 @@ export default {
 
 	/** 举荐：结束阶段弃非基本牌，令一名角色摸X并可回复（X=其已损失体力且至少1） */
 	sja_jujian: {
-		audio: "xinjujian",
+		audio: ["xinjujian1.mp3", "xinjujian2.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		filter(event, player) {
 			return player.countCards("he", card => get.type(card) !== "basic") > 0;
@@ -4716,7 +4602,7 @@ export default {
 
 	/** 享乐：成为杀目标后，来源须弃基本牌否则杀无效 */
 	sja_xiangle: {
-		audio: "xiangle",
+		audio: ["xiangle1.mp3", "xiangle2.mp3"],
 		trigger: { target: "useCardToTargeted" },
 		forced: true,
 		locked: true,
@@ -4750,7 +4636,7 @@ export default {
 
 	/** 放权：可跳过出牌阶段；回合结束弃一手牌令他人额外回合 */
 	sja_fangquan: {
-		audio: "fangquan",
+		audio: ["fangquan1.mp3", "fangquan2.mp3"],
 		trigger: { player: "phaseUseBefore" },
 		filter(event, player) {
 			return !player.hasSkill("sja_fangquan_turn");
@@ -4808,7 +4694,7 @@ export default {
 
 	/** 若愚：主公觉醒；体力唯一最少时减上限、回满、摸2、获激将 */
 	sja_ruoyu: {
-		audio: "ruoyu",
+		audio: ["ruoyu1.mp3", "ruoyu2.mp3"],
 		skillAnimation: true,
 		animationColor: "fire",
 		juexingji: true,
@@ -4832,7 +4718,7 @@ export default {
 
 	/** 激将：需要杀时令其他蜀势力替你出杀 */
 	sja_jijiang: {
-		audio: "jijiang1",
+		audio: ["jijiang11.mp3", "jijiang12.mp3"],
 		zhuSkill: true,
 		trigger: { player: ["chooseToRespondBefore", "chooseToUseBefore"] },
 		filter(event, player) {
@@ -4888,11 +4774,11 @@ export default {
 
 	/** 恩怨：受伤1点来源交♥手牌或失去1体力；回复时可令另一名角色摸1 */
 	sja_enyuan: {
-		audio: "enyuan",
+		audio: ["enyuan1.mp3", "enyuan2.mp3", "enyuan3.mp3", "enyuan4.mp3"],
 		group: ["sja_enyuan_damage", "sja_enyuan_recover"],
 		subSkill: {
 			damage: {
-				audio: "enyuan",
+				audio: ["enyuan1.mp3", "enyuan2.mp3", "enyuan3.mp3", "enyuan4.mp3"],
 				trigger: { player: "damageEnd" },
 				forced: true,
 				filter(event, player) {
@@ -4917,7 +4803,7 @@ export default {
 				},
 			},
 			recover: {
-				audio: "enyuan",
+				audio: ["enyuan1.mp3", "enyuan2.mp3", "enyuan3.mp3", "enyuan4.mp3"],
 				trigger: { player: "recoverEnd" },
 				filter(event, player) {
 					return event.num > 0 && game.hasPlayer(current => current !== player);
@@ -4938,7 +4824,7 @@ export default {
 
 	/** 眩惑：出牌阶段限一次，交一张牌；其须对你攻击范围内角色用杀，否则交给你两张牌 */
 	sja_xuanhuo: {
-		audio: "xuanhuo",
+		audio: ["xuanhuo1.mp3", "xuanhuo2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filter(event, player) {
@@ -4971,7 +4857,11 @@ export default {
 					const aim = choose.targets[0];
 					player.line(aim);
 					const result = await target
-						.chooseToUse(`对${get.translation(aim)}使用一张【杀】，或交给${get.translation(player)}两张牌`, card => get.name(card) === "sha", (card, p, t) => t === aim)
+						.chooseToUse(
+							`对${get.translation(aim)}使用一张【杀】，或交给${get.translation(player)}两张牌`,
+							card => get.name(card) === "sha",
+							(card, p, t) => t === aim
+						)
 						.set("targetRequired", true)
 						.set("complexSelect", true)
 						.set("addCount", false)
@@ -4994,7 +4884,7 @@ export default {
 
 	/** 父魂：两张手牌当杀；以此造成伤害后本回合获武圣+咆哮 */
 	sja_fuhun: {
-		audio: "fuhun",
+		audio: ["fuhun1.mp3", "fuhun2.mp3"],
 		enable: ["chooseToUse", "chooseToRespond"],
 		filterCard: true,
 		selectCard: 2,
@@ -5019,7 +4909,7 @@ export default {
 		group: "sja_fuhun_effect",
 		subSkill: {
 			effect: {
-				audio: "fuhun",
+				audio: ["fuhun1.mp3", "fuhun2.mp3"],
 				trigger: { source: "damageSource" },
 				forced: true,
 				filter(event, player) {
@@ -5038,18 +4928,14 @@ export default {
 
 	/** 龙吟：出牌阶段有人用杀时可弃1令不计次数；红色摸1 */
 	sja_longyin: {
-		audio: "longyin",
+		audio: ["longyin1.mp3", "longyin2.mp3"],
 		trigger: { global: "useCard" },
 		filter(event, player) {
 			return event.card?.name === "sha" && player.countCards("he") > 0 && event.player.isPhaseUsing();
 		},
 		async cost(event, trigger, player) {
 			event.result = await player
-				.chooseToDiscard(
-					get.prompt("sja_longyin"),
-					`弃置一张牌${get.color(trigger.card) === "red" ? "并摸一张牌" : ""}，令${get.translation(trigger.player)}本次使用的【杀】不计入次数`,
-					"he"
-				)
+				.chooseToDiscard(get.prompt("sja_longyin"), `弃置一张牌${get.color(trigger.card) === "red" ? "并摸一张牌" : ""}，令${get.translation(trigger.player)}本次使用的【杀】不计入次数`, "he")
 				.set("ai", card => {
 					if (get.attitude(get.player(), get.event().targetx) > 0) {
 						return 6 - get.value(card);
@@ -5078,7 +4964,7 @@ export default {
 
 	/** 巧说：出牌阶段开始拼点；赢下一张基本/锦囊可增减目标；没赢本回合不能用锦囊 */
 	sja_qiaoshui: {
-		audio: "qiaoshui",
+		audio: ["qiaoshui1.mp3", "qiaoshui2.mp3"],
 		trigger: { player: "phaseUseBegin" },
 		filter(event, player) {
 			return player.countCards("h") > 0;
@@ -5105,7 +4991,7 @@ export default {
 				},
 			},
 			win: {
-				audio: "qiaoshui",
+				audio: ["qiaoshui1.mp3", "qiaoshui2.mp3"],
 				trigger: { player: "useCard2" },
 				charlotte: true,
 				filter(event) {
@@ -5118,9 +5004,7 @@ export default {
 					let canAdd = false;
 					let canRemove = false;
 					if (trigger.targets && !info?.multitarget) {
-						canAdd = game.hasPlayer(
-							target => lib.filter.targetEnabled2(trigger.card, player, target) && !trigger.targets.includes(target)
-						);
+						canAdd = game.hasPlayer(target => lib.filter.targetEnabled2(trigger.card, player, target) && !trigger.targets.includes(target));
 						canRemove = trigger.targets.length > 1;
 					}
 					if (!canAdd && !canRemove) {
@@ -5168,7 +5052,7 @@ export default {
 
 	/** 纵玄：弃置入弃牌堆的牌可置于牌堆顶 */
 	sja_zongxuan: {
-		audio: "zongxuan",
+		audio: ["zongxuan1.mp3", "zongxuan2.mp3"],
 		trigger: { player: "loseAfter", global: "loseAsyncAfter" },
 		filter(event, player) {
 			if (event.type !== "discard" || event.getlx === false) {
@@ -5201,7 +5085,7 @@ export default {
 
 	/** 忠勇：杀结算后可将此杀交给非目标的其他角色 */
 	sja_zhongyong: {
-		audio: "zhongyong",
+		audio: ["zhongyong1.mp3", "zhongyong2.mp3"],
 		trigger: { player: "useCardAfter" },
 		filter(event, player) {
 			return event.card?.name === "sha" && event.cards?.filterInD().length > 0;
@@ -5224,7 +5108,7 @@ export default {
 
 	/** 督粮：获其一张手牌；令其观顶2获基本，或其下摸牌+1 */
 	sja_duliang: {
-		audio: "duliang",
+		audio: ["duliang1.mp3", "duliang2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filterTarget(card, player, target) {
@@ -5280,7 +5164,7 @@ export default {
 
 	/** 腹鳞：本回合获得的牌不计入手牌上限 */
 	sja_fulin: {
-		audio: "fulin",
+		audio: ["fulin1.mp3", "fulin2.mp3"],
 		forced: true,
 		locked: true,
 		trigger: { player: "phaseDiscardBegin" },
@@ -5330,7 +5214,7 @@ export default {
 
 	/** 骁果：其他角色结束阶段弃基本，其弃装备或受你1点伤害 */
 	sja_xiaoguo: {
-		audio: "xiaoguo",
+		audio: ["xiaoguo1.mp3", "xiaoguo2.mp3"],
 		trigger: { global: "phaseJieshuBegin" },
 		filter(event, player) {
 			return event.player.isIn() && event.player !== player && player.countCards("h", { type: "basic" }) > 0;
@@ -5366,7 +5250,7 @@ export default {
 
 	/** 恂恂：摸牌阶段可观顶4，2顶2底 */
 	sja_xunxun: {
-		audio: "xunxun",
+		audio: ["xunxun1.mp3", "xunxun2.mp3"],
 		trigger: { player: "phaseDrawBegin1" },
 		frequent: true,
 		async content(event, trigger, player) {
@@ -5391,7 +5275,7 @@ export default {
 
 	/** 忘隙：造成/受到1点伤害后可与对方各摸1 */
 	sja_wangxi: {
-		audio: "wangxi",
+		audio: ["wangxi1.mp3", "wangxi2.mp3"],
 		trigger: { player: "damageEnd", source: "damageSource" },
 		getIndex: event => event.num,
 		filter(event) {
@@ -5411,7 +5295,7 @@ export default {
 
 	/** 援护：结束阶段将装备置入空栏；武器摸1；防具其回复；坐骑弃其判定区一张 */
 	sja_yuanhu: {
-		audio: "yuanhu",
+		audio: ["yuanhu1.mp3", "yuanhu2.mp3", "yuanhu3.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		filter(event, player) {
 			return player.countCards("h", { type: "equip" }) > 0;
@@ -5460,7 +5344,7 @@ export default {
 
 	/** 毅重：防具栏空时黑色杀无效 */
 	sja_yizhong: {
-		audio: "yizhong",
+		audio: ["yizhong1.mp3", "yizhong2.mp3"],
 		trigger: { target: "shaBefore" },
 		forced: true,
 		locked: true,
@@ -5483,7 +5367,7 @@ export default {
 
 	/** 节钺：结束阶段弃牌令其交“节”或你弃其牌；有节可将红/黑手牌当闪/无懈；准备阶段获节 */
 	sja_jieyue: {
-		audio: "jieyue",
+		audio: ["jieyue1.mp3", "jieyue2.mp3", "jieyue3.mp3", "jieyue4.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		marktext: "节",
 		intro: { content: "expansion", markcount: "expansion" },
@@ -5528,7 +5412,7 @@ export default {
 		group: ["sja_jieyue_shan", "sja_jieyue_wuxie", "sja_jieyue_gain"],
 		subSkill: {
 			shan: {
-				audio: "jieyue",
+				audio: ["jieyue1.mp3", "jieyue2.mp3", "jieyue3.mp3", "jieyue4.mp3"],
 				enable: ["chooseToRespond", "chooseToUse"],
 				filterCard(card) {
 					return get.color(card) === "red";
@@ -5543,7 +5427,7 @@ export default {
 				ai: { respondShan: true },
 			},
 			wuxie: {
-				audio: "jieyue",
+				audio: ["jieyue1.mp3", "jieyue2.mp3", "jieyue3.mp3", "jieyue4.mp3"],
 				enable: "chooseToUse",
 				filterCard(card) {
 					return get.color(card) === "black";
@@ -5559,7 +5443,7 @@ export default {
 				},
 			},
 			gain: {
-				audio: "jieyue",
+				audio: ["jieyue1.mp3", "jieyue2.mp3", "jieyue3.mp3", "jieyue4.mp3"],
 				trigger: { player: "phaseZhunbeiBegin" },
 				forced: true,
 				filter(event, player) {
@@ -5574,7 +5458,7 @@ export default {
 
 	/** 将驰：摸牌时可多摸不能出杀，或少摸杀无限距且+1次 */
 	sja_jiangchi: {
-		audio: "jiangchi",
+		audio: ["jiangchi1.mp3", "jiangchi2.mp3"],
 		trigger: { player: "phaseDrawBegin2" },
 		filter(event) {
 			return !event.numFixed;
@@ -5636,7 +5520,7 @@ export default {
 
 	/** 慷忾：距离1内角色成为杀目标后摸1，可交牌展示；装备则其可使用 */
 	sja_kaikang: {
-		audio: "kaikang",
+		audio: ["kaikang1.mp3", "kaikang2.mp3"],
 		trigger: { global: "useCardToTargeted" },
 		filter(event, player) {
 			return event.card?.name === "sha" && get.distance(player, event.target) <= 1 && event.target.isIn();
@@ -5668,12 +5552,12 @@ export default {
 
 	/** 庸肆：摸牌多摸势力数；弃牌阶段弃势力数张 */
 	sja_yongsi: {
-		audio: "yongsi",
+		audio: ["yongsi1.mp3", "yongsi2.mp3"],
 		locked: true,
 		group: ["sja_yongsi_draw", "sja_yongsi_discard"],
 		subSkill: {
 			draw: {
-				audio: "yongsi",
+				audio: ["yongsi1.mp3", "yongsi2.mp3"],
 				trigger: { player: "phaseDrawBegin2" },
 				forced: true,
 				filter(event) {
@@ -5684,7 +5568,7 @@ export default {
 				},
 			},
 			discard: {
-				audio: "yongsi",
+				audio: ["yongsi1.mp3", "yongsi2.mp3"],
 				trigger: { player: "phaseDiscardBegin" },
 				forced: true,
 				async content(event, trigger, player) {
@@ -5699,7 +5583,7 @@ export default {
 
 	/** 伪帝：出牌阶段限一次，获得其他群势力一张装备区的牌 */
 	sja_weidi: {
-		audio: "weidi",
+		audio: ["weidi1.mp3", "weidi2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filter(event, player) {
@@ -5719,7 +5603,7 @@ export default {
 
 	/** 先辅：游戏开始选一名其他角色，其受伤/回复时你同等受伤/回复 */
 	sja_xianfu: {
-		audio: "xianfu",
+		audio: ["xianfu1.mp3", "xianfu2.mp3", "xianfu3.mp3", "xianfu4.mp3", "xianfu5.mp3", "xianfu6.mp3"],
 		locked: true,
 		trigger: { global: "phaseBefore", player: "enterGame" },
 		filter(event, player) {
@@ -5743,7 +5627,7 @@ export default {
 		},
 		subSkill: {
 			effect: {
-				audio: "xianfu",
+				audio: ["xianfu1.mp3", "xianfu2.mp3", "xianfu3.mp3", "xianfu4.mp3", "xianfu5.mp3", "xianfu6.mp3"],
 				charlotte: true,
 				trigger: { global: ["damageEnd", "recoverEnd"] },
 				forced: true,
@@ -5777,7 +5661,7 @@ export default {
 
 	/** 筹策：受伤1点判定；黑弃区域牌；红令一名角色摸1（先辅目标摸2） */
 	sja_chouce: {
-		audio: "chouce",
+		audio: ["chouce1.mp3", "chouce2.mp3"],
 		trigger: { player: "damageEnd" },
 		getIndex: event => event.num,
 		filter(event) {
@@ -5821,7 +5705,7 @@ export default {
 
 	/** 直谏：出牌阶段将装备置入其他角色装备区并摸1 */
 	sja_zhijian: {
-		audio: "zhijian",
+		audio: ["zhijian1.mp3", "zhijian2.mp3"],
 		enable: "phaseUse",
 		filter(event, player) {
 			return player.countCards("h", { type: "equip" }) > 0;
@@ -5857,7 +5741,7 @@ export default {
 
 	/** 固政：其他角色弃牌阶段结束可令其收回一张，你获得其余 */
 	sja_guzheng: {
-		audio: "guzheng",
+		audio: ["guzheng1.mp3", "guzheng2.mp3"],
 		trigger: { global: "phaseDiscardAfter" },
 		filter(event, player) {
 			if (event.player === player || !event.player.isIn()) {
@@ -5915,7 +5799,10 @@ export default {
 			await trigger.player.gain(give, "gain2");
 			const rest = cards.filter(c => c !== give && get.position(c, true) === "d");
 			if (rest.length) {
-				const take = await player.chooseBool(`是否获得剩余的${get.translation(rest)}？`).set("ai", () => true).forResult();
+				const take = await player
+					.chooseBool(`是否获得剩余的${get.translation(rest)}？`)
+					.set("ai", () => true)
+					.forResult();
 				if (take?.bool) {
 					await player.gain(rest, "gain2");
 				}
@@ -5925,7 +5812,7 @@ export default {
 
 	/** 尚义：观看并弃置其一张黑色手牌 */
 	sja_shangyi: {
-		audio: "shangyi",
+		audio: ["shangyi1.mp3", "shangyi2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		filterTarget(card, player, target) {
@@ -5948,7 +5835,7 @@ export default {
 
 	/** 鸟翔：锁定技，杀需额外一张闪 */
 	sja_niaoxiang: {
-		audio: "zniaoxiang",
+		audio: ["zniaoxiang1.mp3", "zniaoxiang2.mp3"],
 		trigger: { player: "useCardToPlayered" },
 		forced: true,
 		locked: true,
@@ -5972,7 +5859,7 @@ export default {
 
 	/** 安恤：令手牌多的交给手牌少的一张；若相等你摸1或回复 */
 	sja_anxu: {
-		audio: "anxu",
+		audio: ["anxu1.mp3", "anxu2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		multitarget: true,
@@ -6014,7 +5901,7 @@ export default {
 
 	/** 追忆：死亡时可令非击杀者摸3并回复 */
 	sja_zhuiyi: {
-		audio: "zhuiyi",
+		audio: ["zhuiyi1.mp3", "zhuiyi2.mp3"],
 		trigger: { player: "die" },
 		forceDie: true,
 		skillAnimation: true,
@@ -6037,7 +5924,7 @@ export default {
 
 	/** 弓骑：弃一张牌至回合结束攻击范围无限；若弃装备可弃他人一张 */
 	sja_gongqi: {
-		audio: "gongji",
+		audio: ["gongji1.mp3", "gongji2.mp3"],
 		enable: "phaseUse",
 		usable: 1,
 		position: "he",
@@ -6073,7 +5960,7 @@ export default {
 
 	/** 解烦：限定；令攻击范围内含目标者弃武器或令目标摸1 */
 	sja_jiefan: {
-		audio: "jiefan",
+		audio: ["jiefan1.mp3", "jiefan2.mp3"],
 		limited: true,
 		skillAnimation: true,
 		animationColor: "wood",
@@ -6111,7 +5998,7 @@ export default {
 
 	/** 慎行：弃两张摸一张 */
 	sja_shenxing: {
-		audio: "shenxing",
+		audio: ["shenxing1.mp3", "shenxing2.mp3"],
 		enable: "phaseUse",
 		position: "he",
 		filterCard: lib.filter.cardDiscardable,
@@ -6128,7 +6015,7 @@ export default {
 
 	/** 秉壹：结束阶段展示手牌，若颜色相同可令至多X名各摸1 */
 	sja_bingyi: {
-		audio: "bingyi",
+		audio: ["bingyi1.mp3", "bingyi2.mp3"],
 		trigger: { player: "phaseJieshuBegin" },
 		filter(event, player) {
 			return player.countCards("h") > 0;
@@ -6158,7 +6045,7 @@ export default {
 
 	/** 义从：体力>2距离-1；≤2时别人至你+1 */
 	sja_yicong: {
-		audio: "yicong",
+		audio: ["yicong1.mp3", "yicong2.mp3"],
 		locked: true,
 		mod: {
 			globalFrom(from, to, current) {
@@ -6176,16 +6063,13 @@ export default {
 
 	/** 趫猛：黑色杀造成伤害后可弃其装备；坐骑则获得 */
 	sja_qiaomeng: {
-		audio: "qiaomeng",
+		audio: ["qiaomeng1.mp3", "qiaomeng2.mp3"],
 		trigger: { source: "damageSource" },
 		filter(event, player) {
 			return event.card?.name === "sha" && get.color(event.card) === "black" && event.player.countDiscardableCards(player, "e") > 0;
 		},
 		async cost(event, trigger, player) {
-			event.result = await player
-				.discardPlayerCard(get.prompt(event.skill, trigger.player), "e", trigger.player)
-				.set("logSkill", ["sja_qiaomeng", trigger.player])
-				.forResult();
+			event.result = await player.discardPlayerCard(get.prompt(event.skill, trigger.player), "e", trigger.player).set("logSkill", ["sja_qiaomeng", trigger.player]).forResult();
 		},
 		async content(event, trigger, player) {
 			const card = event.cards?.[0];

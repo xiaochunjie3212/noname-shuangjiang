@@ -29,20 +29,6 @@ export function createGuozhanVideoContent(base) {
 	};
 }
 
-const withoutGouniResultEffect = callback => {
-	const old = _status.gz_gouni_checkingResult;
-	_status.gz_gouni_checkingResult = true;
-	try {
-		return callback();
-	} finally {
-		if (old) {
-			_status.gz_gouni_checkingResult = old;
-		} else {
-			delete _status.gz_gouni_checkingResult;
-		}
-	}
-};
-
 export class GameGuozhan extends Game {
 	swapSeat(player1, player2, prompt, behind, noanimate) {
 		super.swapSeat(player1, player2, prompt, behind, noanimate);
@@ -313,11 +299,15 @@ export class GameGuozhan extends Game {
 			ye: "野",
 			unknown: "猜",
 		};
-		const maxPlayer = (_status.separatism ? Math.max(get.population() / 2 - 1, 1) : get.population() / 2);
-		for ( let group of ["wei", "shu", "wu", "qun", "jin"]) {
-			if (group == _status.bannedGroup?.slice(6) || get.population(group) >= maxPlayer && !game.hasPlayer(current => {
-				return get.is.jun(current) && current.identity == group;
-			})) {
+		const maxPlayer = _status.separatism ? Math.max(get.population() / 2 - 1, 1) : get.population() / 2;
+		for (let group of ["wei", "shu", "wu", "qun", "jin"]) {
+			if (
+				group == _status.bannedGroup?.slice(6) ||
+				(get.population(group) >= maxPlayer &&
+					!game.hasPlayer(current => {
+						return get.is.jun(current) && current.identity == group;
+					}))
+			) {
 				// @ts-expect-error 祖宗之法就是这么写的
 				delete list[group];
 			}
@@ -390,7 +380,6 @@ export class GameGuozhan extends Game {
 	 * > ?
 	 */
 	tryResult() {
-		return withoutGouniResultEffect(() => {
 		var map = {},
 			sides = [],
 			pmap = _status.connectMode ? lib.playerOL : game.playerMap,
@@ -486,14 +475,12 @@ export class GameGuozhan extends Game {
 				game.checkResult();
 			}
 		}
-		});
 	}
 
 	/**
 	 * 检查游戏结果
 	 */
 	checkResult() {
-		return withoutGouniResultEffect(() => {
 		// @ts-expect-error 祖宗之法就是这么写的
 		_status.overing = true;
 		// @ts-expect-error 祖宗之法就是这么写的
@@ -506,7 +493,6 @@ export class GameGuozhan extends Game {
 		game.over(winner && winner.isFriendOf(me) ? true : false);
 		// @ts-expect-error 祖宗之法就是这么写的
 		game.showIdentity();
-		});
 	}
 
 	/**
@@ -515,11 +501,9 @@ export class GameGuozhan extends Game {
 	 * @returns {boolean}
 	 */
 	checkOnlineResult(player) {
-		return withoutGouniResultEffect(() => {
 		// @ts-expect-error 祖宗之法就是这么写的
 		var winner = lib.playerOL[game.winner_id];
 		return winner && winner.isFriendOf(game.me);
-		});
 	}
 
 	chooseCharacter() {

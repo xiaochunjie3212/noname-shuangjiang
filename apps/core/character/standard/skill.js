@@ -2,24 +2,8 @@ import { lib, game, ui, get, ai, _status } from "noname";
 
 /** @type { importCharacterConfig["skill"] } */
 const skills = {
-	//主公吕布
-	stdqingjiao: {
-		audio: 2,
-		trigger: {
-			player: "phaseJieshuBegin",
-		},
-		zhuSkill: true,
-		filter(event, player) {
-			return player.hasHistory("sourceDamage", evt => evt.player !== player && evt.player?.group === "qun");
-		},
-		forced: true,
-		async content(event, trigger, player) {
-			await player.draw();
-		},
-	},
-	//标准版乐进
 	stdxiaoguo: {
-		audio: "xiaoguo",
+		audio: ["xiaoguo1.mp3", "xiaoguo2.mp3"],
 		trigger: { global: "phaseJieshuBegin" },
 		filter(event, player) {
 			return (
@@ -78,7 +62,7 @@ const skills = {
 							return 12 - get.value(card);
 						}
 						return -get.event().damage - get.value(card);
-					}
+					},
 				})
 				.set("damage", get.damageEffect(target, player, target))
 				.set("noe", target.hasSkillTag("noe"))
@@ -88,9 +72,8 @@ const skills = {
 			}
 		},
 	},
-	//标准版甘夫人
 	stdshushen: {
-		audio: "shushen",
+		audio: ["shushen1.mp3", "shushen2.mp3"],
 		trigger: { player: "recoverEnd" },
 		getIndex(event) {
 			return event.num || 1;
@@ -101,8 +84,8 @@ const skills = {
 					prompt: get.prompt2(event.skill),
 					filterTarget: lib.filter.notMe,
 					ai(target) {
-						return get.attitude(get.player(), target)
-					}
+						return get.attitude(get.player(), target);
+					},
 				})
 				.forResult();
 		},
@@ -113,7 +96,7 @@ const skills = {
 		ai: { threaten: 0.8, expose: 0.1 },
 	},
 	stdkuangfu: {
-		audio: "xinkuangfu",
+		audio: ["xinkuangfu1.mp3", "xinkuangfu2.mp3"],
 		trigger: { source: "damageSource" },
 		forced: true,
 		filter(event, player) {
@@ -142,7 +125,7 @@ const skills = {
 	rewangzun: {
 		trigger: { global: "phaseZhunbeiBegin" },
 		forced: true,
-		audio: "wangzun",
+		audio: ["wangzun1.mp3", "wangzun2.mp3"],
 		filter(event, player) {
 			return event.player.hp > player.hp;
 		},
@@ -188,7 +171,7 @@ const skills = {
 	retongji: {
 		trigger: { global: "useCardToTarget" },
 		logTarget: "target",
-		audio: "tongji",
+		audio: ["tongji1.mp3", "tongji2.mp3"],
 		filter(event, player) {
 			return event.card.name === "sha" && event.player !== player && !event.targets.includes(player) && event.target.inRange(player) && event.target.hasCards("he");
 		},
@@ -245,10 +228,6 @@ const skills = {
 	},
 	hujia: {
 		audio: 2,
-		audioname: ["re_caocao"],
-		audioname2: {
-			pe_jun_caocao: "sbhujia",
-		},
 		zhuSkill: true,
 		trigger: { player: ["chooseToRespondBefore", "chooseToUseBefore"] },
 		filter(event, player) {
@@ -290,7 +269,7 @@ const skills = {
 							ai() {
 								const event = get.event();
 								return get.attitude(event.player, event.source) - 2;
-							}
+							},
 						});
 						next.set("skillwarn", `替${get.translation(player)}打出一张闪`);
 						next.autochoose = lib.filter.autoRespondShan;
@@ -330,7 +309,6 @@ const skills = {
 	},
 	jianxiong: {
 		audio: 2,
-		audioname2: { caoying: "lingren_jianxiong" },
 		preHidden: true,
 		trigger: { player: "damageEnd" },
 		filter(event, player) {
@@ -390,7 +368,6 @@ const skills = {
 	},
 	guicai: {
 		audio: 2,
-		audioname2: { new_simayi: "reguicai_new_simayi" },
 		trigger: { global: "judge" },
 		preHidden: true,
 		filter(event, player) {
@@ -431,7 +408,7 @@ const skills = {
 							return result - val;
 						}
 						return -result - val;
-					}
+					},
 				})
 				.set("judging", trigger.player.judging[0])
 				.setHiddenSkill(event.skill)
@@ -539,71 +516,6 @@ const skills = {
 			},
 		},
 	},
-	ganglie_three: {
-		audio: "ganglie",
-		trigger: { player: "damageEnd" },
-		async cost(event, trigger, player) {
-			event.result = await player
-				.chooseTarget({
-					prompt: get.prompt2(event.skill),
-					filterTarget(card, player, target) {
-						return target.isEnemyOf(player);
-					},
-					ai(target) {
-						return -get.attitude(get.player(), target) / Math.sqrt(1 + target.countCards("h"));
-					},
-				})
-				.forResult();
-		},
-		async content(event, trigger, player) {
-			event.target = event.targets[0];
-			const { judge } = await player
-				.judge({
-					judge(card) {
-						if (get.suit(card) === "heart") {
-							return -2;
-						}
-						return 2;
-					},
-					judge2(result) {
-						return result.bool;
-					},
-				})
-				.forResult();
-			if (judge < 2) {
-				return;
-			}
-			const { bool: chooseToDiscardResultBool } = await event.target
-				.chooseToDiscard({
-					selectCard: 2,
-					ai(card) {
-						if (card.name === "tao") {
-							return -10;
-						}
-						if (card.name === "jiu" && _status.event.player.hp == 1) {
-							return -10;
-						}
-						return get.unuseful(card) + 2.5 * (5 - (get.owner(card)?.hp ?? 0));
-					},
-				})
-				.forResult();
-			if (chooseToDiscardResultBool === false) {
-				await event.target.damage();
-			}
-		},
-		ai: {
-			maixie_defend: true,
-			effect: {
-				target(card, player, target) {
-					if (player.hasSkillTag("jueqing", false, target)) {
-						return [1, -1];
-					}
-					return 0.8;
-					// if(get.tag(card,'damage')&&get.damageEffect(target,player,player)>0) return [1,0,0,-1.5];
-				},
-			},
-		},
-	},
 	tuxi: {
 		audio: 2,
 		trigger: { player: "phaseDrawBegin1" },
@@ -631,7 +543,7 @@ const skills = {
 							return att / 10;
 						}
 						return 1 - att;
-					}
+					},
 				})
 				.set("aicheck", check)
 				.forResult();
@@ -684,7 +596,6 @@ const skills = {
 	},
 	tiandu: {
 		audio: 2,
-		audioname: ["re_guojia", "xizhicai", "gz_nagisa"],
 		trigger: { player: "judgeEnd" },
 		preHidden: true,
 		frequent(event) {
@@ -922,10 +833,6 @@ const skills = {
 		},
 		locked: false,
 		audio: 2,
-		audioname: ["sb_zhenji"],
-		audioname2: {
-			re_zhenji: "reqingguo",
-		},
 		enable: ["chooseToRespond", "chooseToUse"],
 		filterCard(card) {
 			return get.color(card) === "black";
@@ -1078,11 +985,7 @@ const skills = {
 		},
 	},
 	jijiang: {
-		audio: "jijiang1",
-		audioname: ["liushan", "re_liubei", "re_liushan", "ol_liushan"],
-		audioname2: {
-			pe_jun_liubei: "sbjijiang",
-		},
+		audio: ["jijiang11.mp3", "jijiang12.mp3"],
 		group: ["jijiang1"],
 		zhuSkill: true,
 		filter(event, player) {
@@ -1111,10 +1014,6 @@ const skills = {
 	},
 	jijiang1: {
 		audio: 2,
-		audioname: ["liushan", "re_liubei", "re_liushan", "ol_liushan"],
-		audioname2: {
-			pe_jun_liubei: "sbjijiang",
-		},
 		trigger: { player: ["useCardBegin", "respondBegin"] },
 		logTarget: "targets",
 		sourceSkill: "jijiang",
@@ -1193,13 +1092,6 @@ const skills = {
 	},
 	wusheng: {
 		audio: 2,
-		audioname2: {
-			old_guanzhang: "wusheng_old_guanzhang",
-			old_guanyu: "wusheng_re_guanyu",
-			guanzhang: "wusheng_guanzhang",
-			guansuo: "wusheng_guansuo",
-		},
-		audioname: ["re_guanyu", "jsp_guanyu", "re_guanzhang", "dc_jsp_guanyu"],
 		enable: ["chooseToRespond", "chooseToUse"],
 		filterCard(card, player) {
 			if (get.zhu(player, "shouyue")) {
@@ -1243,59 +1135,9 @@ const skills = {
 			respondSha: true,
 		},
 	},
-	wusheng_re_guanyu: { audio: 2 },
-	zhongyi: {
-		audio: 2,
-		enable: "phaseUse",
-		limited: true,
-		skillAnimation: true,
-		animationColor: "orange",
-		filterCard: true,
-		position: "he",
-		filter(event, player) {
-			return player.hasCards("he");
-		},
-		discard: false,
-		lose: false,
-		async content(event, trigger, player) {
-			player.awakenSkill(event.name);
-			player.addTempSkill("zhongyi2", "roundStart");
-			await player.addToExpansion({
-				cards: event.cards,
-				source: player,
-				animate: "give",
-				gaintag: ["zhongyi2"],
-			});
-		},
-	},
-	zhongyi2: {
-		trigger: { global: "damageBegin1" },
-		forced: true,
-		popup: false,
-		logTarget: "source",
-		sourceSkill: "zhongyi",
-		filter(event, player) {
-			return event.source?.isFriendOf(player) && event.getParent()?.name === "sha";
-		},
-		async content(event, trigger, player) {
-			trigger.num++;
-		},
-		intro: { content: "expansion", markcount: "expansion" },
-		onremove(player, skill) {
-			const cards = player.getExpansions(skill);
-			if (cards.length) {
-				player.loseToDiscardpile({ cards });
-			}
-		},
-	},
 	paoxiao: {
 		audio: 2,
 		firstDo: true,
-		audioname: ["re_zhangfei", "xiahouba"],
-		audioname2: {
-			old_guanzhang: "paoxiao_old_guanzhang",
-			guanzhang: "paoxiao_guanzhang",
-		},
 		trigger: { player: "useCard1" },
 		forced: true,
 		filter(event, player) {
@@ -1324,11 +1166,9 @@ const skills = {
 			},
 		},
 	},
-	paoxiao_xiahouba: { audio: 2 },
 	guanxing_fail: {},
 	guanxing: {
 		audio: 2,
-		audioname: ["jiangwei", "re_jiangwei", "re_zhugeliang", "ol_jiangwei"],
 		trigger: { player: "phaseZhunbeiBegin" },
 		frequent: true,
 		preHidden: true,
@@ -1355,8 +1195,7 @@ const skills = {
 			},
 		},
 		group: "kongcheng1",
-		audio: "kongcheng1",
-		audioname: ["re_zhugeliang"],
+		audio: ["kongcheng11.mp3", "kongcheng12.mp3"],
 		ai: {
 			noh: true,
 			skillTagFilter(player, tag) {
@@ -1373,7 +1212,6 @@ const skills = {
 		trigger: { player: "loseEnd" },
 		forced: true,
 		firstDo: true,
-		audioname: ["re_zhugeliang"],
 		sourceSkill: "kongcheng",
 		filter(event, player) {
 			if (player.hasCards("h")) {
@@ -1389,9 +1227,7 @@ const skills = {
 		async content() {},
 	},
 	longdan: {
-		audio: "longdan_sha",
-		audioname: ["re_zhaoyun"],
-		audioname2: { old_zhaoyun: "longdan_sha_re_zhaoyun" },
+		audio: ["longdan_sha1.mp3", "longdan_sha2.mp3"],
 		group: ["longdan_sha", "longdan_shan", "longdan_draw"],
 		subSkill: {
 			draw: {
@@ -1411,8 +1247,6 @@ const skills = {
 			},
 			sha: {
 				audio: 2,
-				audioname: ["re_zhaoyun"],
-				audioname2: { old_zhaoyun: "longdan_sha_re_zhaoyun" },
 				enable: ["chooseToUse", "chooseToRespond"],
 				filterCard: { name: "shan" },
 				viewAs: { name: "sha" },
@@ -1448,9 +1282,7 @@ const skills = {
 				},
 			},
 			shan: {
-				audio: "longdan_sha",
-				audioname: ["re_zhaoyun"],
-				audioname2: { old_zhaoyun: "longdan_sha_re_zhaoyun" },
+				audio: ["longdan_sha1.mp3", "longdan_sha2.mp3"],
 				enable: ["chooseToRespond", "chooseToUse"],
 				filterCard: { name: "sha" },
 				viewAs: { name: "shan" },
@@ -1485,18 +1317,10 @@ const skills = {
 			},
 		},
 	},
-	longdan_sha_re_zhaoyun: { audio: 2 },
 	mashu: {
 		mod: {
 			globalFrom(from, to, distance) {
 				return distance - 1;
-			},
-		},
-	},
-	feiying: {
-		mod: {
-			globalTo(from, to, distance) {
-				return distance + 1;
 			},
 		},
 	},
@@ -1546,10 +1370,6 @@ const skills = {
 	},
 	jizhi: {
 		audio: 2,
-		audioname: ["jianyong"],
-		audioname2: {
-			new_simayi: "rejizhi_new_simayi",
-		},
 		trigger: { player: "useCard" },
 		frequent: true,
 		preHidden: true,
@@ -1575,10 +1395,6 @@ const skills = {
 	},
 	zhiheng: {
 		audio: 2,
-		audioname: ["gz_jun_sunquan"],
-		audioname2: {
-			new_simayi: "rezhiheng_new_simayi",
-		},
 		mod: {
 			aiOrder(player, card, num) {
 				if (num <= 0 || get.itemtype(card) !== "card" || get.type(card) !== "equip") {
@@ -1642,8 +1458,6 @@ const skills = {
 	},
 	qixi: {
 		audio: 2,
-		audioname: ["re_ganning"],
-		audioname2: { re_heqi: "duanbing_heqi" },
 		enable: "chooseToUse",
 		filterCard(card) {
 			return get.color(card) === "black";
@@ -1662,7 +1476,6 @@ const skills = {
 	},
 	keji: {
 		audio: 2,
-		audioname: ["re_lvmeng", "sp_lvmeng"],
 		trigger: { player: "phaseDiscardBefore" },
 		frequent(event, player) {
 			return player.needsToDiscard();
@@ -1715,7 +1528,6 @@ const skills = {
 	},
 	yingzi: {
 		audio: 2,
-		audioname: ["sp_lvmeng"],
 		trigger: { player: "phaseDrawBegin2" },
 		frequent: true,
 		filter(event, player) {
@@ -1756,7 +1568,7 @@ const skills = {
 							case 3:
 								return "spade2";
 						}
-					}
+					},
 				})
 				.forResult();
 			game.log(target, `选择了${get.translation(control)}`);
@@ -1817,7 +1629,6 @@ const skills = {
 	},
 	liuli: {
 		audio: 2,
-		audioname: ["re_daqiao", "daxiaoqiao"],
 		trigger: { target: "useCardToTarget" },
 		preHidden: true,
 		filter(event, player) {
@@ -1879,7 +1690,7 @@ const skills = {
 				evt.targets.push(target);
 				await player.discard({ cards: event.cards });
 			} else {
-				throw new ReferenceError("找不到触发【流离】的使用牌事件")
+				throw new ReferenceError("找不到触发【流离】的使用牌事件");
 			}
 		},
 		ai: {
@@ -1966,7 +1777,6 @@ const skills = {
 	},
 	xiaoji: {
 		audio: 2,
-		audioname: ["sp_sunshangxiang", "re_sunshangxiang"],
 		trigger: {
 			player: "loseAfter",
 			global: ["equipAfter", "addJudgeAfter", "gainAfter", "loseAsyncAfter", "addToExpansionAfter"],
@@ -2101,8 +1911,6 @@ const skills = {
 		},
 		locked: false,
 		audio: 2,
-		audioname: ["re_huatuo"],
-		audioname2: { old_huatuo: "jijiu_re_huatuo" },
 		enable: "chooseToUse",
 		viewAsFilter(player) {
 			return player !== _status.currentPhase && player.hasCards("hes", { color: "red" });
@@ -2120,23 +1928,15 @@ const skills = {
 			threaten: 1.5,
 		},
 	},
-	jijiu_re_huatuo: { audio: 2 },
 	wushuang: {
 		audio: 2,
-		audioname: ["re_lvbu", "shen_lvbu", "lvlingqi", "mb_shen_lvbu"],
-		audioname2: { sb_lvbu: "sbliyu_effect" },
 		forced: true,
 		locked: true,
 		group: ["wushuang1", "wushuang2"],
 		preHidden: ["wushuang1", "wushuang2"],
 	},
 	wushuang1: {
-		audio: "wushuang",
-		audioname: ["re_lvbu", "shen_lvbu", "lvlingqi", "mb_shen_lvbu"],
-		audioname2: {
-			sb_lvbu: "sbliyu_effect",
-			gz_lvlingqi: "wushuang_lvlingqi",
-		},
+		audio: ["wushuang1.mp3", "wushuang2.mp3"],
 		trigger: { player: "useCardToPlayered" },
 		forced: true,
 		sourceSkill: "wushuang",
@@ -2169,12 +1969,7 @@ const skills = {
 		},
 	},
 	wushuang2: {
-		audio: "wushuang",
-		audioname: ["re_lvbu", "shen_lvbu", "lvlingqi", "mb_shen_lvbu"],
-		audioname2: {
-			sb_lvbu: "sbliyu_effect",
-			gz_lvlingqi: "wushuang_lvlingqi",
-		},
+		audio: ["wushuang1.mp3", "wushuang2.mp3"],
 		trigger: { player: "useCardToPlayered", target: "useCardToTargeted" },
 		forced: true,
 		sourceSkill: "wushuang",
@@ -2211,48 +2006,8 @@ const skills = {
 			},
 		},
 	},
-	zhanshen: {
-		audio: 2,
-		trigger: { player: "phaseZhunbeiBegin" },
-		forced: true,
-		juexingji: true,
-		skillAnimation: true,
-		animationColor: "gray",
-		filter(event, player) {
-			return player.isDamaged() && game.dead.filter(target => target.isFriendOf(player)).length > 0;
-		},
-		async content(event, trigger, player) {
-			player.awakenSkill(event.name);
-			const cards = player.getEquips(1);
-			if (cards.length) {
-				await player.discard({ cards });
-			}
-			await player.loseMaxHp();
-			await player.addSkills(["mashu", "shenji"]);
-		},
-		derivation: ["mashu", "shenji"],
-	},
-	shenji: {
-		audio: 2,
-		mod: {
-			selectTarget(card, player, range) {
-				if (range[1] === -1) {
-					return;
-				}
-				if (card.name === "sha") {
-					range[1] += 2;
-				}
-			},
-			cardUsable(card, player, num) {
-				if (card.name === "sha") {
-					return num + 1;
-				}
-			},
-		},
-	},
 	lijian: {
 		audio: 2,
-		audioname: ["re_diaochan"],
 		enable: "phaseUse",
 		usable: 1,
 		filter(event, player) {
@@ -2338,86 +2093,6 @@ const skills = {
 			},
 		},
 	},
-	new_jiangchi: {
-		audio: "jiangchi",
-		trigger: {
-			player: "phaseDrawEnd",
-		},
-		logAudio: (event, player, name, indexedData, costResult) => (costResult.cost_data.control === "弃牌" ? "jiangchi2.mp3" : "jiangchi1.mp3"),
-		async cost(event, trigger, player) {
-			const list = ["弃牌", "摸牌", "cancel2"];
-			if (!player.hasCards("he")) {
-				list.remove("弃牌");
-			}
-			const { control } = await player
-				.chooseControl({
-					prompt: get.prompt2(event.skill),
-					controls: list,
-					ai() {
-						const player = _status.event.player;
-						if (list.includes("弃牌")) {
-							if (player.countCards("h") > 3 && player.countCards("h", "sha") > 1) {
-								return "弃牌";
-							}
-							if (player.countCards("h", "sha") > 2) {
-								return "弃牌";
-							}
-						}
-						if (!player.hasCards("h", "sha")) {
-							return "摸牌";
-						}
-						return "cancel2";
-					},
-				})
-				.forResult();
-			if (control === "cancel2") {
-				event.result = { bool: false };
-			} else {
-				event.result = {
-					bool: true,
-					cost_data: { control },
-				};
-			}
-		},
-		async content(event, trigger, player) {
-			const { control } = event.cost_data;
-
-			if (control === "弃牌") {
-				player.addTempSkill("jiangchi2", "phaseUseEnd");
-				await player.chooseToDiscard({
-					position: "he",
-					forced: true,
-				});
-			} else if (control === "摸牌") {
-				player.addTempSkill("new_jiangchi3", "phaseEnd");
-				await player.draw();
-			}
-		},
-	},
-	new_jiangchi3: {
-		mod: {
-			cardEnabled(card) {
-				if (card.name === "sha") {
-					return false;
-				}
-			},
-			cardRespondable(card) {
-				if (card.name === "sha") {
-					return false;
-				}
-			},
-			ignoredHandcard(card, player) {
-				if (get.name(card) === "sha") {
-					return true;
-				}
-			},
-			cardDiscardable(card, player, name) {
-				if (name === "phaseDiscard" && get.name(card) === "sha") {
-					return false;
-				}
-			},
-		},
-	},
 	xinfu_jijie: {
 		enable: "phaseUse",
 		usable: 1,
@@ -2444,7 +2119,7 @@ const skills = {
 							return att + Math.max(0, 5 - target.countCards("h"));
 						}
 						return att;
-					}
+					},
 				})
 				.set("du", event.card.name === "du")
 				.set("createDialog", ["机捷：选择一名角色获得此牌", [card]])
@@ -2502,6 +2177,249 @@ const skills = {
 		},
 		async content(event, trigger, player) {
 			await event.targets[0].draw();
+		},
+	},
+	xunxun: {
+		audio: 2,
+		trigger: { player: "phaseDrawBegin1" },
+		preHidden: true,
+		frequent: true,
+		async content(event, trigger, player) {
+			const cards = get.cards(4, true);
+			await game.cardsGotoOrdering(cards);
+			const result = await player
+				.chooseToMove("恂恂：将两张牌置于牌堆顶（靠左的牌更靠上）", true)
+				.set("list", [["牌堆顶", cards], ["牌堆底"]])
+				.set("filterMove", function (from, to, moved) {
+					if (to == 1 && moved[1].length >= 2) {
+						return false;
+					}
+					return true;
+				})
+				.set("filterOk", function (moved) {
+					return moved[1].length == 2;
+				})
+				.set("processAI", function (list) {
+					var cards = list[0][1].slice(0).sort(function (a, b) {
+						return get.value(b) - get.value(a);
+					});
+					return [cards, cards.splice(2)];
+				})
+				.forResult();
+			const top = result.moved[0];
+			const bottom = result.moved[1];
+			top.reverse();
+			player.popup(`${get.cnNumber(top.length)}上${get.cnNumber(bottom.length)}下`);
+			await game.cardsGotoPile(top.concat(bottom), ["top_cards", top], (event, card) => {
+				if (event.top_cards.includes(card)) {
+					return ui.cardPile.firstChild;
+				}
+				return null;
+			});
+		},
+	},
+	wangxi: {
+		audio: 2,
+		trigger: { player: "damageEnd", source: "damageSource" },
+		getIndex: event => event.num,
+		filter(event) {
+			if (event._notrigger.includes(event.player)) {
+				return false;
+			}
+			return event.num && event.source?.isIn() && event.player?.isIn() && event.source != event.player;
+		},
+		check(event, player) {
+			if (player.isPhaseUsing()) {
+				return true;
+			}
+			if (event.player == player) {
+				return get.attitude(player, event.source) > -3;
+			}
+			return get.attitude(player, event.player) > -3;
+		},
+		logTarget(event, player) {
+			if (event.player == player) {
+				return event.source;
+			}
+			return event.player;
+		},
+		preHidden: true,
+		async content(event, trigger, player) {
+			await game.asyncDraw([trigger.player, trigger.source].sortBySeat());
+		},
+		ai: {
+			maixie: true,
+			maixie_hp: true,
+		},
+	},
+	shenzhi: {
+		audio: 2,
+		trigger: { player: "phaseZhunbeiBegin" },
+		check(event, player) {
+			if (player.hp > 2) {
+				return false;
+			}
+			var cards = player.getCards("h");
+			if (cards.length < player.hp) {
+				return false;
+			}
+			if (cards.length > 3) {
+				return false;
+			}
+			for (var i = 0; i < cards.length; i++) {
+				if (get.value(cards[i]) > 7 || get.tag(cards[i], "recover") >= 1) {
+					return false;
+				}
+			}
+			return true;
+		},
+		filter(event, player) {
+			return player.countCards("h") > 0;
+		},
+		preHidden: true,
+		async content(event, trigger, player) {
+			const cards = player.getCards("h");
+			event.bool = cards.length >= player.hp;
+			await player.discard(cards);
+			if (event.bool) {
+				await player.recover();
+			}
+		},
+	},
+	reyicong: {
+		trigger: {
+			player: ["changeHp"],
+		},
+		audio: ["yicong1.mp3", "yicong2.mp3"],
+		forced: true,
+		filter(event, player) {
+			return get.sgn(player.hp - 2.5) != get.sgn(player.hp - 2.5 - event.num);
+		},
+		async content(event, trigger, player) {},
+		mod: {
+			globalFrom(from, to, current) {
+				return current - 1;
+			},
+			globalTo(from, to, current) {
+				if (to.hp <= 2) {
+					return current + 1;
+				}
+			},
+		},
+		ai: {
+			threaten: 0.8,
+		},
+	},
+	tianming: {
+		audio: 2,
+		trigger: { target: "useCardToTargeted" },
+		check(event, player) {
+			var cards = player.getCards("h");
+			if (cards.length <= 2) {
+				for (var i = 0; i < cards.length; i++) {
+					if (cards[i].name == "shan" || cards[i].name == "tao") {
+						return false;
+					}
+				}
+			}
+			return true;
+		},
+		filter(event, player) {
+			return event.card.name == "sha";
+		},
+		async content(event, trigger, player) {
+			await player.chooseToDiscard(2, true, "he");
+			await player.draw(2);
+			const players = game.filterPlayer();
+			players.sort(function (a, b) {
+				return b.hp - a.hp;
+			});
+			if (players[0].hp > players[1].hp && players[0] != player) {
+				const boolNext = players[0].chooseBool(get.prompt2("tianming"));
+				const result = await boolNext.forResult();
+				if (result.bool) {
+					await players[0].chooseToDiscard(2, true, "he");
+					await players[0].draw(2);
+				}
+			} else {
+				event.finish();
+			}
+		},
+		ai: {
+			effect: {
+				target_use(card, player, target, current) {
+					if (card.name == "sha") {
+						return [1, 0.5];
+					}
+				},
+			},
+		},
+	},
+	olzhouxi: {
+		audio: 2,
+		initList() {
+			//先用许劭评鉴那个函数初始化一下角色列表
+			if (!_status.characterlist) {
+				game.initCharacterList();
+			}
+			//获取各个角色的技能并去重
+			const skills = _status.characterlist
+				.map(i => get.character(i, 3))
+				.flat()
+				.unique();
+			//展开技能
+			game.expandSkills(skills, true);
+			const list = [];
+			//筛选技能
+			for (let skill of skills) {
+				let info = get.info(skill);
+				//获取技能的内容，后者是一些主动技会用到的内容
+				info = info?.content || info?.chooseButton?.backup;
+				//将内容转为字符串
+				const str = info?.toString();
+				//检测是否包含“.damage(”子串，即造成伤害的函数
+				if (str?.includes(".damage(")) {
+					skill = get.sourceSkillFor(skill);
+					info = get.info(skill);
+					//双重检测，如果技能描述中不带伤害字样的去除
+					if (!skill || !get.skillInfoTranslation(skill).includes("伤害")) {
+						continue;
+					}
+					//去除觉醒技、隐匿技、势力技、主公技
+					if (!info || info.silent || info.juexingji || info.hiddenSkill || info.groupSkill || info.zhuSkill) {
+						continue;
+					}
+					//去除有联动的技能和负面技能
+					if (info.ai && (info.ai.combo || info.ai.notemp || info.ai.neg)) {
+						continue;
+					}
+					list.add(skill);
+				}
+			}
+			//最后用全局变量存储，就不需要反复执行这个函数了
+			_status.damageSkills = list;
+		},
+		trigger: { player: "phaseZhunbeiBegin" },
+		forced: true,
+		locked: false,
+		async content(event, trigger, player) {
+			if (!_status.damageSkills) {
+				lib.skill.olzhouxi.initList();
+			}
+			const skills = _status.damageSkills.filter(skill => !player.hasSkill(skill, null, null, false)).randomGets(3);
+
+			if (!skills.length) {
+				return;
+			}
+			const result = await player
+				.chooseButton([`###${get.translation(event.name)}###你从三个可造成伤害的技能中选择一个获得直到你的下回合开始。`, [skills, "skill"]], true)
+				.set("ai", () => 1 + Math.random())
+				.forResult();
+			if (!result?.links) {
+				return;
+			}
+			const skill = result.links[0];
+			await player.addTempSkills(skill, { player: "phaseBegin" });
 		},
 	},
 };

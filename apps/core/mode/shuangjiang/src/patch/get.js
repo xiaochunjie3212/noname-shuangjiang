@@ -187,21 +187,6 @@ export class GetGuozhan extends Get {
 	 * @returns {boolean}
 	 */
 	guozhanReverse(name1, name2) {
-		if (get.is.double(name2)) {
-			return false;
-		}
-		if (["gz_xunyou", "gz_lvfan", "gz_liubei"].includes(name2)) {
-			return true;
-		}
-		if (name1 == "gz_re_xushu") {
-			return true;
-		}
-		if (["gz_dengai", "gz_simayue"].includes(name2)) {
-			return lib.character[name1][2] % 2 == 1;
-		}
-		if (["gz_sunce", "gz_jiangwei"].includes(name1)) {
-			return name2 == "gz_zhoutai" || lib.character[name2][2] % 2 == 1;
-		}
 		return false;
 	}
 
@@ -215,9 +200,6 @@ export class GetGuozhan extends Get {
 	guozhanRank(name, player) {
 		if (name.indexOf("gz_shibing") == 0) {
 			return -1;
-		}
-		if (name.indexOf("gz_jun_") == 0) {
-			return 7;
 		}
 		if (player) {
 			var skills = lib.character[name][3].slice(0);

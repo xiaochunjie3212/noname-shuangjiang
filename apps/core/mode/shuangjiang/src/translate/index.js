@@ -1,6 +1,4 @@
 import card from "./card/index.js";
-import character from "./character/index.js";
-import skill from "./skill/index.js";
 import rest from "./rest.js";
 
 export default {
@@ -23,8 +21,4 @@ export default {
 
 	...rest,
 	...card,
-	...character,
-	...skill,
 };
-
-export { default as dynamic } from "./dynamic.js";

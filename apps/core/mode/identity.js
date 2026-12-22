@@ -251,48 +251,7 @@ export default {
 				if (enhance_zhu === "sixiang") {
 					skill = "sixiang_" + ["zhuque", "xuanwu", "qinglong", "baihu"].randomGet();
 				} else if (enhance_zhu === "specific" && get.population("fan") >= 3) {
-					switch (game.zhu.name) {
-						case "key_yuri":
-							skill = "buqu";
-							break;
-						case "liubei":
-							skill = "jizhen";
-							break;
-						case "dongzhuo":
-							skill = "hengzheng";
-							break;
-						case "sunquan":
-							skill = "batu"; // 英雄杀技能
-							break;
-						case "sp_zhangjiao":
-							skill = "tiangong";
-							break;
-						case "liushan":
-							skill = "shengxi";
-							break;
-						/** 玩点论杀技能 */
-						case "sunce":
-							skill = "ciqiu";
-							break;
-						case "re_sunben":
-							skill = "ciqiu";
-							break;
-						case "yuanshao":
-							skill = "geju";
-							break;
-						case "re_caocao":
-							skill = "dangping"; // 古剑奇谭技能
-							break;
-						case "caopi":
-							skill = "junxing";
-							break;
-						case "liuxie":
-							skill = "moukui";
-							break;
-						default:
-							skill = "tianming";
-							break;
-					}
+					skill = "tianming";
 				}
 				if (skill) {
 					game.broadcastAll(
@@ -460,7 +419,7 @@ export default {
 									case "sixiang":
 										return "四象标记";
 									case "specific":
-										return "专属技能";
+										return "天命";
 									default:
 										return "关闭";
 								}
@@ -1065,7 +1024,7 @@ export default {
 				async (event, trigger, player, result) => {
 					for (const current in result) {
 						if (result[current] === "ai" || !result[current] || !result[current].links) {
-							result[current] = event.map[current].randomGet();
+							result[current] = [event.map[current].randomGet()];
 						} else {
 							result[current] = result[current].links;
 						}
@@ -1108,7 +1067,7 @@ export default {
 				async (event, trigger, player, result) => {
 					for (const current in result) {
 						if (result[current] == "ai" || !result[current] || !result[current].links) {
-							result[current] = event.map[current].randomGet();
+							result[current] = [event.map[current].randomGet()];
 						} else {
 							result[current] = result[current].links;
 						}

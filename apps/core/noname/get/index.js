@@ -1912,46 +1912,6 @@ export class Get {
 		}
 	}
 	modetrans(config, server) {
-		if (config.mode == "doudizhu") {
-			switch (config.doudizhu_mode) {
-				case "kaihei":
-					return "开黑斗地主";
-				case "huanle":
-					return "欢乐斗地主";
-				case "binglin":
-					return "兵临城下";
-				case "online":
-					return "智斗三国";
-				default:
-					return "休闲" + (config.double_character ? "双将" : "") + "斗地主";
-			}
-		}
-		if (config.mode == "versus") {
-			switch (config.versus_mode) {
-				case "1v1":
-					return "单人对决";
-				case "2v2":
-					return "欢乐成双";
-				case "3v3":
-					return "血战到底";
-				case "4v4":
-					return "四人对决";
-				case "guandu":
-					return "官渡之战";
-			}
-		}
-		if (config.mode == "single") {
-			switch (config.single_mode) {
-				case "normal":
-					return "新１ｖ１";
-				case "changban":
-					return "血战长坂坡";
-				case "dianjiang":
-					return "点将单挑";
-				case "wuxianhuoli":
-					return "无限火力";
-			}
-		}
 		if (config.mode == "identity") {
 			switch (config.identity_mode) {
 				case "purple":
@@ -2105,21 +2065,12 @@ export class Get {
 			if (game.zhu.isZhu) {
 				return game.zhu;
 			}
-		} else if (mode == "versus" && (_status.mode == "four" || _status.mode == "guandu")) {
-			for (var i = 0; i < game.players.length; i++) {
-				if (game.players[i].isZhu) {
-					if (skill && !game.players[i].hasSkill(skill)) {
-						continue;
-					}
-					if (!player) {
-						return game.players[i];
-					}
-					if (player.side == game.players[i].side) {
-						return game.players[i];
-					}
-				}
-			}
 		} else if (mode == "guozhan") {
+			// 天禄只提供对应势力的技能，不改变持有者的身份或胜负判定。
+			if (_status.mode === "jiubian" && skill && lib.skill.tianlu_skill) {
+				const holder = game.players.find(current => current.storage.tianlu_skill === skill && lib.skill.tianlu_skill.isTianluZhu(current, skill, group || player?.identity));
+				if (holder) return holder;
+			}
 			for (var i = 0; i < game.players.length; i++) {
 				if (get.is.jun(game.players[i]) && !game.players[i].isUnseen()) {
 					if (skill && !game.players[i].hasSkill(skill)) {
@@ -7536,7 +7487,7 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 			if (mode === "guozhan") {
 				if (name.startsWith("gz_shibing")) {
 					name = name.slice(3, 11);
-				} else {
+				} else if (name.startsWith("gz_")) {
 					if (lib.config.mode_config.guozhan.guozhanSkin && nameinfo && nameinfo.hasSkinInGuozhan) {
 						gzbool = true;
 					}

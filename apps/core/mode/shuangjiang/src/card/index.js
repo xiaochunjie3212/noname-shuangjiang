@@ -106,13 +106,13 @@ export default {
 		},
 	},
 	fendao: {
-		audio: true,
+		audio: false,
 		fullskin: true,
 		type: "trick",
 		enable: true,
 		selectTarget: 1,
 		filterTarget(card, player, target) {
-			if (lib.skill.gz_gouni?.subSkill?.effect?.blocksCard?.(card, player, target)) {
+			if (get.mode() !== "guozhan") {
 				return false;
 			}
 			return target !== player && player.identity !== "unknown" && player.identity !== "ye" && target.identity === player.identity;
@@ -550,14 +550,12 @@ export default {
 			shu: "shouyue",
 			wu: "jiahe",
 			qun: "hongfa",
-			jin: "gz_jiaping",
 		},
 		lordMarkMap: {
 			jianan: "wuziliangjiangdao",
 			shouyue: "wuhujiangdaqi",
 			jiahe: "yuanjiangfenghuotu",
 			hongfa: "huangjintianbingfu",
-			gz_jiaping: "bahuangsishiling",
 		},
 		getLordSkill(player) {
 			if (_status.mode != "jiubian" || !player?.isIn?.() || !player.hasCard(card => card.name == "tianlu", "e")) {
