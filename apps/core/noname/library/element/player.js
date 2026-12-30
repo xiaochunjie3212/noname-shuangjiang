@@ -3904,6 +3904,9 @@ export class Player extends HTMLDivElement {
 					this.roomfull = true;
 				} else {
 					this.roomfull = false;
+					if (!config.gameStarted && this.version == lib.versionOL) {
+						str += '　<span style="display:inline-block;padding:1px 10px;border-radius:4px;background:rgba(34,197,94,0.28);border:1px solid rgba(74,222,128,0.75);color:#bbf7d0;font-size:0.9em;">点击加入</span>';
+					}
 				}
 				if (config.gameStarted && (!config.observe || !config.observeReady)) {
 					this.roomgaming = true;

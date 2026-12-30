@@ -276,13 +276,13 @@
 	transform: none;
 }
 
-/* 恢复原对话框层级；仅纯标题提示的空白区域允许点击穿透。 */
-#arena.decadeUI > .dialog.prompt:not(.addNewRow):has(> .content-container > .content > .caption):not(:has(> .content-container > .content > :not(.caption))) {
+/* 恢复原对话框层级；仅纯标题提示的空白区域允许点击穿透（排除大厅全屏/固定列表对话框）。 */
+#arena.decadeUI > .dialog.prompt:not(.addNewRow):not(.fullheight):not(.fixed):has(> .content-container > .content > .caption):not(:has(> .content-container > .content > :not(.caption))) {
 	pointer-events: none;
 }
 
 /* 标题中的显式交互元素仍可点击；普通选择对话框不受影响。 */
-#arena.decadeUI > .dialog.prompt:not(.addNewRow) > .content-container > .content > .caption :is(button, a[href], input, select, textarea, [role="button"], [onclick], [data-poptip], .poptip, .button, .tdnode, .selectable) {
+#arena.decadeUI > .dialog.prompt:not(.addNewRow) > .content-container > .content > .caption :is(button, a[href], input, select, textarea, [role="button"], [onclick], [data-poptip], .poptip, .button, .tdnode, .selectable, .pointerdiv, .popup) {
 	pointer-events: auto;
 }
 

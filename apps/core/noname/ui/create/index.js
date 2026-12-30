@@ -533,6 +533,7 @@ export class Create {
 		ui.roombase.classList.add("scroll1");
 		ui.roombase.classList.add("scroll2");
 		ui.roombase.classList.add("noupdate");
+		ui.roombase.classList.remove("prompt");
 		for (var i = 0; i < list.length; i++) {
 			var player = ui.roombase.add('<div class="popup text pointerdiv" style="width:calc(100% - 10px);display:inline-block;white-space:nowrap">空房间</div>');
 			player.roomindex = i;
