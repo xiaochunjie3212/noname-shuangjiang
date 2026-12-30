@@ -2740,6 +2740,16 @@ export class Create {
 		if (!lib.config.show_sortcard) {
 			ui.sortCard.style.display = "none";
 		}
+		ui.skinButton = ui.create.system(
+			"换肤",
+			function () {
+				ui.openSkinDialog(game.me);
+			},
+			true
+		);
+		if (lib.config.change_skin === false) {
+			ui.skinButton.style.display = "none";
+		}
 		//------添加记牌器 by Curpond-------
 		ui.deckMonitor = ui.create.system(
 			"记牌器",

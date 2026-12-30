@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "dev": "tsx scripts/dev.ts",
-        "build": "tsx scripts/build.ts",
+        "sync:skins": "tsx scripts/syncSkins.ts",
+        "build": "tsx scripts/syncSkins.ts && tsx scripts/build.ts",
         "init:extension": "tsx scripts/initExtension.ts",
         "serve": "pnpm -F @noname/fs dev --dirname=../../dist",
         "start": "pnpm build && pnpm serve",

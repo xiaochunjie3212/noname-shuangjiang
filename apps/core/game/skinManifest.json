@@ -1,0 +1,4396 @@
+{
+	"version": 1,
+	"generatedAt": "2026-12-30T16:49:05.819Z",
+	"maxPerHero": 3,
+	"heroes": {
+		"bulianshi": [
+			{
+				"id": "ext:bulianshi/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/bulianshi/界限突破.jpg",
+				"skills": {
+					"anxu": [
+						"audio/skin/bulianshi/界限突破/anxu1.mp3",
+						"audio/skin/bulianshi/界限突破/anxu2.mp3"
+					],
+					"zhuiyi": [
+						"audio/skin/bulianshi/界限突破/zhuiyi1.mp3",
+						"audio/skin/bulianshi/界限突破/zhuiyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/bulianshi/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:bulianshi/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/bulianshi/十周年典藏.jpg",
+				"skills": {
+					"anxu": [
+						"audio/skin/bulianshi/十周年典藏/anxu1.mp3",
+						"audio/skin/bulianshi/十周年典藏/anxu2.mp3"
+					],
+					"zhuiyi": [
+						"audio/skin/bulianshi/十周年典藏/zhuiyi1.mp3",
+						"audio/skin/bulianshi/十周年典藏/zhuiyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/bulianshi/十周年典藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:bulianshi/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/bulianshi/OL珍藏.jpg",
+				"skills": {
+					"anxu": [
+						"audio/skin/bulianshi/OL珍藏/anxu1.mp3",
+						"audio/skin/bulianshi/OL珍藏/anxu2.mp3"
+					],
+					"zhuiyi": [
+						"audio/skin/bulianshi/OL珍藏/zhuiyi1.mp3",
+						"audio/skin/bulianshi/OL珍藏/zhuiyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/bulianshi/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"caiwenji": [
+			{
+				"id": "ext:caiwenji/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/caiwenji/界限突破.jpg",
+				"skills": {
+					"beige": [
+						"audio/skin/caiwenji/界限突破/beige1.mp3",
+						"audio/skin/caiwenji/界限突破/beige2.mp3"
+					],
+					"duanchang": [
+						"audio/skin/caiwenji/界限突破/duanchang1.mp3",
+						"audio/skin/caiwenji/界限突破/duanchang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caiwenji/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caiwenji/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/caiwenji/OL珍藏.jpg",
+				"skills": {
+					"beige": [
+						"audio/skin/caiwenji/OL珍藏/beige1.mp3",
+						"audio/skin/caiwenji/OL珍藏/beige2.mp3"
+					],
+					"duanchang": [
+						"audio/skin/caiwenji/OL珍藏/duanchang1.mp3",
+						"audio/skin/caiwenji/OL珍藏/duanchang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caiwenji/OL珍藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caiwenji/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/caiwenji/SP异画.jpg",
+				"skills": {
+					"beige": [
+						"audio/skin/caiwenji/SP异画/beige1.mp3",
+						"audio/skin/caiwenji/SP异画/beige2.mp3"
+					],
+					"duanchang": [
+						"audio/skin/caiwenji/SP异画/duanchang1.mp3",
+						"audio/skin/caiwenji/SP异画/duanchang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caiwenji/SP异画/die1.mp3"
+				]
+			}
+		],
+		"caoang": [
+			{
+				"id": "ext:caoang/海外珍藏",
+				"name": "海外珍藏",
+				"image": "image/skin/caoang/海外珍藏.jpg",
+				"skills": {
+					"kaikang": [
+						"audio/skin/caoang/海外珍藏/kaikang1.mp3",
+						"audio/skin/caoang/海外珍藏/kaikang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caoang/海外珍藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caoang/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/caoang/十周年谋攻.jpg",
+				"skills": {
+					"kaikang": [
+						"audio/skin/caoang/十周年谋攻/kaikang1.mp3",
+						"audio/skin/caoang/十周年谋攻/kaikang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caoang/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caoang/一将成名",
+				"name": "一将成名",
+				"image": "image/skin/caoang/一将成名.jpg",
+				"skills": {
+					"kaikang": [
+						"audio/skin/caoang/一将成名/kaikang1.mp3",
+						"audio/skin/caoang/一将成名/kaikang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caoang/一将成名/die1.mp3"
+				]
+			}
+		],
+		"caocao": [
+			{
+				"id": "ext:caocao/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/caocao/界限突破.jpg",
+				"skills": {
+					"hujia": [
+						"audio/skin/caocao/界限突破/hujia1.mp3",
+						"audio/skin/caocao/界限突破/hujia2.mp3"
+					],
+					"jianxiong": [
+						"audio/skin/caocao/界限突破/jianxiong1.mp3",
+						"audio/skin/caocao/界限突破/jianxiong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caocao/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caocao/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/caocao/谋攻天下.jpg",
+				"skills": {
+					"hujia": [
+						"audio/skin/caocao/谋攻天下/hujia1.mp3",
+						"audio/skin/caocao/谋攻天下/hujia2.mp3"
+					],
+					"jianxiong": [
+						"audio/skin/caocao/谋攻天下/jianxiong1.mp3",
+						"audio/skin/caocao/谋攻天下/jianxiong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caocao/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caocao/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/caocao/十周年典藏.jpg",
+				"skills": {
+					"hujia": [
+						"audio/skin/caocao/十周年典藏/hujia1.mp3",
+						"audio/skin/caocao/十周年典藏/hujia2.mp3"
+					],
+					"jianxiong": [
+						"audio/skin/caocao/十周年典藏/jianxiong1.mp3",
+						"audio/skin/caocao/十周年典藏/jianxiong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caocao/十周年典藏/die1.mp3"
+				]
+			}
+		],
+		"caohong": [
+			{
+				"id": "ext:caohong/海外珍藏",
+				"name": "海外珍藏",
+				"image": "image/skin/caohong/海外珍藏.jpg",
+				"skills": {
+					"yuanhu": [
+						"audio/skin/caohong/海外珍藏/yuanhu1.mp3",
+						"audio/skin/caohong/海外珍藏/yuanhu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caohong/海外珍藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caohong/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/caohong/十周年谋攻.jpg",
+				"skills": {
+					"yuanhu": [
+						"audio/skin/caohong/十周年谋攻/yuanhu1.mp3",
+						"audio/skin/caohong/十周年谋攻/yuanhu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caohong/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caohong/手杀精选",
+				"name": "手杀精选",
+				"image": "image/skin/caohong/手杀精选.jpg",
+				"skills": {
+					"yuanhu": [
+						"audio/skin/caohong/手杀精选/yuanhu1.mp3",
+						"audio/skin/caohong/手杀精选/yuanhu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caohong/手杀精选/die1.mp3"
+				]
+			}
+		],
+		"caopi": [
+			{
+				"id": "ext:caopi/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/caopi/界限突破.jpg",
+				"skills": {
+					"fangzhu": [
+						"audio/skin/caopi/界限突破/fangzhu1.mp3",
+						"audio/skin/caopi/界限突破/fangzhu2.mp3"
+					],
+					"songwei": [
+						"audio/skin/caopi/界限突破/songwei1.mp3",
+						"audio/skin/caopi/界限突破/songwei2.mp3"
+					],
+					"xingshang": [
+						"audio/skin/caopi/界限突破/xingshang1.mp3",
+						"audio/skin/caopi/界限突破/xingshang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caopi/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caopi/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/caopi/谋攻天下.jpg",
+				"skills": {
+					"fangzhu": [
+						"audio/skin/caopi/谋攻天下/fangzhu1.mp3",
+						"audio/skin/caopi/谋攻天下/fangzhu2.mp3"
+					],
+					"songwei": [
+						"audio/skin/caopi/谋攻天下/songwei1.mp3",
+						"audio/skin/caopi/谋攻天下/songwei2.mp3"
+					],
+					"xingshang": [
+						"audio/skin/caopi/谋攻天下/xingshang1.mp3",
+						"audio/skin/caopi/谋攻天下/xingshang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caopi/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caopi/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/caopi/神将降临.jpg",
+				"skills": {
+					"fangzhu": [
+						"audio/skin/caopi/神将降临/fangzhu1.mp3",
+						"audio/skin/caopi/神将降临/fangzhu2.mp3"
+					],
+					"songwei": [
+						"audio/skin/caopi/神将降临/songwei1.mp3",
+						"audio/skin/caopi/神将降临/songwei2.mp3"
+					],
+					"xingshang": [
+						"audio/skin/caopi/神将降临/xingshang1.mp3",
+						"audio/skin/caopi/神将降临/xingshang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caopi/神将降临/die1.mp3"
+				]
+			}
+		],
+		"caoren": [
+			{
+				"id": "ext:caoren/怀旧经典",
+				"name": "怀旧经典",
+				"image": "image/skin/caoren/怀旧经典.jpg",
+				"skills": {
+					"jiewei": [
+						"audio/skin/caoren/怀旧经典/jiewei1.mp3",
+						"audio/skin/caoren/怀旧经典/jiewei2.mp3"
+					],
+					"jushou": [
+						"audio/skin/caoren/怀旧经典/jushou1.mp3",
+						"audio/skin/caoren/怀旧经典/jushou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caoren/怀旧经典/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caoren/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/caoren/谋攻天下.jpg",
+				"skills": {
+					"jiewei": [
+						"audio/skin/caoren/谋攻天下/jiewei1.mp3",
+						"audio/skin/caoren/谋攻天下/jiewei2.mp3"
+					],
+					"jushou": [
+						"audio/skin/caoren/谋攻天下/jushou1.mp3",
+						"audio/skin/caoren/谋攻天下/jushou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caoren/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caoren/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/caoren/SP异画.jpg",
+				"skills": {
+					"jiewei": [
+						"audio/skin/caoren/SP异画/jiewei1.mp3",
+						"audio/skin/caoren/SP异画/jiewei2.mp3"
+					],
+					"jushou": [
+						"audio/skin/caoren/SP异画/jushou1.mp3",
+						"audio/skin/caoren/SP异画/jushou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caoren/SP异画/die1.mp3"
+				]
+			}
+		],
+		"caozhang": [
+			{
+				"id": "ext:caozhang/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/caozhang/界限突破.jpg",
+				"skills": {
+					"jiangchi": [
+						"audio/skin/caozhang/界限突破/jiangchi1.mp3",
+						"audio/skin/caozhang/界限突破/jiangchi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caozhang/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caozhang/新锐异画",
+				"name": "新锐异画",
+				"image": "image/skin/caozhang/新锐异画.jpg",
+				"skills": {
+					"jiangchi": [
+						"audio/skin/caozhang/新锐异画/jiangchi1.mp3",
+						"audio/skin/caozhang/新锐异画/jiangchi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caozhang/新锐异画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caozhang/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/caozhang/OL珍藏.jpg",
+				"skills": {
+					"jiangchi": [
+						"audio/skin/caozhang/OL珍藏/jiangchi1.mp3",
+						"audio/skin/caozhang/OL珍藏/jiangchi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caozhang/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"caozhi": [
+			{
+				"id": "ext:caozhi/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/caozhi/界限突破.jpg",
+				"skills": {
+					"jiushi": [
+						"audio/skin/caozhi/界限突破/jiushi1.mp3",
+						"audio/skin/caozhi/界限突破/jiushi2.mp3"
+					],
+					"luoying": [
+						"audio/skin/caozhi/界限突破/luoying1.mp3",
+						"audio/skin/caozhi/界限突破/luoying2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caozhi/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caozhi/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/caozhi/十周年典藏.jpg",
+				"skills": {
+					"jiushi": [
+						"audio/skin/caozhi/十周年典藏/jiushi1.mp3",
+						"audio/skin/caozhi/十周年典藏/jiushi2.mp3"
+					],
+					"luoying": [
+						"audio/skin/caozhi/十周年典藏/luoying1.mp3",
+						"audio/skin/caozhi/十周年典藏/luoying2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caozhi/十周年典藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:caozhi/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/caozhi/OL珍藏.jpg",
+				"skills": {
+					"jiushi": [
+						"audio/skin/caozhi/OL珍藏/jiushi1.mp3",
+						"audio/skin/caozhi/OL珍藏/jiushi2.mp3"
+					],
+					"luoying": [
+						"audio/skin/caozhi/OL珍藏/luoying1.mp3",
+						"audio/skin/caozhi/OL珍藏/luoying2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/caozhi/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"chengong": [
+			{
+				"id": "ext:chengong/国战双壁",
+				"name": "国战双壁",
+				"image": "image/skin/chengong/国战双壁.jpg",
+				"skills": {
+					"mingce": [
+						"audio/skin/chengong/国战双壁/mingce1.mp3",
+						"audio/skin/chengong/国战双壁/mingce2.mp3"
+					],
+					"zhichi": [
+						"audio/skin/chengong/国战双壁/zhichi1.mp3",
+						"audio/skin/chengong/国战双壁/zhichi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/chengong/国战双壁/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:chengong/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/chengong/界限突破.jpg",
+				"skills": {
+					"mingce": [
+						"audio/skin/chengong/界限突破/mingce1.mp3",
+						"audio/skin/chengong/界限突破/mingce2.mp3"
+					],
+					"zhichi": [
+						"audio/skin/chengong/界限突破/zhichi1.mp3",
+						"audio/skin/chengong/界限突破/zhichi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/chengong/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:chengong/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/chengong/谋攻天下.jpg",
+				"skills": {
+					"mingce": [
+						"audio/skin/chengong/谋攻天下/mingce1.mp3",
+						"audio/skin/chengong/谋攻天下/mingce2.mp3"
+					],
+					"zhichi": [
+						"audio/skin/chengong/谋攻天下/zhichi1.mp3",
+						"audio/skin/chengong/谋攻天下/zhichi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/chengong/谋攻天下/die1.mp3"
+				]
+			}
+		],
+		"daqiao": [
+			{
+				"id": "ext:daqiao/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/daqiao/界限突破.jpg",
+				"skills": {
+					"anxian": [
+						"audio/skin/daqiao/界限突破/anxian1.mp3",
+						"audio/skin/daqiao/界限突破/anxian2.mp3"
+					],
+					"guose": [
+						"audio/skin/daqiao/界限突破/guose1.mp3",
+						"audio/skin/daqiao/界限突破/guose2.mp3"
+					],
+					"liuli": [
+						"audio/skin/daqiao/界限突破/liuli1.mp3",
+						"audio/skin/daqiao/界限突破/liuli2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/daqiao/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:daqiao/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/daqiao/谋攻天下.jpg",
+				"skills": {
+					"anxian": [
+						"audio/skin/daqiao/谋攻天下/anxian1.mp3",
+						"audio/skin/daqiao/谋攻天下/anxian2.mp3"
+					],
+					"guose": [
+						"audio/skin/daqiao/谋攻天下/guose1.mp3",
+						"audio/skin/daqiao/谋攻天下/guose2.mp3"
+					],
+					"liuli": [
+						"audio/skin/daqiao/谋攻天下/liuli1.mp3",
+						"audio/skin/daqiao/谋攻天下/liuli2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/daqiao/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:daqiao/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/daqiao/SP异画.jpg",
+				"skills": {
+					"anxian": [
+						"audio/skin/daqiao/SP异画/anxian1.mp3",
+						"audio/skin/daqiao/SP异画/anxian2.mp3"
+					],
+					"guose": [
+						"audio/skin/daqiao/SP异画/guose1.mp3",
+						"audio/skin/daqiao/SP异画/guose2.mp3"
+					],
+					"liuli": [
+						"audio/skin/daqiao/SP异画/liuli1.mp3",
+						"audio/skin/daqiao/SP异画/liuli2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/daqiao/SP异画/die1.mp3"
+				]
+			}
+		],
+		"dengai": [
+			{
+				"id": "ext:dengai/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/dengai/界限突破.jpg",
+				"skills": {
+					"tuntian": [
+						"audio/skin/dengai/界限突破/tuntian1.mp3",
+						"audio/skin/dengai/界限突破/tuntian2.mp3"
+					],
+					"zaoxian": [
+						"audio/skin/dengai/界限突破/zaoxian1.mp3",
+						"audio/skin/dengai/界限突破/zaoxian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/dengai/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:dengai/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/dengai/十周年谋攻.jpg",
+				"skills": {
+					"tuntian": [
+						"audio/skin/dengai/十周年谋攻/tuntian1.mp3",
+						"audio/skin/dengai/十周年谋攻/tuntian2.mp3"
+					],
+					"zaoxian": [
+						"audio/skin/dengai/十周年谋攻/zaoxian1.mp3",
+						"audio/skin/dengai/十周年谋攻/zaoxian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/dengai/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:dengai/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/dengai/OL谋攻.jpg",
+				"skills": {
+					"tuntian": [
+						"audio/skin/dengai/OL谋攻/tuntian1.mp3",
+						"audio/skin/dengai/OL谋攻/tuntian2.mp3"
+					],
+					"zaoxian": [
+						"audio/skin/dengai/OL谋攻/zaoxian1.mp3",
+						"audio/skin/dengai/OL谋攻/zaoxian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/dengai/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"dianwei": [
+			{
+				"id": "ext:dianwei/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/dianwei/界限突破.jpg",
+				"skills": {
+					"ninge": [
+						"audio/skin/dianwei/界限突破/ninge1.mp3",
+						"audio/skin/dianwei/界限突破/ninge2.mp3"
+					],
+					"qiangxi": [
+						"audio/skin/dianwei/界限突破/qiangxi1.mp3",
+						"audio/skin/dianwei/界限突破/qiangxi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/dianwei/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:dianwei/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/dianwei/十周年谋攻.jpg",
+				"skills": {
+					"ninge": [
+						"audio/skin/dianwei/十周年谋攻/ninge1.mp3",
+						"audio/skin/dianwei/十周年谋攻/ninge2.mp3"
+					],
+					"qiangxi": [
+						"audio/skin/dianwei/十周年谋攻/qiangxi1.mp3",
+						"audio/skin/dianwei/十周年谋攻/qiangxi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/dianwei/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:dianwei/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/dianwei/OL珍藏.jpg",
+				"skills": {
+					"ninge": [
+						"audio/skin/dianwei/OL珍藏/ninge1.mp3",
+						"audio/skin/dianwei/OL珍藏/ninge2.mp3"
+					],
+					"qiangxi": [
+						"audio/skin/dianwei/OL珍藏/qiangxi1.mp3",
+						"audio/skin/dianwei/OL珍藏/qiangxi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/dianwei/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"diaochan": [
+			{
+				"id": "ext:diaochan/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/diaochan/界限突破.jpg",
+				"skills": {
+					"biyue": [
+						"audio/skin/diaochan/界限突破/biyue1.mp3",
+						"audio/skin/diaochan/界限突破/biyue2.mp3"
+					],
+					"lijian": [
+						"audio/skin/diaochan/界限突破/lijian1.mp3",
+						"audio/skin/diaochan/界限突破/lijian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/diaochan/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:diaochan/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/diaochan/谋攻天下.jpg",
+				"skills": {
+					"biyue": [
+						"audio/skin/diaochan/谋攻天下/biyue1.mp3",
+						"audio/skin/diaochan/谋攻天下/biyue2.mp3"
+					],
+					"lijian": [
+						"audio/skin/diaochan/谋攻天下/lijian1.mp3",
+						"audio/skin/diaochan/谋攻天下/lijian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/diaochan/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:diaochan/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/diaochan/神将降临.jpg",
+				"skills": {
+					"biyue": [
+						"audio/skin/diaochan/神将降临/biyue1.mp3",
+						"audio/skin/diaochan/神将降临/biyue2.mp3"
+					],
+					"lijian": [
+						"audio/skin/diaochan/神将降临/lijian1.mp3",
+						"audio/skin/diaochan/神将降临/lijian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/diaochan/神将降临/die1.mp3"
+				]
+			}
+		],
+		"erzhang": [
+			{
+				"id": "ext:erzhang/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/erzhang/界限突破.jpg",
+				"skills": {
+					"guzheng": [
+						"audio/skin/erzhang/界限突破/guzheng1.mp3",
+						"audio/skin/erzhang/界限突破/guzheng2.mp3"
+					],
+					"zhijian": [
+						"audio/skin/erzhang/界限突破/zhijian1.mp3",
+						"audio/skin/erzhang/界限突破/zhijian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/erzhang/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:erzhang/经典原画",
+				"name": "经典原画",
+				"image": "image/skin/erzhang/经典原画.jpg",
+				"skills": {
+					"guzheng": [
+						"audio/skin/erzhang/经典原画/guzheng1.mp3",
+						"audio/skin/erzhang/经典原画/guzheng2.mp3"
+					],
+					"zhijian": [
+						"audio/skin/erzhang/经典原画/zhijian1.mp3",
+						"audio/skin/erzhang/经典原画/zhijian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/erzhang/经典原画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:erzhang/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/erzhang/OL珍藏.jpg",
+				"skills": {
+					"guzheng": [
+						"audio/skin/erzhang/OL珍藏/guzheng1.mp3",
+						"audio/skin/erzhang/OL珍藏/guzheng2.mp3"
+					],
+					"zhijian": [
+						"audio/skin/erzhang/OL珍藏/zhijian1.mp3",
+						"audio/skin/erzhang/OL珍藏/zhijian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/erzhang/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"fazheng": [
+			{
+				"id": "ext:fazheng/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/fazheng/界限突破.jpg",
+				"skills": {
+					"enyuan": [
+						"audio/skin/fazheng/界限突破/enyuan1.mp3",
+						"audio/skin/fazheng/界限突破/enyuan2.mp3"
+					],
+					"xuanhuo": [
+						"audio/skin/fazheng/界限突破/xuanhuo1.mp3",
+						"audio/skin/fazheng/界限突破/xuanhuo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/fazheng/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:fazheng/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/fazheng/谋攻天下.jpg",
+				"skills": {
+					"enyuan": [
+						"audio/skin/fazheng/谋攻天下/enyuan1.mp3",
+						"audio/skin/fazheng/谋攻天下/enyuan2.mp3"
+					],
+					"xuanhuo": [
+						"audio/skin/fazheng/谋攻天下/xuanhuo1.mp3",
+						"audio/skin/fazheng/谋攻天下/xuanhuo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/fazheng/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:fazheng/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/fazheng/十周年谋攻.jpg",
+				"skills": {
+					"enyuan": [
+						"audio/skin/fazheng/十周年谋攻/enyuan1.mp3",
+						"audio/skin/fazheng/十周年谋攻/enyuan2.mp3"
+					],
+					"xuanhuo": [
+						"audio/skin/fazheng/十周年谋攻/xuanhuo1.mp3",
+						"audio/skin/fazheng/十周年谋攻/xuanhuo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/fazheng/十周年谋攻/die1.mp3"
+				]
+			}
+		],
+		"ganfuren": [
+			{
+				"id": "ext:ganfuren/国战双壁",
+				"name": "国战双壁",
+				"image": "image/skin/ganfuren/国战双壁.jpg",
+				"skills": {
+					"shenzhi": [
+						"audio/skin/ganfuren/国战双壁/shenzhi1.mp3",
+						"audio/skin/ganfuren/国战双壁/shenzhi2.mp3"
+					],
+					"shushen": [
+						"audio/skin/ganfuren/国战双壁/shushen1.mp3",
+						"audio/skin/ganfuren/国战双壁/shushen2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/ganfuren/国战双壁/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:ganfuren/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/ganfuren/十周年典藏.jpg",
+				"skills": {
+					"shenzhi": [
+						"audio/skin/ganfuren/十周年典藏/shenzhi1.mp3",
+						"audio/skin/ganfuren/十周年典藏/shenzhi2.mp3"
+					],
+					"shushen": [
+						"audio/skin/ganfuren/十周年典藏/shushen1.mp3",
+						"audio/skin/ganfuren/十周年典藏/shushen2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/ganfuren/十周年典藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:ganfuren/手杀精选",
+				"name": "手杀精选",
+				"image": "image/skin/ganfuren/手杀精选.jpg",
+				"skills": {
+					"shenzhi": [
+						"audio/skin/ganfuren/手杀精选/shenzhi1.mp3",
+						"audio/skin/ganfuren/手杀精选/shenzhi2.mp3"
+					],
+					"shushen": [
+						"audio/skin/ganfuren/手杀精选/shushen1.mp3",
+						"audio/skin/ganfuren/手杀精选/shushen2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/ganfuren/手杀精选/die1.mp3"
+				]
+			}
+		],
+		"ganning": [
+			{
+				"id": "ext:ganning/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/ganning/界限突破.jpg",
+				"skills": {
+					"fenwei": [
+						"audio/skin/ganning/界限突破/fenwei1.mp3",
+						"audio/skin/ganning/界限突破/fenwei2.mp3"
+					],
+					"qixi": [
+						"audio/skin/ganning/界限突破/qixi1.mp3",
+						"audio/skin/ganning/界限突破/qixi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/ganning/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:ganning/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/ganning/谋攻天下.jpg",
+				"skills": {
+					"fenwei": [
+						"audio/skin/ganning/谋攻天下/fenwei1.mp3",
+						"audio/skin/ganning/谋攻天下/fenwei2.mp3"
+					],
+					"qixi": [
+						"audio/skin/ganning/谋攻天下/qixi1.mp3",
+						"audio/skin/ganning/谋攻天下/qixi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/ganning/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:ganning/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/ganning/神将降临.jpg",
+				"skills": {
+					"fenwei": [
+						"audio/skin/ganning/神将降临/fenwei1.mp3",
+						"audio/skin/ganning/神将降临/fenwei2.mp3"
+					],
+					"qixi": [
+						"audio/skin/ganning/神将降临/qixi1.mp3",
+						"audio/skin/ganning/神将降临/qixi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/ganning/神将降临/die1.mp3"
+				]
+			}
+		],
+		"gongsunzan": [
+			{
+				"id": "ext:gongsunzan/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/gongsunzan/界限突破.jpg",
+				"skills": {
+					"qiaomeng": [
+						"audio/skin/gongsunzan/界限突破/qiaomeng1.mp3",
+						"audio/skin/gongsunzan/界限突破/qiaomeng2.mp3"
+					],
+					"yicong": [
+						"audio/skin/gongsunzan/界限突破/yicong1.mp3",
+						"audio/skin/gongsunzan/界限突破/yicong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/gongsunzan/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:gongsunzan/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/gongsunzan/谋攻天下.jpg",
+				"skills": {
+					"qiaomeng": [
+						"audio/skin/gongsunzan/谋攻天下/qiaomeng1.mp3",
+						"audio/skin/gongsunzan/谋攻天下/qiaomeng2.mp3"
+					],
+					"yicong": [
+						"audio/skin/gongsunzan/谋攻天下/yicong1.mp3",
+						"audio/skin/gongsunzan/谋攻天下/yicong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/gongsunzan/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:gongsunzan/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/gongsunzan/OL谋攻.jpg",
+				"skills": {
+					"qiaomeng": [
+						"audio/skin/gongsunzan/OL谋攻/qiaomeng1.mp3",
+						"audio/skin/gongsunzan/OL谋攻/qiaomeng2.mp3"
+					],
+					"yicong": [
+						"audio/skin/gongsunzan/OL谋攻/yicong1.mp3",
+						"audio/skin/gongsunzan/OL谋攻/yicong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/gongsunzan/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"guanping": [
+			{
+				"id": "ext:guanping/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/guanping/界限突破.jpg",
+				"skills": {
+					"longyin": [
+						"audio/skin/guanping/界限突破/longyin1.mp3",
+						"audio/skin/guanping/界限突破/longyin2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanping/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guanping/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/guanping/十周年谋攻.jpg",
+				"skills": {
+					"longyin": [
+						"audio/skin/guanping/十周年谋攻/longyin1.mp3",
+						"audio/skin/guanping/十周年谋攻/longyin2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanping/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guanping/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/guanping/OL珍藏.jpg",
+				"skills": {
+					"longyin": [
+						"audio/skin/guanping/OL珍藏/longyin1.mp3",
+						"audio/skin/guanping/OL珍藏/longyin2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanping/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"guanyu": [
+			{
+				"id": "ext:guanyu/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/guanyu/谋攻天下.jpg",
+				"skills": {
+					"danji": [
+						"audio/skin/guanyu/谋攻天下/danji1.mp3",
+						"audio/skin/guanyu/谋攻天下/danji2.mp3"
+					],
+					"wusheng": [
+						"audio/skin/guanyu/谋攻天下/wusheng1.mp3",
+						"audio/skin/guanyu/谋攻天下/wusheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanyu/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guanyu/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/guanyu/十周年谋攻.jpg",
+				"skills": {
+					"danji": [
+						"audio/skin/guanyu/十周年谋攻/danji1.mp3",
+						"audio/skin/guanyu/十周年谋攻/danji2.mp3"
+					],
+					"wusheng": [
+						"audio/skin/guanyu/十周年谋攻/wusheng1.mp3",
+						"audio/skin/guanyu/十周年谋攻/wusheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanyu/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guanyu/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/guanyu/OL谋攻.jpg",
+				"skills": {
+					"danji": [
+						"audio/skin/guanyu/OL谋攻/danji1.mp3",
+						"audio/skin/guanyu/OL谋攻/danji2.mp3"
+					],
+					"wusheng": [
+						"audio/skin/guanyu/OL谋攻/wusheng1.mp3",
+						"audio/skin/guanyu/OL谋攻/wusheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanyu/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"guanzhang": [
+			{
+				"id": "ext:guanzhang/怀旧经典",
+				"name": "怀旧经典",
+				"image": "image/skin/guanzhang/怀旧经典.jpg",
+				"skills": {
+					"fuhun": [
+						"audio/skin/guanzhang/怀旧经典/fuhun1.mp3",
+						"audio/skin/guanzhang/怀旧经典/fuhun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanzhang/怀旧经典/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guanzhang/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/guanzhang/界限突破.jpg",
+				"skills": {
+					"fuhun": [
+						"audio/skin/guanzhang/界限突破/fuhun1.mp3",
+						"audio/skin/guanzhang/界限突破/fuhun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanzhang/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guanzhang/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/guanzhang/OL珍藏.jpg",
+				"skills": {
+					"fuhun": [
+						"audio/skin/guanzhang/OL珍藏/fuhun1.mp3",
+						"audio/skin/guanzhang/OL珍藏/fuhun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guanzhang/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"guojia": [
+			{
+				"id": "ext:guojia/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/guojia/界限突破.jpg",
+				"skills": {
+					"tiandu": [
+						"audio/skin/guojia/界限突破/tiandu1.mp3",
+						"audio/skin/guojia/界限突破/tiandu2.mp3"
+					],
+					"yiji": [
+						"audio/skin/guojia/界限突破/yiji1.mp3",
+						"audio/skin/guojia/界限突破/yiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guojia/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guojia/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/guojia/谋攻天下.jpg",
+				"skills": {
+					"tiandu": [
+						"audio/skin/guojia/谋攻天下/tiandu1.mp3",
+						"audio/skin/guojia/谋攻天下/tiandu2.mp3"
+					],
+					"yiji": [
+						"audio/skin/guojia/谋攻天下/yiji1.mp3",
+						"audio/skin/guojia/谋攻天下/yiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guojia/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guojia/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/guojia/OL谋攻.jpg",
+				"skills": {
+					"tiandu": [
+						"audio/skin/guojia/OL谋攻/tiandu1.mp3",
+						"audio/skin/guojia/OL谋攻/tiandu2.mp3"
+					],
+					"yiji": [
+						"audio/skin/guojia/OL谋攻/yiji1.mp3",
+						"audio/skin/guojia/OL谋攻/yiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guojia/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"guyong": [
+			{
+				"id": "ext:guyong/海外珍藏",
+				"name": "海外珍藏",
+				"image": "image/skin/guyong/海外珍藏.jpg",
+				"skills": {
+					"bingyi": [
+						"audio/skin/guyong/海外珍藏/bingyi1.mp3",
+						"audio/skin/guyong/海外珍藏/bingyi2.mp3"
+					],
+					"shenxing": [
+						"audio/skin/guyong/海外珍藏/shenxing1.mp3",
+						"audio/skin/guyong/海外珍藏/shenxing2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guyong/海外珍藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guyong/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/guyong/界限突破.jpg",
+				"skills": {
+					"bingyi": [
+						"audio/skin/guyong/界限突破/bingyi1.mp3",
+						"audio/skin/guyong/界限突破/bingyi2.mp3"
+					],
+					"shenxing": [
+						"audio/skin/guyong/界限突破/shenxing1.mp3",
+						"audio/skin/guyong/界限突破/shenxing2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guyong/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:guyong/新锐异画",
+				"name": "新锐异画",
+				"image": "image/skin/guyong/新锐异画.jpg",
+				"skills": {
+					"bingyi": [
+						"audio/skin/guyong/新锐异画/bingyi1.mp3",
+						"audio/skin/guyong/新锐异画/bingyi2.mp3"
+					],
+					"shenxing": [
+						"audio/skin/guyong/新锐异画/shenxing1.mp3",
+						"audio/skin/guyong/新锐异画/shenxing2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/guyong/新锐异画/die1.mp3"
+				]
+			}
+		],
+		"handang": [
+			{
+				"id": "ext:handang/海外珍藏",
+				"name": "海外珍藏",
+				"image": "image/skin/handang/海外珍藏.jpg",
+				"skills": {
+					"gongqi": [
+						"audio/skin/handang/海外珍藏/gongqi1.mp3",
+						"audio/skin/handang/海外珍藏/gongqi2.mp3"
+					],
+					"jiefan": [
+						"audio/skin/handang/海外珍藏/jiefan1.mp3",
+						"audio/skin/handang/海外珍藏/jiefan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/handang/海外珍藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:handang/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/handang/界限突破.jpg",
+				"skills": {
+					"gongqi": [
+						"audio/skin/handang/界限突破/gongqi1.mp3",
+						"audio/skin/handang/界限突破/gongqi2.mp3"
+					],
+					"jiefan": [
+						"audio/skin/handang/界限突破/jiefan1.mp3",
+						"audio/skin/handang/界限突破/jiefan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/handang/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:handang/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/handang/谋攻天下.jpg",
+				"skills": {
+					"gongqi": [
+						"audio/skin/handang/谋攻天下/gongqi1.mp3",
+						"audio/skin/handang/谋攻天下/gongqi2.mp3"
+					],
+					"jiefan": [
+						"audio/skin/handang/谋攻天下/jiefan1.mp3",
+						"audio/skin/handang/谋攻天下/jiefan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/handang/谋攻天下/die1.mp3"
+				]
+			}
+		],
+		"huanggai": [
+			{
+				"id": "ext:huanggai/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/huanggai/界限突破.jpg",
+				"skills": {
+					"kurou": [
+						"audio/skin/huanggai/界限突破/kurou1.mp3",
+						"audio/skin/huanggai/界限突破/kurou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huanggai/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huanggai/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/huanggai/谋攻天下.jpg",
+				"skills": {
+					"kurou": [
+						"audio/skin/huanggai/谋攻天下/kurou1.mp3",
+						"audio/skin/huanggai/谋攻天下/kurou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huanggai/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huanggai/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/huanggai/十周年谋攻.jpg",
+				"skills": {
+					"kurou": [
+						"audio/skin/huanggai/十周年谋攻/kurou1.mp3",
+						"audio/skin/huanggai/十周年谋攻/kurou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huanggai/十周年谋攻/die1.mp3"
+				]
+			}
+		],
+		"huangyueying": [
+			{
+				"id": "ext:huangyueying/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/huangyueying/界限突破.jpg",
+				"skills": {
+					"jizhi": [
+						"audio/skin/huangyueying/界限突破/jizhi1.mp3",
+						"audio/skin/huangyueying/界限突破/jizhi2.mp3"
+					],
+					"qicai": [
+						"audio/skin/huangyueying/界限突破/qicai1.mp3",
+						"audio/skin/huangyueying/界限突破/qicai2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huangyueying/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huangyueying/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/huangyueying/谋攻天下.jpg",
+				"skills": {
+					"jizhi": [
+						"audio/skin/huangyueying/谋攻天下/jizhi1.mp3",
+						"audio/skin/huangyueying/谋攻天下/jizhi2.mp3"
+					],
+					"qicai": [
+						"audio/skin/huangyueying/谋攻天下/qicai1.mp3",
+						"audio/skin/huangyueying/谋攻天下/qicai2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huangyueying/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huangyueying/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/huangyueying/OL谋攻.jpg",
+				"skills": {
+					"jizhi": [
+						"audio/skin/huangyueying/OL谋攻/jizhi1.mp3",
+						"audio/skin/huangyueying/OL谋攻/jizhi2.mp3"
+					],
+					"qicai": [
+						"audio/skin/huangyueying/OL谋攻/qicai1.mp3",
+						"audio/skin/huangyueying/OL谋攻/qicai2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huangyueying/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"huangzhong": [
+			{
+				"id": "ext:huangzhong/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/huangzhong/界限突破.jpg",
+				"skills": {
+					"liegong": [
+						"audio/skin/huangzhong/界限突破/liegong1.mp3",
+						"audio/skin/huangzhong/界限突破/liegong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huangzhong/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huangzhong/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/huangzhong/谋攻天下.jpg",
+				"skills": {
+					"liegong": [
+						"audio/skin/huangzhong/谋攻天下/liegong1.mp3",
+						"audio/skin/huangzhong/谋攻天下/liegong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huangzhong/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huangzhong/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/huangzhong/OL珍藏.jpg",
+				"skills": {
+					"liegong": [
+						"audio/skin/huangzhong/OL珍藏/liegong1.mp3",
+						"audio/skin/huangzhong/OL珍藏/liegong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huangzhong/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"huatuo": [
+			{
+				"id": "ext:huatuo/怀旧经典",
+				"name": "怀旧经典",
+				"image": "image/skin/huatuo/怀旧经典.jpg",
+				"skills": {
+					"jijiu": [
+						"audio/skin/huatuo/怀旧经典/jijiu1.mp3",
+						"audio/skin/huatuo/怀旧经典/jijiu2.mp3"
+					],
+					"qingnang": [
+						"audio/skin/huatuo/怀旧经典/qingnang1.mp3",
+						"audio/skin/huatuo/怀旧经典/qingnang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huatuo/怀旧经典/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huatuo/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/huatuo/界限突破.jpg",
+				"skills": {
+					"jijiu": [
+						"audio/skin/huatuo/界限突破/jijiu1.mp3",
+						"audio/skin/huatuo/界限突破/jijiu2.mp3"
+					],
+					"qingnang": [
+						"audio/skin/huatuo/界限突破/qingnang1.mp3",
+						"audio/skin/huatuo/界限突破/qingnang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huatuo/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huatuo/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/huatuo/神将降临.jpg",
+				"skills": {
+					"jijiu": [
+						"audio/skin/huatuo/神将降临/jijiu1.mp3",
+						"audio/skin/huatuo/神将降临/jijiu2.mp3"
+					],
+					"qingnang": [
+						"audio/skin/huatuo/神将降临/qingnang1.mp3",
+						"audio/skin/huatuo/神将降临/qingnang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huatuo/神将降临/die1.mp3"
+				]
+			}
+		],
+		"huaxiong": [
+			{
+				"id": "ext:huaxiong/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/huaxiong/界限突破.jpg",
+				"skills": {
+					"yaowu": [
+						"audio/skin/huaxiong/界限突破/yaowu1.mp3",
+						"audio/skin/huaxiong/界限突破/yaowu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huaxiong/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huaxiong/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/huaxiong/谋攻天下.jpg",
+				"skills": {
+					"yaowu": [
+						"audio/skin/huaxiong/谋攻天下/yaowu1.mp3",
+						"audio/skin/huaxiong/谋攻天下/yaowu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huaxiong/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:huaxiong/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/huaxiong/OL谋攻.jpg",
+				"skills": {
+					"yaowu": [
+						"audio/skin/huaxiong/OL谋攻/yaowu1.mp3",
+						"audio/skin/huaxiong/OL谋攻/yaowu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/huaxiong/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"jiangqin": [
+			{
+				"id": "ext:jiangqin/海外珍藏",
+				"name": "海外珍藏",
+				"image": "image/skin/jiangqin/海外珍藏.jpg",
+				"skills": {
+					"niaoxiang": [
+						"audio/skin/jiangqin/海外珍藏/niaoxiang1.mp3",
+						"audio/skin/jiangqin/海外珍藏/niaoxiang2.mp3"
+					],
+					"shangyi": [
+						"audio/skin/jiangqin/海外珍藏/shangyi1.mp3",
+						"audio/skin/jiangqin/海外珍藏/shangyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiangqin/海外珍藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:jiangqin/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/jiangqin/十周年典藏.jpg",
+				"skills": {
+					"niaoxiang": [
+						"audio/skin/jiangqin/十周年典藏/niaoxiang1.mp3",
+						"audio/skin/jiangqin/十周年典藏/niaoxiang2.mp3"
+					],
+					"shangyi": [
+						"audio/skin/jiangqin/十周年典藏/shangyi1.mp3",
+						"audio/skin/jiangqin/十周年典藏/shangyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiangqin/十周年典藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:jiangqin/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/jiangqin/SP异画.jpg",
+				"skills": {
+					"niaoxiang": [
+						"audio/skin/jiangqin/SP异画/niaoxiang1.mp3",
+						"audio/skin/jiangqin/SP异画/niaoxiang2.mp3"
+					],
+					"shangyi": [
+						"audio/skin/jiangqin/SP异画/shangyi1.mp3",
+						"audio/skin/jiangqin/SP异画/shangyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiangqin/SP异画/die1.mp3"
+				]
+			}
+		],
+		"jiangwei": [
+			{
+				"id": "ext:jiangwei/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/jiangwei/谋攻天下.jpg",
+				"skills": {
+					"tiaoxin": [
+						"audio/skin/jiangwei/谋攻天下/tiaoxin1.mp3",
+						"audio/skin/jiangwei/谋攻天下/tiaoxin2.mp3"
+					],
+					"zhiji": [
+						"audio/skin/jiangwei/谋攻天下/zhiji1.mp3",
+						"audio/skin/jiangwei/谋攻天下/zhiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiangwei/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:jiangwei/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/jiangwei/十周年谋攻.jpg",
+				"skills": {
+					"tiaoxin": [
+						"audio/skin/jiangwei/十周年谋攻/tiaoxin1.mp3",
+						"audio/skin/jiangwei/十周年谋攻/tiaoxin2.mp3"
+					],
+					"zhiji": [
+						"audio/skin/jiangwei/十周年谋攻/zhiji1.mp3",
+						"audio/skin/jiangwei/十周年谋攻/zhiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiangwei/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:jiangwei/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/jiangwei/OL谋攻.jpg",
+				"skills": {
+					"tiaoxin": [
+						"audio/skin/jiangwei/OL谋攻/tiaoxin1.mp3",
+						"audio/skin/jiangwei/OL谋攻/tiaoxin2.mp3"
+					],
+					"zhiji": [
+						"audio/skin/jiangwei/OL谋攻/zhiji1.mp3",
+						"audio/skin/jiangwei/OL谋攻/zhiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiangwei/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"jianyong": [
+			{
+				"id": "ext:jianyong/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/jianyong/界限突破.jpg",
+				"skills": {
+					"qiaoshui": [
+						"audio/skin/jianyong/界限突破/qiaoshui1.mp3",
+						"audio/skin/jianyong/界限突破/qiaoshui2.mp3"
+					],
+					"zongxuan": [
+						"audio/skin/jianyong/界限突破/zongxuan1.mp3",
+						"audio/skin/jianyong/界限突破/zongxuan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jianyong/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:jianyong/新锐异画",
+				"name": "新锐异画",
+				"image": "image/skin/jianyong/新锐异画.jpg",
+				"skills": {
+					"qiaoshui": [
+						"audio/skin/jianyong/新锐异画/qiaoshui1.mp3",
+						"audio/skin/jianyong/新锐异画/qiaoshui2.mp3"
+					],
+					"zongxuan": [
+						"audio/skin/jianyong/新锐异画/zongxuan1.mp3",
+						"audio/skin/jianyong/新锐异画/zongxuan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jianyong/新锐异画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:jianyong/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/jianyong/OL珍藏.jpg",
+				"skills": {
+					"qiaoshui": [
+						"audio/skin/jianyong/OL珍藏/qiaoshui1.mp3",
+						"audio/skin/jianyong/OL珍藏/qiaoshui2.mp3"
+					],
+					"zongxuan": [
+						"audio/skin/jianyong/OL珍藏/zongxuan1.mp3",
+						"audio/skin/jianyong/OL珍藏/zongxuan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jianyong/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"jiaxu": [
+			{
+				"id": "ext:jiaxu/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/jiaxu/谋攻天下.jpg",
+				"skills": {
+					"luanwu": [
+						"audio/skin/jiaxu/谋攻天下/luanwu1.mp3",
+						"audio/skin/jiaxu/谋攻天下/luanwu2.mp3"
+					],
+					"wansha": [
+						"audio/skin/jiaxu/谋攻天下/wansha1.mp3",
+						"audio/skin/jiaxu/谋攻天下/wansha2.mp3"
+					],
+					"weimu": [
+						"audio/skin/jiaxu/谋攻天下/weimu1.mp3",
+						"audio/skin/jiaxu/谋攻天下/weimu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiaxu/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:jiaxu/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/jiaxu/十周年谋攻.jpg",
+				"skills": {
+					"luanwu": [
+						"audio/skin/jiaxu/十周年谋攻/luanwu1.mp3",
+						"audio/skin/jiaxu/十周年谋攻/luanwu2.mp3"
+					],
+					"wansha": [
+						"audio/skin/jiaxu/十周年谋攻/wansha1.mp3",
+						"audio/skin/jiaxu/十周年谋攻/wansha2.mp3"
+					],
+					"weimu": [
+						"audio/skin/jiaxu/十周年谋攻/weimu1.mp3",
+						"audio/skin/jiaxu/十周年谋攻/weimu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiaxu/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:jiaxu/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/jiaxu/OL谋攻.jpg",
+				"skills": {
+					"luanwu": [
+						"audio/skin/jiaxu/OL谋攻/luanwu1.mp3",
+						"audio/skin/jiaxu/OL谋攻/luanwu2.mp3"
+					],
+					"wansha": [
+						"audio/skin/jiaxu/OL谋攻/wansha1.mp3",
+						"audio/skin/jiaxu/OL谋攻/wansha2.mp3"
+					],
+					"weimu": [
+						"audio/skin/jiaxu/OL谋攻/weimu1.mp3",
+						"audio/skin/jiaxu/OL谋攻/weimu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/jiaxu/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"lidian": [
+			{
+				"id": "ext:lidian/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/lidian/界限突破.jpg",
+				"skills": {
+					"wangxi": [
+						"audio/skin/lidian/界限突破/wangxi1.mp3",
+						"audio/skin/lidian/界限突破/wangxi2.mp3"
+					],
+					"xunxun": [
+						"audio/skin/lidian/界限突破/xunxun1.mp3",
+						"audio/skin/lidian/界限突破/xunxun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lidian/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:lidian/HEFEI异画",
+				"name": "HEFEI异画",
+				"image": "image/skin/lidian/HEFEI异画.jpg",
+				"skills": {
+					"wangxi": [
+						"audio/skin/lidian/HEFEI异画/wangxi1.mp3",
+						"audio/skin/lidian/HEFEI异画/wangxi2.mp3"
+					],
+					"xunxun": [
+						"audio/skin/lidian/HEFEI异画/xunxun1.mp3",
+						"audio/skin/lidian/HEFEI异画/xunxun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lidian/HEFEI异画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:lidian/JUNK异画",
+				"name": "JUNK异画",
+				"image": "image/skin/lidian/JUNK异画.jpg",
+				"skills": {
+					"wangxi": [
+						"audio/skin/lidian/JUNK异画/wangxi1.mp3",
+						"audio/skin/lidian/JUNK异画/wangxi2.mp3"
+					],
+					"xunxun": [
+						"audio/skin/lidian/JUNK异画/xunxun1.mp3",
+						"audio/skin/lidian/JUNK异画/xunxun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lidian/JUNK异画/die1.mp3"
+				]
+			}
+		],
+		"liru": [
+			{
+				"id": "ext:liru/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/liru/界限突破.jpg",
+				"skills": {
+					"fencheng": [
+						"audio/skin/liru/界限突破/fencheng1.mp3",
+						"audio/skin/liru/界限突破/fencheng2.mp3"
+					],
+					"juece": [
+						"audio/skin/liru/界限突破/juece1.mp3",
+						"audio/skin/liru/界限突破/juece2.mp3"
+					],
+					"mieji": [
+						"audio/skin/liru/界限突破/mieji1.mp3",
+						"audio/skin/liru/界限突破/mieji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liru/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:liru/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/liru/十周年典藏.jpg",
+				"skills": {
+					"fencheng": [
+						"audio/skin/liru/十周年典藏/fencheng1.mp3",
+						"audio/skin/liru/十周年典藏/fencheng2.mp3"
+					],
+					"juece": [
+						"audio/skin/liru/十周年典藏/juece1.mp3",
+						"audio/skin/liru/十周年典藏/juece2.mp3"
+					],
+					"mieji": [
+						"audio/skin/liru/十周年典藏/mieji1.mp3",
+						"audio/skin/liru/十周年典藏/mieji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liru/十周年典藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:liru/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/liru/OL珍藏.jpg",
+				"skills": {
+					"fencheng": [
+						"audio/skin/liru/OL珍藏/fencheng1.mp3",
+						"audio/skin/liru/OL珍藏/fencheng2.mp3"
+					],
+					"juece": [
+						"audio/skin/liru/OL珍藏/juece1.mp3",
+						"audio/skin/liru/OL珍藏/juece2.mp3"
+					],
+					"mieji": [
+						"audio/skin/liru/OL珍藏/mieji1.mp3",
+						"audio/skin/liru/OL珍藏/mieji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liru/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"liubei": [
+			{
+				"id": "ext:liubei/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/liubei/界限突破.jpg",
+				"skills": {
+					"rende": [
+						"audio/skin/liubei/界限突破/rende1.mp3",
+						"audio/skin/liubei/界限突破/rende2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liubei/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:liubei/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/liubei/谋攻天下.jpg",
+				"skills": {
+					"rende": [
+						"audio/skin/liubei/谋攻天下/rende1.mp3",
+						"audio/skin/liubei/谋攻天下/rende2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liubei/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:liubei/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/liubei/十周年典藏.jpg",
+				"skills": {
+					"rende": [
+						"audio/skin/liubei/十周年典藏/rende1.mp3",
+						"audio/skin/liubei/十周年典藏/rende2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liubei/十周年典藏/die1.mp3"
+				]
+			}
+		],
+		"liushan": [
+			{
+				"id": "ext:liushan/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/liushan/界限突破.jpg",
+				"skills": {
+					"fangquan": [
+						"audio/skin/liushan/界限突破/fangquan1.mp3",
+						"audio/skin/liushan/界限突破/fangquan2.mp3"
+					],
+					"ruoyu": [
+						"audio/skin/liushan/界限突破/ruoyu1.mp3",
+						"audio/skin/liushan/界限突破/ruoyu2.mp3"
+					],
+					"xiangle": [
+						"audio/skin/liushan/界限突破/xiangle1.mp3",
+						"audio/skin/liushan/界限突破/xiangle2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liushan/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:liushan/HUAN异画",
+				"name": "HUAN异画",
+				"image": "image/skin/liushan/HUAN异画.jpg",
+				"skills": {
+					"fangquan": [
+						"audio/skin/liushan/HUAN异画/fangquan1.mp3",
+						"audio/skin/liushan/HUAN异画/fangquan2.mp3"
+					],
+					"ruoyu": [
+						"audio/skin/liushan/HUAN异画/ruoyu1.mp3",
+						"audio/skin/liushan/HUAN异画/ruoyu2.mp3"
+					],
+					"xiangle": [
+						"audio/skin/liushan/HUAN异画/xiangle1.mp3",
+						"audio/skin/liushan/HUAN异画/xiangle2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liushan/HUAN异画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:liushan/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/liushan/OL珍藏.jpg",
+				"skills": {
+					"fangquan": [
+						"audio/skin/liushan/OL珍藏/fangquan1.mp3",
+						"audio/skin/liushan/OL珍藏/fangquan2.mp3"
+					],
+					"ruoyu": [
+						"audio/skin/liushan/OL珍藏/ruoyu1.mp3",
+						"audio/skin/liushan/OL珍藏/ruoyu2.mp3"
+					],
+					"xiangle": [
+						"audio/skin/liushan/OL珍藏/xiangle1.mp3",
+						"audio/skin/liushan/OL珍藏/xiangle2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liushan/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"liyan": [
+			{
+				"id": "ext:liyan/怀旧经典",
+				"name": "怀旧经典",
+				"image": "image/skin/liyan/怀旧经典.jpg",
+				"skills": {
+					"duliang": [
+						"audio/skin/liyan/怀旧经典/duliang1.mp3",
+						"audio/skin/liyan/怀旧经典/duliang2.mp3"
+					],
+					"fulin": [
+						"audio/skin/liyan/怀旧经典/fulin1.mp3",
+						"audio/skin/liyan/怀旧经典/fulin2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liyan/怀旧经典/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:liyan/经典原画",
+				"name": "经典原画",
+				"image": "image/skin/liyan/经典原画.jpg",
+				"skills": {
+					"duliang": [
+						"audio/skin/liyan/经典原画/duliang1.mp3",
+						"audio/skin/liyan/经典原画/duliang2.mp3"
+					],
+					"fulin": [
+						"audio/skin/liyan/经典原画/fulin1.mp3",
+						"audio/skin/liyan/经典原画/fulin2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/liyan/经典原画/die1.mp3"
+				]
+			}
+		],
+		"lusu": [
+			{
+				"id": "ext:lusu/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/lusu/界限突破.jpg",
+				"skills": {
+					"dimeng": [
+						"audio/skin/lusu/界限突破/dimeng1.mp3",
+						"audio/skin/lusu/界限突破/dimeng2.mp3"
+					],
+					"haoshi": [
+						"audio/skin/lusu/界限突破/haoshi1.mp3",
+						"audio/skin/lusu/界限突破/haoshi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lusu/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:lusu/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/lusu/十周年谋攻.jpg",
+				"skills": {
+					"dimeng": [
+						"audio/skin/lusu/十周年谋攻/dimeng1.mp3",
+						"audio/skin/lusu/十周年谋攻/dimeng2.mp3"
+					],
+					"haoshi": [
+						"audio/skin/lusu/十周年谋攻/haoshi1.mp3",
+						"audio/skin/lusu/十周年谋攻/haoshi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lusu/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:lusu/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/lusu/OL谋攻.jpg",
+				"skills": {
+					"dimeng": [
+						"audio/skin/lusu/OL谋攻/dimeng1.mp3",
+						"audio/skin/lusu/OL谋攻/dimeng2.mp3"
+					],
+					"haoshi": [
+						"audio/skin/lusu/OL谋攻/haoshi1.mp3",
+						"audio/skin/lusu/OL谋攻/haoshi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lusu/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"luxun": [
+			{
+				"id": "ext:luxun/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/luxun/界限突破.jpg",
+				"skills": {
+					"lianying": [
+						"audio/skin/luxun/界限突破/lianying1.mp3",
+						"audio/skin/luxun/界限突破/lianying2.mp3"
+					],
+					"qianxun": [
+						"audio/skin/luxun/界限突破/qianxun1.mp3",
+						"audio/skin/luxun/界限突破/qianxun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/luxun/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:luxun/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/luxun/谋攻天下.jpg",
+				"skills": {
+					"lianying": [
+						"audio/skin/luxun/谋攻天下/lianying1.mp3",
+						"audio/skin/luxun/谋攻天下/lianying2.mp3"
+					],
+					"qianxun": [
+						"audio/skin/luxun/谋攻天下/qianxun1.mp3",
+						"audio/skin/luxun/谋攻天下/qianxun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/luxun/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:luxun/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/luxun/十周年谋攻.jpg",
+				"skills": {
+					"lianying": [
+						"audio/skin/luxun/十周年谋攻/lianying1.mp3",
+						"audio/skin/luxun/十周年谋攻/lianying2.mp3"
+					],
+					"qianxun": [
+						"audio/skin/luxun/十周年谋攻/qianxun1.mp3",
+						"audio/skin/luxun/十周年谋攻/qianxun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/luxun/十周年谋攻/die1.mp3"
+				]
+			}
+		],
+		"lvbu": [
+			{
+				"id": "ext:lvbu/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/lvbu/界限突破.jpg",
+				"skills": {
+					"qingjiao": [
+						"audio/skin/lvbu/界限突破/qingjiao1.mp3",
+						"audio/skin/lvbu/界限突破/qingjiao2.mp3"
+					],
+					"wushuang": [
+						"audio/skin/lvbu/界限突破/wushuang1.mp3",
+						"audio/skin/lvbu/界限突破/wushuang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lvbu/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:lvbu/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/lvbu/谋攻天下.jpg",
+				"skills": {
+					"qingjiao": [
+						"audio/skin/lvbu/谋攻天下/qingjiao1.mp3",
+						"audio/skin/lvbu/谋攻天下/qingjiao2.mp3"
+					],
+					"wushuang": [
+						"audio/skin/lvbu/谋攻天下/wushuang1.mp3",
+						"audio/skin/lvbu/谋攻天下/wushuang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lvbu/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:lvbu/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/lvbu/神将降临.jpg",
+				"skills": {
+					"qingjiao": [
+						"audio/skin/lvbu/神将降临/qingjiao1.mp3",
+						"audio/skin/lvbu/神将降临/qingjiao2.mp3"
+					],
+					"wushuang": [
+						"audio/skin/lvbu/神将降临/wushuang1.mp3",
+						"audio/skin/lvbu/神将降临/wushuang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lvbu/神将降临/die1.mp3"
+				]
+			}
+		],
+		"lvmeng": [
+			{
+				"id": "ext:lvmeng/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/lvmeng/界限突破.jpg",
+				"skills": {
+					"keji": [
+						"audio/skin/lvmeng/界限突破/keji1.mp3",
+						"audio/skin/lvmeng/界限突破/keji2.mp3"
+					],
+					"qinxue": [
+						"audio/skin/lvmeng/界限突破/qinxue1.mp3",
+						"audio/skin/lvmeng/界限突破/qinxue2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lvmeng/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:lvmeng/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/lvmeng/谋攻天下.jpg",
+				"skills": {
+					"keji": [
+						"audio/skin/lvmeng/谋攻天下/keji1.mp3",
+						"audio/skin/lvmeng/谋攻天下/keji2.mp3"
+					],
+					"qinxue": [
+						"audio/skin/lvmeng/谋攻天下/qinxue1.mp3",
+						"audio/skin/lvmeng/谋攻天下/qinxue2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lvmeng/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:lvmeng/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/lvmeng/十周年谋攻.jpg",
+				"skills": {
+					"keji": [
+						"audio/skin/lvmeng/十周年谋攻/keji1.mp3",
+						"audio/skin/lvmeng/十周年谋攻/keji2.mp3"
+					],
+					"qinxue": [
+						"audio/skin/lvmeng/十周年谋攻/qinxue1.mp3",
+						"audio/skin/lvmeng/十周年谋攻/qinxue2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/lvmeng/十周年谋攻/die1.mp3"
+				]
+			}
+		],
+		"machao": [
+			{
+				"id": "ext:machao/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/machao/界限突破.jpg",
+				"skills": {
+					"tieji": [
+						"audio/skin/machao/界限突破/tieji1.mp3",
+						"audio/skin/machao/界限突破/tieji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/machao/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:machao/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/machao/谋攻天下.jpg",
+				"skills": {
+					"tieji": [
+						"audio/skin/machao/谋攻天下/tieji1.mp3",
+						"audio/skin/machao/谋攻天下/tieji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/machao/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:machao/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/machao/SP异画.jpg",
+				"skills": {
+					"tieji": [
+						"audio/skin/machao/SP异画/tieji1.mp3",
+						"audio/skin/machao/SP异画/tieji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/machao/SP异画/die1.mp3"
+				]
+			}
+		],
+		"masu": [
+			{
+				"id": "ext:masu/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/masu/界限突破.jpg",
+				"skills": {
+					"sanyao": [
+						"audio/skin/masu/界限突破/sanyao1.mp3",
+						"audio/skin/masu/界限突破/sanyao2.mp3"
+					],
+					"zhiman": [
+						"audio/skin/masu/界限突破/zhiman1.mp3",
+						"audio/skin/masu/界限突破/zhiman2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/masu/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:masu/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/masu/十周年谋攻.jpg",
+				"skills": {
+					"sanyao": [
+						"audio/skin/masu/十周年谋攻/sanyao1.mp3",
+						"audio/skin/masu/十周年谋攻/sanyao2.mp3"
+					],
+					"zhiman": [
+						"audio/skin/masu/十周年谋攻/zhiman1.mp3",
+						"audio/skin/masu/十周年谋攻/zhiman2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/masu/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:masu/新锐异画",
+				"name": "新锐异画",
+				"image": "image/skin/masu/新锐异画.jpg",
+				"skills": {
+					"sanyao": [
+						"audio/skin/masu/新锐异画/sanyao1.mp3",
+						"audio/skin/masu/新锐异画/sanyao2.mp3"
+					],
+					"zhiman": [
+						"audio/skin/masu/新锐异画/zhiman1.mp3",
+						"audio/skin/masu/新锐异画/zhiman2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/masu/新锐异画/die1.mp3"
+				]
+			}
+		],
+		"menghuo": [
+			{
+				"id": "ext:menghuo/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/menghuo/界限突破.jpg",
+				"skills": {
+					"huoshou": [
+						"audio/skin/menghuo/界限突破/huoshou1.mp3",
+						"audio/skin/menghuo/界限突破/huoshou2.mp3"
+					],
+					"zaiqi": [
+						"audio/skin/menghuo/界限突破/zaiqi1.mp3",
+						"audio/skin/menghuo/界限突破/zaiqi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/menghuo/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:menghuo/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/menghuo/谋攻天下.jpg",
+				"skills": {
+					"huoshou": [
+						"audio/skin/menghuo/谋攻天下/huoshou1.mp3",
+						"audio/skin/menghuo/谋攻天下/huoshou2.mp3"
+					],
+					"zaiqi": [
+						"audio/skin/menghuo/谋攻天下/zaiqi1.mp3",
+						"audio/skin/menghuo/谋攻天下/zaiqi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/menghuo/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:menghuo/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/menghuo/SP异画.jpg",
+				"skills": {
+					"huoshou": [
+						"audio/skin/menghuo/SP异画/huoshou1.mp3",
+						"audio/skin/menghuo/SP异画/huoshou2.mp3"
+					],
+					"zaiqi": [
+						"audio/skin/menghuo/SP异画/zaiqi1.mp3",
+						"audio/skin/menghuo/SP异画/zaiqi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/menghuo/SP异画/die1.mp3"
+				]
+			}
+		],
+		"panfeng": [
+			{
+				"id": "ext:panfeng/标准典藏",
+				"name": "标准典藏",
+				"image": "image/skin/panfeng/标准典藏.jpg",
+				"skills": {
+					"kuangfu": [
+						"audio/skin/panfeng/标准典藏/kuangfu1.mp3",
+						"audio/skin/panfeng/标准典藏/kuangfu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/panfeng/标准典藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:panfeng/国战双壁",
+				"name": "国战双壁",
+				"image": "image/skin/panfeng/国战双壁.jpg",
+				"skills": {
+					"kuangfu": [
+						"audio/skin/panfeng/国战双壁/kuangfu1.mp3",
+						"audio/skin/panfeng/国战双壁/kuangfu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/panfeng/国战双壁/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:panfeng/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/panfeng/界限突破.jpg",
+				"skills": {
+					"kuangfu": [
+						"audio/skin/panfeng/界限突破/kuangfu1.mp3",
+						"audio/skin/panfeng/界限突破/kuangfu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/panfeng/界限突破/die1.mp3"
+				]
+			}
+		],
+		"pangde": [
+			{
+				"id": "ext:pangde/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/pangde/界限突破.jpg",
+				"skills": {
+					"mengjin": [
+						"audio/skin/pangde/界限突破/mengjin1.mp3",
+						"audio/skin/pangde/界限突破/mengjin2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/pangde/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:pangde/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/pangde/OL珍藏.jpg",
+				"skills": {
+					"mengjin": [
+						"audio/skin/pangde/OL珍藏/mengjin1.mp3",
+						"audio/skin/pangde/OL珍藏/mengjin2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/pangde/OL珍藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:pangde/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/pangde/SP异画.jpg",
+				"skills": {
+					"mengjin": [
+						"audio/skin/pangde/SP异画/mengjin1.mp3",
+						"audio/skin/pangde/SP异画/mengjin2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/pangde/SP异画/die1.mp3"
+				]
+			}
+		],
+		"pangtong": [
+			{
+				"id": "ext:pangtong/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/pangtong/谋攻天下.jpg",
+				"skills": {
+					"lianhuan": [
+						"audio/skin/pangtong/谋攻天下/lianhuan1.mp3",
+						"audio/skin/pangtong/谋攻天下/lianhuan2.mp3"
+					],
+					"niepan": [
+						"audio/skin/pangtong/谋攻天下/niepan1.mp3",
+						"audio/skin/pangtong/谋攻天下/niepan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/pangtong/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:pangtong/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/pangtong/十周年谋攻.jpg",
+				"skills": {
+					"lianhuan": [
+						"audio/skin/pangtong/十周年谋攻/lianhuan1.mp3",
+						"audio/skin/pangtong/十周年谋攻/lianhuan2.mp3"
+					],
+					"niepan": [
+						"audio/skin/pangtong/十周年谋攻/niepan1.mp3",
+						"audio/skin/pangtong/十周年谋攻/niepan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/pangtong/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:pangtong/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/pangtong/OL谋攻.jpg",
+				"skills": {
+					"lianhuan": [
+						"audio/skin/pangtong/OL谋攻/lianhuan1.mp3",
+						"audio/skin/pangtong/OL谋攻/lianhuan2.mp3"
+					],
+					"niepan": [
+						"audio/skin/pangtong/OL谋攻/niepan1.mp3",
+						"audio/skin/pangtong/OL谋攻/niepan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/pangtong/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"simayi": [
+			{
+				"id": "ext:simayi/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/simayi/界限突破.jpg",
+				"skills": {
+					"fankui": [
+						"audio/skin/simayi/界限突破/fankui1.mp3",
+						"audio/skin/simayi/界限突破/fankui2.mp3"
+					],
+					"guicai": [
+						"audio/skin/simayi/界限突破/guicai1.mp3",
+						"audio/skin/simayi/界限突破/guicai2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/simayi/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:simayi/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/simayi/神将降临.jpg",
+				"skills": {
+					"fankui": [
+						"audio/skin/simayi/神将降临/fankui1.mp3",
+						"audio/skin/simayi/神将降临/fankui2.mp3"
+					],
+					"guicai": [
+						"audio/skin/simayi/神将降临/guicai1.mp3",
+						"audio/skin/simayi/神将降临/guicai2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/simayi/神将降临/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:simayi/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/simayi/十周年谋攻.jpg",
+				"skills": {
+					"fankui": [
+						"audio/skin/simayi/十周年谋攻/fankui1.mp3",
+						"audio/skin/simayi/十周年谋攻/fankui2.mp3"
+					],
+					"guicai": [
+						"audio/skin/simayi/十周年谋攻/guicai1.mp3",
+						"audio/skin/simayi/十周年谋攻/guicai2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/simayi/十周年谋攻/die1.mp3"
+				]
+			}
+		],
+		"sunce": [
+			{
+				"id": "ext:sunce/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/sunce/界限突破.jpg",
+				"skills": {
+					"hunzi": [
+						"audio/skin/sunce/界限突破/hunzi1.mp3",
+						"audio/skin/sunce/界限突破/hunzi2.mp3"
+					],
+					"jiang": [
+						"audio/skin/sunce/界限突破/jiang1.mp3",
+						"audio/skin/sunce/界限突破/jiang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunce/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:sunce/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/sunce/谋攻天下.jpg",
+				"skills": {
+					"hunzi": [
+						"audio/skin/sunce/谋攻天下/hunzi1.mp3",
+						"audio/skin/sunce/谋攻天下/hunzi2.mp3"
+					],
+					"jiang": [
+						"audio/skin/sunce/谋攻天下/jiang1.mp3",
+						"audio/skin/sunce/谋攻天下/jiang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunce/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:sunce/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/sunce/十周年典藏.jpg",
+				"skills": {
+					"hunzi": [
+						"audio/skin/sunce/十周年典藏/hunzi1.mp3",
+						"audio/skin/sunce/十周年典藏/hunzi2.mp3"
+					],
+					"jiang": [
+						"audio/skin/sunce/十周年典藏/jiang1.mp3",
+						"audio/skin/sunce/十周年典藏/jiang2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunce/十周年典藏/die1.mp3"
+				]
+			}
+		],
+		"sunjian": [
+			{
+				"id": "ext:sunjian/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/sunjian/界限突破.jpg",
+				"skills": {
+					"polu": [
+						"audio/skin/sunjian/界限突破/polu1.mp3"
+					],
+					"wulie": [
+						"audio/skin/sunjian/界限突破/wulie1.mp3",
+						"audio/skin/sunjian/界限突破/wulie2.mp3"
+					],
+					"yinghun": [
+						"audio/skin/sunjian/界限突破/yinghun1.mp3",
+						"audio/skin/sunjian/界限突破/yinghun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunjian/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:sunjian/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/sunjian/OL谋攻.jpg",
+				"skills": {
+					"polu": [
+						"audio/skin/sunjian/OL谋攻/polu1.mp3"
+					],
+					"wulie": [
+						"audio/skin/sunjian/OL谋攻/wulie1.mp3",
+						"audio/skin/sunjian/OL谋攻/wulie2.mp3"
+					],
+					"yinghun": [
+						"audio/skin/sunjian/OL谋攻/yinghun1.mp3",
+						"audio/skin/sunjian/OL谋攻/yinghun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunjian/OL谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:sunjian/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/sunjian/OL珍藏.jpg",
+				"skills": {
+					"polu": [
+						"audio/skin/sunjian/OL珍藏/polu1.mp3"
+					],
+					"wulie": [
+						"audio/skin/sunjian/OL珍藏/wulie1.mp3",
+						"audio/skin/sunjian/OL珍藏/wulie2.mp3"
+					],
+					"yinghun": [
+						"audio/skin/sunjian/OL珍藏/yinghun1.mp3",
+						"audio/skin/sunjian/OL珍藏/yinghun2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunjian/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"sunquan": [
+			{
+				"id": "ext:sunquan/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/sunquan/界限突破.jpg",
+				"skills": {
+					"zhiheng": [
+						"audio/skin/sunquan/界限突破/zhiheng1.mp3",
+						"audio/skin/sunquan/界限突破/zhiheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunquan/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:sunquan/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/sunquan/谋攻天下.jpg",
+				"skills": {
+					"zhiheng": [
+						"audio/skin/sunquan/谋攻天下/zhiheng1.mp3",
+						"audio/skin/sunquan/谋攻天下/zhiheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunquan/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:sunquan/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/sunquan/十周年典藏.jpg",
+				"skills": {
+					"zhiheng": [
+						"audio/skin/sunquan/十周年典藏/zhiheng1.mp3",
+						"audio/skin/sunquan/十周年典藏/zhiheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunquan/十周年典藏/die1.mp3"
+				]
+			}
+		],
+		"sunshangxiang": [
+			{
+				"id": "ext:sunshangxiang/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/sunshangxiang/界限突破.jpg",
+				"skills": {
+					"jieyin": [
+						"audio/skin/sunshangxiang/界限突破/jieyin1.mp3",
+						"audio/skin/sunshangxiang/界限突破/jieyin2.mp3"
+					],
+					"xiaoji": [
+						"audio/skin/sunshangxiang/界限突破/xiaoji1.mp3",
+						"audio/skin/sunshangxiang/界限突破/xiaoji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunshangxiang/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:sunshangxiang/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/sunshangxiang/谋攻天下.jpg",
+				"skills": {
+					"jieyin": [
+						"audio/skin/sunshangxiang/谋攻天下/jieyin1.mp3",
+						"audio/skin/sunshangxiang/谋攻天下/jieyin2.mp3"
+					],
+					"xiaoji": [
+						"audio/skin/sunshangxiang/谋攻天下/xiaoji1.mp3",
+						"audio/skin/sunshangxiang/谋攻天下/xiaoji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunshangxiang/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:sunshangxiang/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/sunshangxiang/SP异画.jpg",
+				"skills": {
+					"jieyin": [
+						"audio/skin/sunshangxiang/SP异画/jieyin1.mp3",
+						"audio/skin/sunshangxiang/SP异画/jieyin2.mp3"
+					],
+					"xiaoji": [
+						"audio/skin/sunshangxiang/SP异画/xiaoji1.mp3",
+						"audio/skin/sunshangxiang/SP异画/xiaoji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/sunshangxiang/SP异画/die1.mp3"
+				]
+			}
+		],
+		"taishici": [
+			{
+				"id": "ext:taishici/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/taishici/界限突破.jpg",
+				"skills": {
+					"hanzhan": [
+						"audio/skin/taishici/界限突破/hanzhan1.mp3",
+						"audio/skin/taishici/界限突破/hanzhan2.mp3"
+					],
+					"tianyi": [
+						"audio/skin/taishici/界限突破/tianyi1.mp3",
+						"audio/skin/taishici/界限突破/tianyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/taishici/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:taishici/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/taishici/OL谋攻.jpg",
+				"skills": {
+					"hanzhan": [
+						"audio/skin/taishici/OL谋攻/hanzhan1.mp3",
+						"audio/skin/taishici/OL谋攻/hanzhan2.mp3"
+					],
+					"tianyi": [
+						"audio/skin/taishici/OL谋攻/tianyi1.mp3",
+						"audio/skin/taishici/OL谋攻/tianyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/taishici/OL谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:taishici/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/taishici/SP异画.jpg",
+				"skills": {
+					"hanzhan": [
+						"audio/skin/taishici/SP异画/hanzhan1.mp3",
+						"audio/skin/taishici/SP异画/hanzhan2.mp3"
+					],
+					"tianyi": [
+						"audio/skin/taishici/SP异画/tianyi1.mp3",
+						"audio/skin/taishici/SP异画/tianyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/taishici/SP异画/die1.mp3"
+				]
+			}
+		],
+		"weiyan": [
+			{
+				"id": "ext:weiyan/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/weiyan/界限突破.jpg",
+				"skills": {
+					"kuanggu": [
+						"audio/skin/weiyan/界限突破/kuanggu1.mp3",
+						"audio/skin/weiyan/界限突破/kuanggu2.mp3"
+					],
+					"qimou": [
+						"audio/skin/weiyan/界限突破/qimou1.mp3",
+						"audio/skin/weiyan/界限突破/qimou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/weiyan/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:weiyan/势如破竹",
+				"name": "势如破竹",
+				"image": "image/skin/weiyan/势如破竹.jpg",
+				"skills": {
+					"kuanggu": [
+						"audio/skin/weiyan/势如破竹/kuanggu1.mp3",
+						"audio/skin/weiyan/势如破竹/kuanggu2.mp3"
+					],
+					"qimou": [
+						"audio/skin/weiyan/势如破竹/qimou1.mp3",
+						"audio/skin/weiyan/势如破竹/qimou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/weiyan/势如破竹/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:weiyan/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/weiyan/OL珍藏.jpg",
+				"skills": {
+					"kuanggu": [
+						"audio/skin/weiyan/OL珍藏/kuanggu1.mp3",
+						"audio/skin/weiyan/OL珍藏/kuanggu2.mp3"
+					],
+					"qimou": [
+						"audio/skin/weiyan/OL珍藏/qimou1.mp3",
+						"audio/skin/weiyan/OL珍藏/qimou2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/weiyan/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"xf_yiji": [
+			{
+				"id": "ext:xf_yiji/XF异画",
+				"name": "XF异画",
+				"image": "image/skin/xf_yiji/XF异画.jpg",
+				"skills": {
+					"xinfu_jijie": [
+						"audio/skin/xf_yiji/XF异画/xinfu_jijie1.mp3",
+						"audio/skin/xf_yiji/XF异画/xinfu_jijie2.mp3"
+					],
+					"xinfu_jiyuan": [
+						"audio/skin/xf_yiji/XF异画/xinfu_jiyuan1.mp3",
+						"audio/skin/xf_yiji/XF异画/xinfu_jiyuan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xf_yiji/XF异画/die1.mp3"
+				]
+			}
+		],
+		"xiahoudun": [
+			{
+				"id": "ext:xiahoudun/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/xiahoudun/界限突破.jpg",
+				"skills": {
+					"ganglie": [
+						"audio/skin/xiahoudun/界限突破/ganglie1.mp3",
+						"audio/skin/xiahoudun/界限突破/ganglie2.mp3"
+					],
+					"qingjian": [
+						"audio/skin/xiahoudun/界限突破/qingjian1.mp3",
+						"audio/skin/xiahoudun/界限突破/qingjian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xiahoudun/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xiahoudun/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/xiahoudun/谋攻天下.jpg",
+				"skills": {
+					"ganglie": [
+						"audio/skin/xiahoudun/谋攻天下/ganglie1.mp3",
+						"audio/skin/xiahoudun/谋攻天下/ganglie2.mp3"
+					],
+					"qingjian": [
+						"audio/skin/xiahoudun/谋攻天下/qingjian1.mp3",
+						"audio/skin/xiahoudun/谋攻天下/qingjian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xiahoudun/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xiahoudun/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/xiahoudun/SP异画.jpg",
+				"skills": {
+					"ganglie": [
+						"audio/skin/xiahoudun/SP异画/ganglie1.mp3",
+						"audio/skin/xiahoudun/SP异画/ganglie2.mp3"
+					],
+					"qingjian": [
+						"audio/skin/xiahoudun/SP异画/qingjian1.mp3",
+						"audio/skin/xiahoudun/SP异画/qingjian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xiahoudun/SP异画/die1.mp3"
+				]
+			}
+		],
+		"xiahouyuan": [
+			{
+				"id": "ext:xiahouyuan/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/xiahouyuan/界限突破.jpg",
+				"skills": {
+					"shensu": [
+						"audio/skin/xiahouyuan/界限突破/shensu1.mp3",
+						"audio/skin/xiahouyuan/界限突破/shensu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xiahouyuan/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xiahouyuan/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/xiahouyuan/谋攻天下.jpg",
+				"skills": {
+					"shensu": [
+						"audio/skin/xiahouyuan/谋攻天下/shensu1.mp3",
+						"audio/skin/xiahouyuan/谋攻天下/shensu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xiahouyuan/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xiahouyuan/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/xiahouyuan/OL珍藏.jpg",
+				"skills": {
+					"shensu": [
+						"audio/skin/xiahouyuan/OL珍藏/shensu1.mp3",
+						"audio/skin/xiahouyuan/OL珍藏/shensu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xiahouyuan/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"xizhicai": [
+			{
+				"id": "ext:xizhicai/经典原画",
+				"name": "经典原画",
+				"image": "image/skin/xizhicai/经典原画.jpg",
+				"skills": {
+					"chouce": [
+						"audio/skin/xizhicai/经典原画/chouce1.mp3",
+						"audio/skin/xizhicai/经典原画/chouce2.mp3"
+					],
+					"tiandu": [
+						"audio/skin/xizhicai/经典原画/tiandu1.mp3",
+						"audio/skin/xizhicai/经典原画/tiandu2.mp3"
+					],
+					"xianfu": [
+						"audio/skin/xizhicai/经典原画/xianfu1.mp3",
+						"audio/skin/xizhicai/经典原画/xianfu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xizhicai/经典原画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xizhicai/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/xizhicai/OL谋攻.jpg",
+				"skills": {
+					"chouce": [
+						"audio/skin/xizhicai/OL谋攻/chouce1.mp3",
+						"audio/skin/xizhicai/OL谋攻/chouce2.mp3"
+					],
+					"tiandu": [
+						"audio/skin/xizhicai/OL谋攻/tiandu1.mp3",
+						"audio/skin/xizhicai/OL谋攻/tiandu2.mp3"
+					],
+					"xianfu": [
+						"audio/skin/xizhicai/OL谋攻/xianfu1.mp3",
+						"audio/skin/xizhicai/OL谋攻/xianfu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xizhicai/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"xuchu": [
+			{
+				"id": "ext:xuchu/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/xuchu/界限突破.jpg",
+				"skills": {
+					"luoyi": [
+						"audio/skin/xuchu/界限突破/luoyi1.mp3",
+						"audio/skin/xuchu/界限突破/luoyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuchu/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xuchu/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/xuchu/神将降临.jpg",
+				"skills": {
+					"luoyi": [
+						"audio/skin/xuchu/神将降临/luoyi1.mp3",
+						"audio/skin/xuchu/神将降临/luoyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuchu/神将降临/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xuchu/神威降临",
+				"name": "神威降临",
+				"image": "image/skin/xuchu/神威降临.jpg",
+				"skills": {
+					"luoyi": [
+						"audio/skin/xuchu/神威降临/luoyi1.mp3",
+						"audio/skin/xuchu/神威降临/luoyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuchu/神威降临/die1.mp3"
+				]
+			}
+		],
+		"xuhuang": [
+			{
+				"id": "ext:xuhuang/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/xuhuang/界限突破.jpg",
+				"skills": {
+					"duanliang": [
+						"audio/skin/xuhuang/界限突破/duanliang1.mp3",
+						"audio/skin/xuhuang/界限突破/duanliang2.mp3"
+					],
+					"jiezi": [
+						"audio/skin/xuhuang/界限突破/jiezi1.mp3",
+						"audio/skin/xuhuang/界限突破/jiezi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuhuang/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xuhuang/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/xuhuang/谋攻天下.jpg",
+				"skills": {
+					"duanliang": [
+						"audio/skin/xuhuang/谋攻天下/duanliang1.mp3",
+						"audio/skin/xuhuang/谋攻天下/duanliang2.mp3"
+					],
+					"jiezi": [
+						"audio/skin/xuhuang/谋攻天下/jiezi1.mp3",
+						"audio/skin/xuhuang/谋攻天下/jiezi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuhuang/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xuhuang/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/xuhuang/OL珍藏.jpg",
+				"skills": {
+					"duanliang": [
+						"audio/skin/xuhuang/OL珍藏/duanliang1.mp3",
+						"audio/skin/xuhuang/OL珍藏/duanliang2.mp3"
+					],
+					"jiezi": [
+						"audio/skin/xuhuang/OL珍藏/jiezi1.mp3",
+						"audio/skin/xuhuang/OL珍藏/jiezi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuhuang/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"xunyou": [
+			{
+				"id": "ext:xunyou/国战双壁",
+				"name": "国战双壁",
+				"image": "image/skin/xunyou/国战双壁.jpg",
+				"skills": {
+					"qice": [
+						"audio/skin/xunyou/国战双壁/qice1.mp3",
+						"audio/skin/xunyou/国战双壁/qice2.mp3"
+					],
+					"zhiyu": [
+						"audio/skin/xunyou/国战双壁/zhiyu1.mp3",
+						"audio/skin/xunyou/国战双壁/zhiyu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xunyou/国战双壁/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xunyou/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/xunyou/界限突破.jpg",
+				"skills": {
+					"qice": [
+						"audio/skin/xunyou/界限突破/qice1.mp3",
+						"audio/skin/xunyou/界限突破/qice2.mp3"
+					],
+					"zhiyu": [
+						"audio/skin/xunyou/界限突破/zhiyu1.mp3",
+						"audio/skin/xunyou/界限突破/zhiyu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xunyou/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xunyou/名门望族",
+				"name": "名门望族",
+				"image": "image/skin/xunyou/名门望族.jpg",
+				"skills": {
+					"qice": [
+						"audio/skin/xunyou/名门望族/qice1.mp3",
+						"audio/skin/xunyou/名门望族/qice2.mp3"
+					],
+					"zhiyu": [
+						"audio/skin/xunyou/名门望族/zhiyu1.mp3",
+						"audio/skin/xunyou/名门望族/zhiyu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xunyou/名门望族/die1.mp3"
+				]
+			}
+		],
+		"xunyu": [
+			{
+				"id": "ext:xunyu/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/xunyu/界限突破.jpg",
+				"skills": {
+					"jieming": [
+						"audio/skin/xunyu/界限突破/jieming1.mp3",
+						"audio/skin/xunyu/界限突破/jieming2.mp3"
+					],
+					"quhu": [
+						"audio/skin/xunyu/界限突破/quhu1.mp3",
+						"audio/skin/xunyu/界限突破/quhu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xunyu/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xunyu/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/xunyu/谋攻天下.jpg",
+				"skills": {
+					"jieming": [
+						"audio/skin/xunyu/谋攻天下/jieming1.mp3",
+						"audio/skin/xunyu/谋攻天下/jieming2.mp3"
+					],
+					"quhu": [
+						"audio/skin/xunyu/谋攻天下/quhu1.mp3",
+						"audio/skin/xunyu/谋攻天下/quhu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xunyu/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xunyu/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/xunyu/十周年谋攻.jpg",
+				"skills": {
+					"jieming": [
+						"audio/skin/xunyu/十周年谋攻/jieming1.mp3",
+						"audio/skin/xunyu/十周年谋攻/jieming2.mp3"
+					],
+					"quhu": [
+						"audio/skin/xunyu/十周年谋攻/quhu1.mp3",
+						"audio/skin/xunyu/十周年谋攻/quhu2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xunyu/十周年谋攻/die1.mp3"
+				]
+			}
+		],
+		"xushu": [
+			{
+				"id": "ext:xushu/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/xushu/界限突破.jpg",
+				"skills": {
+					"jujian": [
+						"audio/skin/xushu/界限突破/jujian1.mp3",
+						"audio/skin/xushu/界限突破/jujian2.mp3"
+					],
+					"wuyan": [
+						"audio/skin/xushu/界限突破/wuyan1.mp3",
+						"audio/skin/xushu/界限突破/wuyan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xushu/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xushu/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/xushu/十周年典藏.jpg",
+				"skills": {
+					"jujian": [
+						"audio/skin/xushu/十周年典藏/jujian1.mp3",
+						"audio/skin/xushu/十周年典藏/jujian2.mp3"
+					],
+					"wuyan": [
+						"audio/skin/xushu/十周年典藏/wuyan1.mp3",
+						"audio/skin/xushu/十周年典藏/wuyan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xushu/十周年典藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xushu/新锐异画",
+				"name": "新锐异画",
+				"image": "image/skin/xushu/新锐异画.jpg",
+				"skills": {
+					"jujian": [
+						"audio/skin/xushu/新锐异画/jujian1.mp3",
+						"audio/skin/xushu/新锐异画/jujian2.mp3"
+					],
+					"wuyan": [
+						"audio/skin/xushu/新锐异画/wuyan1.mp3",
+						"audio/skin/xushu/新锐异画/wuyan2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xushu/新锐异画/die1.mp3"
+				]
+			}
+		],
+		"xuzhu": [
+			{
+				"id": "ext:xuzhu/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/xuzhu/界限突破.jpg",
+				"skills": {
+					"luoyi": [
+						"audio/skin/xuzhu/界限突破/luoyi1.mp3",
+						"audio/skin/xuzhu/界限突破/luoyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuzhu/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xuzhu/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/xuzhu/神将降临.jpg",
+				"skills": {
+					"luoyi": [
+						"audio/skin/xuzhu/神将降临/luoyi1.mp3",
+						"audio/skin/xuzhu/神将降临/luoyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuzhu/神将降临/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:xuzhu/神威降临",
+				"name": "神威降临",
+				"image": "image/skin/xuzhu/神威降临.jpg",
+				"skills": {
+					"luoyi": [
+						"audio/skin/xuzhu/神威降临/luoyi1.mp3",
+						"audio/skin/xuzhu/神威降临/luoyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/xuzhu/神威降临/die1.mp3"
+				]
+			}
+		],
+		"yanwen": [
+			{
+				"id": "ext:yanwen/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/yanwen/界限突破.jpg",
+				"skills": {
+					"shuangxiong": [
+						"audio/skin/yanwen/界限突破/shuangxiong1.mp3",
+						"audio/skin/yanwen/界限突破/shuangxiong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yanwen/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yanwen/GZ_JIUBIAN异画",
+				"name": "GZ_JIUBIAN异画",
+				"image": "image/skin/yanwen/GZ_JIUBIAN异画.jpg",
+				"skills": {
+					"shuangxiong": [
+						"audio/skin/yanwen/GZ_JIUBIAN异画/shuangxiong1.mp3",
+						"audio/skin/yanwen/GZ_JIUBIAN异画/shuangxiong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yanwen/GZ_JIUBIAN异画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yanwen/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/yanwen/OL珍藏.jpg",
+				"skills": {
+					"shuangxiong": [
+						"audio/skin/yanwen/OL珍藏/shuangxiong1.mp3",
+						"audio/skin/yanwen/OL珍藏/shuangxiong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yanwen/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"yuanshao": [
+			{
+				"id": "ext:yuanshao/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/yuanshao/谋攻天下.jpg",
+				"skills": {
+					"luanji": [
+						"audio/skin/yuanshao/谋攻天下/luanji1.mp3",
+						"audio/skin/yuanshao/谋攻天下/luanji2.mp3"
+					],
+					"xueyi": [
+						"audio/skin/yuanshao/谋攻天下/xueyi1.mp3",
+						"audio/skin/yuanshao/谋攻天下/xueyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuanshao/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yuanshao/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/yuanshao/OL谋攻.jpg",
+				"skills": {
+					"luanji": [
+						"audio/skin/yuanshao/OL谋攻/luanji1.mp3",
+						"audio/skin/yuanshao/OL谋攻/luanji2.mp3"
+					],
+					"xueyi": [
+						"audio/skin/yuanshao/OL谋攻/xueyi1.mp3",
+						"audio/skin/yuanshao/OL谋攻/xueyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuanshao/OL谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yuanshao/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/yuanshao/OL珍藏.jpg",
+				"skills": {
+					"luanji": [
+						"audio/skin/yuanshao/OL珍藏/luanji1.mp3",
+						"audio/skin/yuanshao/OL珍藏/luanji2.mp3"
+					],
+					"xueyi": [
+						"audio/skin/yuanshao/OL珍藏/xueyi1.mp3",
+						"audio/skin/yuanshao/OL珍藏/xueyi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuanshao/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"yuanshu": [
+			{
+				"id": "ext:yuanshu/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/yuanshu/界限突破.jpg",
+				"skills": {
+					"weidi": [
+						"audio/skin/yuanshu/界限突破/weidi1.mp3",
+						"audio/skin/yuanshu/界限突破/weidi2.mp3"
+					],
+					"yongsi": [
+						"audio/skin/yuanshu/界限突破/yongsi1.mp3",
+						"audio/skin/yuanshu/界限突破/yongsi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuanshu/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yuanshu/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/yuanshu/OL谋攻.jpg",
+				"skills": {
+					"weidi": [
+						"audio/skin/yuanshu/OL谋攻/weidi1.mp3",
+						"audio/skin/yuanshu/OL谋攻/weidi2.mp3"
+					],
+					"yongsi": [
+						"audio/skin/yuanshu/OL谋攻/yongsi1.mp3",
+						"audio/skin/yuanshu/OL谋攻/yongsi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuanshu/OL谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yuanshu/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/yuanshu/OL珍藏.jpg",
+				"skills": {
+					"weidi": [
+						"audio/skin/yuanshu/OL珍藏/weidi1.mp3",
+						"audio/skin/yuanshu/OL珍藏/weidi2.mp3"
+					],
+					"yongsi": [
+						"audio/skin/yuanshu/OL珍藏/yongsi1.mp3",
+						"audio/skin/yuanshu/OL珍藏/yongsi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuanshu/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"yuejin": [
+			{
+				"id": "ext:yuejin/标准典藏",
+				"name": "标准典藏",
+				"image": "image/skin/yuejin/标准典藏.jpg",
+				"skills": {
+					"xiaoguo": [
+						"audio/skin/yuejin/标准典藏/xiaoguo1.mp3",
+						"audio/skin/yuejin/标准典藏/xiaoguo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuejin/标准典藏/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yuejin/国战双壁",
+				"name": "国战双壁",
+				"image": "image/skin/yuejin/国战双壁.jpg",
+				"skills": {
+					"xiaoguo": [
+						"audio/skin/yuejin/国战双壁/xiaoguo1.mp3",
+						"audio/skin/yuejin/国战双壁/xiaoguo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuejin/国战双壁/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yuejin/HEFEI异画",
+				"name": "HEFEI异画",
+				"image": "image/skin/yuejin/HEFEI异画.jpg",
+				"skills": {
+					"xiaoguo": [
+						"audio/skin/yuejin/HEFEI异画/xiaoguo1.mp3",
+						"audio/skin/yuejin/HEFEI异画/xiaoguo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yuejin/HEFEI异画/die1.mp3"
+				]
+			}
+		],
+		"yujin": [
+			{
+				"id": "ext:yujin/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/yujin/界限突破.jpg",
+				"skills": {
+					"jieyue": [
+						"audio/skin/yujin/界限突破/jieyue1.mp3",
+						"audio/skin/yujin/界限突破/jieyue2.mp3"
+					],
+					"yizhong": [
+						"audio/skin/yujin/界限突破/yizhong1.mp3",
+						"audio/skin/yujin/界限突破/yizhong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yujin/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yujin/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/yujin/谋攻天下.jpg",
+				"skills": {
+					"jieyue": [
+						"audio/skin/yujin/谋攻天下/jieyue1.mp3",
+						"audio/skin/yujin/谋攻天下/jieyue2.mp3"
+					],
+					"yizhong": [
+						"audio/skin/yujin/谋攻天下/yizhong1.mp3",
+						"audio/skin/yujin/谋攻天下/yizhong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yujin/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:yujin/OL珍藏",
+				"name": "OL珍藏",
+				"image": "image/skin/yujin/OL珍藏.jpg",
+				"skills": {
+					"jieyue": [
+						"audio/skin/yujin/OL珍藏/jieyue1.mp3",
+						"audio/skin/yujin/OL珍藏/jieyue2.mp3"
+					],
+					"yizhong": [
+						"audio/skin/yujin/OL珍藏/yizhong1.mp3",
+						"audio/skin/yujin/OL珍藏/yizhong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/yujin/OL珍藏/die1.mp3"
+				]
+			}
+		],
+		"zhangfei": [
+			{
+				"id": "ext:zhangfei/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zhangfei/界限突破.jpg",
+				"skills": {
+					"paoxiao": [
+						"audio/skin/zhangfei/界限突破/paoxiao1.mp3",
+						"audio/skin/zhangfei/界限突破/paoxiao2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangfei/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhangfei/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhangfei/谋攻天下.jpg",
+				"skills": {
+					"paoxiao": [
+						"audio/skin/zhangfei/谋攻天下/paoxiao1.mp3",
+						"audio/skin/zhangfei/谋攻天下/paoxiao2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangfei/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhangfei/神将降临",
+				"name": "神将降临",
+				"image": "image/skin/zhangfei/神将降临.jpg",
+				"skills": {
+					"paoxiao": [
+						"audio/skin/zhangfei/神将降临/paoxiao1.mp3",
+						"audio/skin/zhangfei/神将降临/paoxiao2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangfei/神将降临/die1.mp3"
+				]
+			}
+		],
+		"zhanghe": [
+			{
+				"id": "ext:zhanghe/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zhanghe/界限突破.jpg",
+				"skills": {
+					"qiaobian": [
+						"audio/skin/zhanghe/界限突破/qiaobian1.mp3",
+						"audio/skin/zhanghe/界限突破/qiaobian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhanghe/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhanghe/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhanghe/谋攻天下.jpg",
+				"skills": {
+					"qiaobian": [
+						"audio/skin/zhanghe/谋攻天下/qiaobian1.mp3",
+						"audio/skin/zhanghe/谋攻天下/qiaobian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhanghe/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhanghe/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/zhanghe/SP异画.jpg",
+				"skills": {
+					"qiaobian": [
+						"audio/skin/zhanghe/SP异画/qiaobian1.mp3",
+						"audio/skin/zhanghe/SP异画/qiaobian2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhanghe/SP异画/die1.mp3"
+				]
+			}
+		],
+		"zhangjiao": [
+			{
+				"id": "ext:zhangjiao/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zhangjiao/界限突破.jpg",
+				"skills": {
+					"guidao": [
+						"audio/skin/zhangjiao/界限突破/guidao1.mp3",
+						"audio/skin/zhangjiao/界限突破/guidao2.mp3"
+					],
+					"leiji": [
+						"audio/skin/zhangjiao/界限突破/leiji1.mp3",
+						"audio/skin/zhangjiao/界限突破/leiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangjiao/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhangjiao/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhangjiao/谋攻天下.jpg",
+				"skills": {
+					"guidao": [
+						"audio/skin/zhangjiao/谋攻天下/guidao1.mp3",
+						"audio/skin/zhangjiao/谋攻天下/guidao2.mp3"
+					],
+					"leiji": [
+						"audio/skin/zhangjiao/谋攻天下/leiji1.mp3",
+						"audio/skin/zhangjiao/谋攻天下/leiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangjiao/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhangjiao/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/zhangjiao/SP异画.jpg",
+				"skills": {
+					"guidao": [
+						"audio/skin/zhangjiao/SP异画/guidao1.mp3",
+						"audio/skin/zhangjiao/SP异画/guidao2.mp3"
+					],
+					"leiji": [
+						"audio/skin/zhangjiao/SP异画/leiji1.mp3",
+						"audio/skin/zhangjiao/SP异画/leiji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangjiao/SP异画/die1.mp3"
+				]
+			}
+		],
+		"zhangliao": [
+			{
+				"id": "ext:zhangliao/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zhangliao/界限突破.jpg",
+				"skills": {
+					"tuxi": [
+						"audio/skin/zhangliao/界限突破/tuxi1.mp3",
+						"audio/skin/zhangliao/界限突破/tuxi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangliao/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhangliao/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhangliao/谋攻天下.jpg",
+				"skills": {
+					"tuxi": [
+						"audio/skin/zhangliao/谋攻天下/tuxi1.mp3",
+						"audio/skin/zhangliao/谋攻天下/tuxi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangliao/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhangliao/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/zhangliao/SP异画.jpg",
+				"skills": {
+					"tuxi": [
+						"audio/skin/zhangliao/SP异画/tuxi1.mp3",
+						"audio/skin/zhangliao/SP异画/tuxi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhangliao/SP异画/die1.mp3"
+				]
+			}
+		],
+		"zhaoyun": [
+			{
+				"id": "ext:zhaoyun/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zhaoyun/界限突破.jpg",
+				"skills": {
+					"longdan": [
+						"audio/skin/zhaoyun/界限突破/longdan1.mp3",
+						"audio/skin/zhaoyun/界限突破/longdan2.mp3"
+					],
+					"yajiao": [
+						"audio/skin/zhaoyun/界限突破/yajiao1.mp3",
+						"audio/skin/zhaoyun/界限突破/yajiao2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhaoyun/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhaoyun/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhaoyun/谋攻天下.jpg",
+				"skills": {
+					"longdan": [
+						"audio/skin/zhaoyun/谋攻天下/longdan1.mp3",
+						"audio/skin/zhaoyun/谋攻天下/longdan2.mp3"
+					],
+					"yajiao": [
+						"audio/skin/zhaoyun/谋攻天下/yajiao1.mp3",
+						"audio/skin/zhaoyun/谋攻天下/yajiao2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhaoyun/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhaoyun/十周年典藏",
+				"name": "十周年典藏",
+				"image": "image/skin/zhaoyun/十周年典藏.jpg",
+				"skills": {
+					"longdan": [
+						"audio/skin/zhaoyun/十周年典藏/longdan1.mp3",
+						"audio/skin/zhaoyun/十周年典藏/longdan2.mp3"
+					],
+					"yajiao": [
+						"audio/skin/zhaoyun/十周年典藏/yajiao1.mp3",
+						"audio/skin/zhaoyun/十周年典藏/yajiao2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhaoyun/十周年典藏/die1.mp3"
+				]
+			}
+		],
+		"zhenji": [
+			{
+				"id": "ext:zhenji/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zhenji/界限突破.jpg",
+				"skills": {
+					"luoshen": [
+						"audio/skin/zhenji/界限突破/luoshen1.mp3",
+						"audio/skin/zhenji/界限突破/luoshen2.mp3"
+					],
+					"qingguo": [
+						"audio/skin/zhenji/界限突破/qingguo1.mp3",
+						"audio/skin/zhenji/界限突破/qingguo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhenji/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhenji/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhenji/谋攻天下.jpg",
+				"skills": {
+					"luoshen": [
+						"audio/skin/zhenji/谋攻天下/luoshen1.mp3",
+						"audio/skin/zhenji/谋攻天下/luoshen2.mp3"
+					],
+					"qingguo": [
+						"audio/skin/zhenji/谋攻天下/qingguo1.mp3",
+						"audio/skin/zhenji/谋攻天下/qingguo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhenji/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhenji/SP异画",
+				"name": "SP异画",
+				"image": "image/skin/zhenji/SP异画.jpg",
+				"skills": {
+					"luoshen": [
+						"audio/skin/zhenji/SP异画/luoshen1.mp3",
+						"audio/skin/zhenji/SP异画/luoshen2.mp3"
+					],
+					"qingguo": [
+						"audio/skin/zhenji/SP异画/qingguo1.mp3",
+						"audio/skin/zhenji/SP异画/qingguo2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhenji/SP异画/die1.mp3"
+				]
+			}
+		],
+		"zhoucang": [
+			{
+				"id": "ext:zhoucang/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zhoucang/界限突破.jpg",
+				"skills": {
+					"zhongyong": [
+						"audio/skin/zhoucang/界限突破/zhongyong1.mp3",
+						"audio/skin/zhoucang/界限突破/zhongyong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhoucang/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhoucang/新锐异画",
+				"name": "新锐异画",
+				"image": "image/skin/zhoucang/新锐异画.jpg",
+				"skills": {
+					"zhongyong": [
+						"audio/skin/zhoucang/新锐异画/zhongyong1.mp3",
+						"audio/skin/zhoucang/新锐异画/zhongyong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhoucang/新锐异画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhoucang/DRAG异画",
+				"name": "DRAG异画",
+				"image": "image/skin/zhoucang/DRAG异画.jpg",
+				"skills": {
+					"zhongyong": [
+						"audio/skin/zhoucang/DRAG异画/zhongyong1.mp3",
+						"audio/skin/zhoucang/DRAG异画/zhongyong2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhoucang/DRAG异画/die1.mp3"
+				]
+			}
+		],
+		"zhoutai": [
+			{
+				"id": "ext:zhoutai/怀旧经典",
+				"name": "怀旧经典",
+				"image": "image/skin/zhoutai/怀旧经典.jpg",
+				"skills": {
+					"buqu": [
+						"audio/skin/zhoutai/怀旧经典/buqu1.mp3",
+						"audio/skin/zhoutai/怀旧经典/buqu2.mp3"
+					],
+					"fenji": [
+						"audio/skin/zhoutai/怀旧经典/fenji1.mp3",
+						"audio/skin/zhoutai/怀旧经典/fenji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhoutai/怀旧经典/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhoutai/经典原画",
+				"name": "经典原画",
+				"image": "image/skin/zhoutai/经典原画.jpg",
+				"skills": {
+					"buqu": [
+						"audio/skin/zhoutai/经典原画/buqu1.mp3",
+						"audio/skin/zhoutai/经典原画/buqu2.mp3"
+					],
+					"fenji": [
+						"audio/skin/zhoutai/经典原画/fenji1.mp3",
+						"audio/skin/zhoutai/经典原画/fenji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhoutai/经典原画/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhoutai/新锐异画",
+				"name": "新锐异画",
+				"image": "image/skin/zhoutai/新锐异画.jpg",
+				"skills": {
+					"buqu": [
+						"audio/skin/zhoutai/新锐异画/buqu1.mp3",
+						"audio/skin/zhoutai/新锐异画/buqu2.mp3"
+					],
+					"fenji": [
+						"audio/skin/zhoutai/新锐异画/fenji1.mp3",
+						"audio/skin/zhoutai/新锐异画/fenji2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhoutai/新锐异画/die1.mp3"
+				]
+			}
+		],
+		"zhouyu": [
+			{
+				"id": "ext:zhouyu/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhouyu/谋攻天下.jpg",
+				"skills": {
+					"fanjian": [
+						"audio/skin/zhouyu/谋攻天下/fanjian1.mp3",
+						"audio/skin/zhouyu/谋攻天下/fanjian2.mp3"
+					],
+					"yingzi": [
+						"audio/skin/zhouyu/谋攻天下/yingzi1.mp3",
+						"audio/skin/zhouyu/谋攻天下/yingzi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhouyu/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhouyu/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/zhouyu/十周年谋攻.jpg",
+				"skills": {
+					"fanjian": [
+						"audio/skin/zhouyu/十周年谋攻/fanjian1.mp3",
+						"audio/skin/zhouyu/十周年谋攻/fanjian2.mp3"
+					],
+					"yingzi": [
+						"audio/skin/zhouyu/十周年谋攻/yingzi1.mp3",
+						"audio/skin/zhouyu/十周年谋攻/yingzi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhouyu/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhouyu/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/zhouyu/OL谋攻.jpg",
+				"skills": {
+					"fanjian": [
+						"audio/skin/zhouyu/OL谋攻/fanjian1.mp3",
+						"audio/skin/zhouyu/OL谋攻/fanjian2.mp3"
+					],
+					"yingzi": [
+						"audio/skin/zhouyu/OL谋攻/yingzi1.mp3",
+						"audio/skin/zhouyu/OL谋攻/yingzi2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhouyu/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"zhugeliang": [
+			{
+				"id": "ext:zhugeliang/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhugeliang/谋攻天下.jpg",
+				"skills": {
+					"guanxing": [
+						"audio/skin/zhugeliang/谋攻天下/guanxing1.mp3",
+						"audio/skin/zhugeliang/谋攻天下/guanxing2.mp3"
+					],
+					"kongcheng": [
+						"audio/skin/zhugeliang/谋攻天下/kongcheng1.mp3",
+						"audio/skin/zhugeliang/谋攻天下/kongcheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhugeliang/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhugeliang/十周年谋攻",
+				"name": "十周年谋攻",
+				"image": "image/skin/zhugeliang/十周年谋攻.jpg",
+				"skills": {
+					"guanxing": [
+						"audio/skin/zhugeliang/十周年谋攻/guanxing1.mp3",
+						"audio/skin/zhugeliang/十周年谋攻/guanxing2.mp3"
+					],
+					"kongcheng": [
+						"audio/skin/zhugeliang/十周年谋攻/kongcheng1.mp3",
+						"audio/skin/zhugeliang/十周年谋攻/kongcheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhugeliang/十周年谋攻/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhugeliang/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/zhugeliang/OL谋攻.jpg",
+				"skills": {
+					"guanxing": [
+						"audio/skin/zhugeliang/OL谋攻/guanxing1.mp3",
+						"audio/skin/zhugeliang/OL谋攻/guanxing2.mp3"
+					],
+					"kongcheng": [
+						"audio/skin/zhugeliang/OL谋攻/kongcheng1.mp3",
+						"audio/skin/zhugeliang/OL谋攻/kongcheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhugeliang/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"zhurong": [
+			{
+				"id": "ext:zhurong/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zhurong/界限突破.jpg",
+				"skills": {
+					"juxiang": [
+						"audio/skin/zhurong/界限突破/juxiang1.mp3",
+						"audio/skin/zhurong/界限突破/juxiang2.mp3"
+					],
+					"lieren": [
+						"audio/skin/zhurong/界限突破/lieren1.mp3",
+						"audio/skin/zhurong/界限突破/lieren2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhurong/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhurong/谋攻天下",
+				"name": "谋攻天下",
+				"image": "image/skin/zhurong/谋攻天下.jpg",
+				"skills": {
+					"juxiang": [
+						"audio/skin/zhurong/谋攻天下/juxiang1.mp3",
+						"audio/skin/zhurong/谋攻天下/juxiang2.mp3"
+					],
+					"lieren": [
+						"audio/skin/zhurong/谋攻天下/lieren1.mp3",
+						"audio/skin/zhurong/谋攻天下/lieren2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhurong/谋攻天下/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zhurong/OL谋攻",
+				"name": "OL谋攻",
+				"image": "image/skin/zhurong/OL谋攻.jpg",
+				"skills": {
+					"juxiang": [
+						"audio/skin/zhurong/OL谋攻/juxiang1.mp3",
+						"audio/skin/zhurong/OL谋攻/juxiang2.mp3"
+					],
+					"lieren": [
+						"audio/skin/zhurong/OL谋攻/lieren1.mp3",
+						"audio/skin/zhurong/OL谋攻/lieren2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zhurong/OL谋攻/die1.mp3"
+				]
+			}
+		],
+		"zuoci": [
+			{
+				"id": "ext:zuoci/国战双壁",
+				"name": "国战双壁",
+				"image": "image/skin/zuoci/国战双壁.jpg",
+				"skills": {
+					"huashen": [
+						"audio/skin/zuoci/国战双壁/huashen1.mp3",
+						"audio/skin/zuoci/国战双壁/huashen2.mp3"
+					],
+					"xinsheng": [
+						"audio/skin/zuoci/国战双壁/xinsheng1.mp3",
+						"audio/skin/zuoci/国战双壁/xinsheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zuoci/国战双壁/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zuoci/界限突破",
+				"name": "界限突破",
+				"image": "image/skin/zuoci/界限突破.jpg",
+				"skills": {
+					"huashen": [
+						"audio/skin/zuoci/界限突破/huashen1.mp3",
+						"audio/skin/zuoci/界限突破/huashen2.mp3"
+					],
+					"xinsheng": [
+						"audio/skin/zuoci/界限突破/xinsheng1.mp3",
+						"audio/skin/zuoci/界限突破/xinsheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zuoci/界限突破/die1.mp3"
+				]
+			},
+			{
+				"id": "ext:zuoci/HHSG异画",
+				"name": "HHSG异画",
+				"image": "image/skin/zuoci/HHSG异画.jpg",
+				"skills": {
+					"huashen": [
+						"audio/skin/zuoci/HHSG异画/huashen1.mp3",
+						"audio/skin/zuoci/HHSG异画/huashen2.mp3"
+					],
+					"xinsheng": [
+						"audio/skin/zuoci/HHSG异画/xinsheng1.mp3",
+						"audio/skin/zuoci/HHSG异画/xinsheng2.mp3"
+					]
+				},
+				"die": [
+					"audio/skin/zuoci/HHSG异画/die1.mp3"
+				]
+			}
+		]
+	}
+}

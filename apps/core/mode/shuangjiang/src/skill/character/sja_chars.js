@@ -4679,7 +4679,7 @@ export default {
 					player.logSkill("sja_fangquan", target);
 					target.addTempSkill("sja_fangquan_turn", { player: ["phaseAfter", "phaseCancelled"] });
 					if (typeof target.insertPhase === "function") {
-						await target.insertPhase();
+						target.insertPhase();
 					} else {
 						target.storage.sja_fangquan_insert = true;
 					}

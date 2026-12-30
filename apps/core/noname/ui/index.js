@@ -1,6 +1,8 @@
 import { lib, game, get, _status } from "noname";
 import { Click } from "./click/index.js";
 import { Create } from "./create/index.js";
+import { playQsgsVfx, playQsgsCardVfx, playQsgsSkillVfx } from "./qsgsVfx.ts";
+import { loadSkinManifest, applyPlayerSkin, requestSwitchPlayerSkin, getSkinSkillAudioList, getSkinDieAudioList, renderSkinButtons, syncLiveSkinStyle, openSkinDialog, renderDecadePopupSkins } from "./skinSystem.ts";
 
 export class UI {
 	updates = [];
@@ -1074,6 +1076,18 @@ export class UI {
 			ui.cardPileNumber.innerHTML = `${roundNumber}轮 剩余牌: ${cardPileNumber}`;
 		}
 	}
+	playQsgsVfx = playQsgsVfx;
+	playQsgsCardVfx = playQsgsCardVfx;
+	playQsgsSkillVfx = playQsgsSkillVfx;
+	loadSkinManifest = loadSkinManifest;
+	applyPlayerSkin = applyPlayerSkin;
+	requestSwitchPlayerSkin = requestSwitchPlayerSkin;
+	getSkinSkillAudioList = getSkinSkillAudioList;
+	getSkinDieAudioList = getSkinDieAudioList;
+	renderSkinButtons = renderSkinButtons;
+	syncLiveSkinStyle = syncLiveSkinStyle;
+	openSkinDialog = openSkinDialog;
+	renderDecadePopupSkins = renderDecadePopupSkins;
 }
 
 export let ui = new UI();

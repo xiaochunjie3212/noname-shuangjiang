@@ -224,6 +224,7 @@ Reflect.defineProperty(HTMLDivElement.prototype, "setBackground", {
 		this.style.backgroundPositionX = "center";
 		this.style.backgroundSize = "cover";
 		if (type === "character") {
+			void ui.loadSkinManifest();
 			const nameinfo = get.character(name);
 			const sex = nameinfo && ["male", "female", "double"].includes(nameinfo[0]) ? nameinfo[0] : "male";
 			this.setBackgroundImage([src, `${lib.characterDefaultPicturePath}${sex}${ext}`]);
@@ -251,7 +252,7 @@ HTMLDivElement.prototype.setBackgroundImage = function (img) {
 	if (Array.isArray(img)) {
 		this.style.backgroundImage = img
 			.unique()
-			.map(v => `url("${lib.assetURL}${v}")`)
+			.map(v => (URL.canParse(v) ? `url("${v}")` : `url("${lib.assetURL}${v}")`))
 			.join(",");
 	} else if (URL.canParse(img)) {
 		this.style.backgroundImage = `url("${img}")`;

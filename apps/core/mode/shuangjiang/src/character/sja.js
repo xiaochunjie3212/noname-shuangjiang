@@ -12,7 +12,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_guanxing", "sja_kongcheng"],
-		img: "image/character/sja_zhugeliang.png",
+		img: "image/character/sja_zhugeliang.jpg",
 		dieAudios: ["zhugeliang.mp3"],
 	}),
 	sja_zhenji: new Character({
@@ -21,7 +21,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_luoshen", "sja_qingguo"],
-		img: "image/character/sja_zhenji.png",
+		img: "image/character/sja_zhenji.jpg",
 		dieAudios: ["zhenji.mp3"],
 	}),
 	sja_sunshangxiang: new Character({
@@ -30,7 +30,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_jieyin", "sja_xiaoji"],
-		img: "image/character/sja_sunshangxiang.png",
+		img: "image/character/sja_sunshangxiang.jpg",
 		dieAudios: ["sunshangxiang.mp3"],
 	}),
 	sja_zhangfei: new Character({
@@ -39,7 +39,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_paoxiao"],
-		img: "image/character/sja_zhangfei.png",
+		img: "image/character/sja_zhangfei.jpg",
 		dieAudios: ["zhangfei.mp3"],
 	}),
 	sja_caocao: new Character({
@@ -48,7 +48,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_jianxiong", "sja_hujia"],
-		img: "image/character/sja_caocao.png",
+		img: "image/character/sja_caocao.jpg",
 		dieAudios: ["caocao.mp3"],
 	}),
 	sja_ganning: new Character({
@@ -57,7 +57,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_qixi", "sja_fenwei"],
-		img: "image/character/sja_ganning.png",
+		img: "image/character/sja_ganning.jpg",
 		dieAudios: ["ganning.mp3"],
 	}),
 	sja_luxun: new Character({
@@ -66,7 +66,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_qianxun", "sja_lianying"],
-		img: "image/character/sja_luxun.png",
+		img: "image/character/sja_luxun.jpg",
 		dieAudios: ["luxun.mp3"],
 	}),
 	sja_zhaoyun: new Character({
@@ -75,7 +75,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_longdan", "sja_yajiao"],
-		img: "image/character/sja_zhaoyun.png",
+		img: "image/character/sja_zhaoyun.jpg",
 		dieAudios: ["zhaoyun.mp3"],
 	}),
 	sja_guojia: new Character({
@@ -84,7 +84,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_tiandu", "sja_yiji"],
-		img: "image/character/sja_guojia.png",
+		img: "image/character/sja_guojia.jpg",
 		dieAudios: ["guojia.mp3"],
 	}),
 	sja_xiahoudun: new Character({
@@ -93,7 +93,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_ganglie", "sja_qingjian"],
-		img: "image/character/sja_xiahoudun.png",
+		img: "image/character/sja_xiahoudun.jpg",
 		dieAudios: ["xiahoudun.mp3"],
 	}),
 	sja_liubei: new Character({
@@ -102,7 +102,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_rende"],
-		img: "image/character/sja_liubei.png",
+		img: "image/character/sja_liubei.jpg",
 		dieAudios: ["liubei.mp3"],
 	}),
 	sja_guanyu: new Character({
@@ -111,7 +111,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_wusheng", "sja_danji"],
-		img: "image/character/sja_guanyu.png",
+		img: "image/character/sja_guanyu.jpg",
 		dieAudios: ["guanyu.mp3"],
 	}),
 	sja_zhouyu: new Character({
@@ -120,7 +120,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_yingzi", "sja_fanjian"],
-		img: "image/character/sja_zhouyu.png",
+		img: "image/character/sja_zhouyu.jpg",
 		dieAudios: ["zhouyu.mp3"],
 	}),
 	sja_lvbu: new Character({
@@ -129,7 +129,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_wushuang", "sja_qingjiao"],
-		img: "image/character/sja_lvbu.png",
+		img: "image/character/sja_lvbu.jpg",
 		dieAudios: ["lvbu.mp3"],
 	}),
 	sja_simayi: new Character({
@@ -138,7 +138,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_fankui", "sja_guicai", "sja_zhabing"],
-		img: "image/character/sja_simayi.png",
+		img: "image/character/sja_simayi.jpg",
 		dieAudios: ["simayi.mp3"],
 	}),
 	sja_caozhi: new Character({
@@ -147,7 +147,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_luoying", "sja_jiushi"],
-		img: "image/character/sja_caozhi.png",
+		img: "image/character/sja_caozhi.jpg",
 		dieAudios: ["caozhi.mp3"],
 	}),
 	sja_taishici: new Character({
@@ -156,7 +156,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_tianyi", "sja_hanzhan"],
-		img: "image/character/sja_taishici.png",
+		img: "image/character/sja_taishici.jpg",
 		dieAudios: ["taishici.mp3"],
 	}),
 	sja_masu: new Character({
@@ -165,7 +165,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_sanyao", "sja_zhiman"],
-		img: "image/character/sja_masu.png",
+		img: "image/character/sja_masu.jpg",
 		dieAudios: ["re_masu.mp3"],
 	}),
 	sja_chengong: new Character({
@@ -174,7 +174,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_mingce", "sja_zhichi"],
-		img: "image/character/sja_chengong.png",
+		img: "image/character/sja_chengong.jpg",
 		dieAudios: ["chengong.mp3"],
 	}),
 	sja_xunyou: new Character({
@@ -183,7 +183,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_qice", "sja_zhiyu"],
-		img: "image/character/sja_xunyou.png",
+		img: "image/character/sja_xunyou.jpg",
 		dieAudios: ["xunyou.mp3"],
 	}),
 	sja_xunyu: new Character({
@@ -192,7 +192,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_quhu", "sja_jieming"],
-		img: "image/character/sja_xunyu.png",
+		img: "image/character/sja_xunyu.jpg",
 		dieAudios: ["xunyu.mp3"],
 	}),
 	sja_huangzhong: new Character({
@@ -201,7 +201,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_liegong"],
-		img: "image/character/sja_huangzhong.png",
+		img: "image/character/sja_huangzhong.jpg",
 		dieAudios: ["huangzhong.mp3"],
 	}),
 	sja_daqiao: new Character({
@@ -210,7 +210,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_guose", "sja_liuli", "sja_anxian"],
-		img: "image/character/sja_daqiao.png",
+		img: "image/character/sja_daqiao.jpg",
 		dieAudios: ["daqiao.mp3"],
 	}),
 	sja_diaochan: new Character({
@@ -219,7 +219,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_lijian", "sja_biyue"],
-		img: "image/character/sja_diaochan.png",
+		img: "image/character/sja_diaochan.jpg",
 		dieAudios: ["diaochan.mp3"],
 	}),
 	sja_xuchu: new Character({
@@ -228,7 +228,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_luoyi"],
-		img: "image/character/sja_xuchu.png",
+		img: "image/character/sja_xuchu.jpg",
 		dieAudios: ["xuzhu.mp3"],
 	}),
 	sja_sunquan: new Character({
@@ -237,7 +237,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_zhiheng"],
-		img: "image/character/sja_sunquan.png",
+		img: "image/character/sja_sunquan.jpg",
 		dieAudios: ["sunquan.mp3"],
 	}),
 	sja_machao: new Character({
@@ -246,7 +246,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_mashu", "sja_tieji"],
-		img: "image/character/sja_machao.png",
+		img: "image/character/sja_machao.jpg",
 		dieAudios: ["machao.mp3"],
 	}),
 	sja_lusu: new Character({
@@ -255,7 +255,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_haoshi", "sja_dimeng"],
-		img: "image/character/sja_lusu.png",
+		img: "image/character/sja_lusu.jpg",
 		dieAudios: ["lusu.mp3"],
 	}),
 	sja_jiaxu: new Character({
@@ -264,7 +264,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_wansha", "sja_luanwu", "sja_weimu"],
-		img: "image/character/sja_jiaxu.png",
+		img: "image/character/sja_jiaxu.jpg",
 		dieAudios: ["jiaxu.mp3"],
 	}),
 	sja_dianwei: new Character({
@@ -273,7 +273,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_qiangxi", "sja_ninge"],
-		img: "image/character/sja_dianwei.png",
+		img: "image/character/sja_dianwei.jpg",
 		dieAudios: ["dianwei.mp3"],
 	}),
 	sja_zhangliao: new Character({
@@ -282,7 +282,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_tuxi"],
-		img: "image/character/sja_zhangliao.png",
+		img: "image/character/sja_zhangliao.jpg",
 		dieAudios: ["zhangliao.mp3"],
 	}),
 	sja_huangyueying: new Character({
@@ -291,7 +291,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_jizhi", "sja_qicai"],
-		img: "image/character/sja_huangyueying.png",
+		img: "image/character/sja_huangyueying.jpg",
 		dieAudios: ["huangyueying.mp3"],
 	}),
 	sja_sunjian: new Character({
@@ -300,7 +300,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_yinghun", "sja_polu", "sja_wulie"],
-		img: "image/character/sja_sunjian.png",
+		img: "image/character/sja_sunjian.jpg",
 		dieAudios: ["sunjian.mp3"],
 	}),
 	sja_pangtong: new Character({
@@ -309,7 +309,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_lianhuan", "sja_niepan"],
-		img: "image/character/sja_pangtong.png",
+		img: "image/character/sja_pangtong.jpg",
 		dieAudios: ["pangtong.mp3"],
 	}),
 	sja_weiyan: new Character({
@@ -318,7 +318,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_kuanggu", "sja_qimou"],
-		img: "image/character/sja_weiyan.png",
+		img: "image/character/sja_weiyan.jpg",
 		dieAudios: ["weiyan.mp3"],
 	}),
 	sja_caopi: new Character({
@@ -327,7 +327,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_xingshang", "sja_fangzhu", "sja_songwei"],
-		img: "image/character/sja_caopi.png",
+		img: "image/character/sja_caopi.jpg",
 		dieAudios: ["caopi.mp3"],
 	}),
 	sja_lvmeng: new Character({
@@ -336,7 +336,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_keji", "sja_qinxue"],
-		img: "image/character/sja_lvmeng.png",
+		img: "image/character/sja_lvmeng.jpg",
 		dieAudios: ["lvmeng.mp3"],
 	}),
 	sja_xiahouyuan: new Character({
@@ -345,7 +345,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_shensu"],
-		img: "image/character/sja_xiahouyuan.png",
+		img: "image/character/sja_xiahouyuan.jpg",
 		dieAudios: ["xiahouyuan.mp3"],
 	}),
 	sja_menghuo: new Character({
@@ -354,7 +354,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_huoshou", "sja_zaiqi"],
-		img: "image/character/sja_menghuo.png",
+		img: "image/character/sja_menghuo.jpg",
 		dieAudios: ["menghuo.mp3"],
 	}),
 	sja_zhurong: new Character({
@@ -363,7 +363,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_juxiang", "sja_lieren"],
-		img: "image/character/sja_zhurong.png",
+		img: "image/character/sja_zhurong.jpg",
 		dieAudios: ["zhurong.mp3"],
 	}),
 	sja_sunce: new Character({
@@ -372,7 +372,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_jiang", "sja_hunzi"],
-		img: "image/character/sja_sunce.png",
+		img: "image/character/sja_sunce.jpg",
 		dieAudios: ["sunce.mp3"],
 	}),
 	sja_dengai: new Character({
@@ -381,7 +381,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_tuntian", "sja_zaoxian"],
-		img: "image/character/sja_dengai.png",
+		img: "image/character/sja_dengai.jpg",
 		dieAudios: ["dengai.mp3"],
 	}),
 	sja_zhangjiao: new Character({
@@ -390,7 +390,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_leiji", "sja_guidao"],
-		img: "image/character/sja_zhangjiao.png",
+		img: "image/character/sja_zhangjiao.jpg",
 		dieAudios: ["zhangjiao.mp3"],
 	}),
 	sja_caoren: new Character({
@@ -399,7 +399,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_jushou", "sja_jiewei"],
-		img: "image/character/sja_caoren.png",
+		img: "image/character/sja_caoren.jpg",
 		dieAudios: ["caoren.mp3"],
 	}),
 	sja_xuhuang: new Character({
@@ -408,7 +408,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_duanliang", "sja_jiezi"],
-		img: "image/character/sja_xuhuang.png",
+		img: "image/character/sja_xuhuang.jpg",
 		dieAudios: ["xuhuang.mp3"],
 	}),
 	sja_yuanshao: new Character({
@@ -417,7 +417,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_luanji", "sja_xueyi"],
-		img: "image/character/sja_yuanshao.png",
+		img: "image/character/sja_yuanshao.jpg",
 		dieAudios: ["yuanshao.mp3"],
 	}),
 	sja_pangde: new Character({
@@ -426,7 +426,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_mashu", "sja_mengjin"],
-		img: "image/character/sja_pangde.png",
+		img: "image/character/sja_pangde.jpg",
 		dieAudios: ["pangde.mp3"],
 	}),
 	sja_zuoci: new Character({
@@ -435,7 +435,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_huashen", "sja_xinsheng"],
-		img: "image/character/sja_zuoci.png",
+		img: "image/character/sja_zuoci.jpg",
 		dieAudios: ["zuoci.mp3"],
 	}),
 	sja_liru: new Character({
@@ -444,7 +444,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_juece", "sja_mieji", "sja_fencheng"],
-		img: "image/character/sja_liru.png",
+		img: "image/character/sja_liru.jpg",
 		dieAudios: ["liru.mp3"],
 	}),
 	sja_caiwenji: new Character({
@@ -453,7 +453,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_beige", "sja_duanchang"],
-		img: "image/character/sja_caiwenji.png",
+		img: "image/character/sja_caiwenji.jpg",
 		dieAudios: ["caiwenji.mp3"],
 	}),
 	sja_zhanghe: new Character({
@@ -462,7 +462,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_qiaobian"],
-		img: "image/character/sja_zhanghe.png",
+		img: "image/character/sja_zhanghe.jpg",
 		dieAudios: ["zhanghe.mp3"],
 	}),
 	sja_yanwen: new Character({
@@ -471,7 +471,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_shuangxiong"],
-		img: "image/character/sja_yanwen.png",
+		img: "image/character/sja_yanwen.jpg",
 		dieAudios: ["yanwen.mp3"],
 	}),
 	sja_zhoutai: new Character({
@@ -480,7 +480,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_buqu", "sja_fenji"],
-		img: "image/character/sja_zhoutai.png",
+		img: "image/character/sja_zhoutai.jpg",
 		dieAudios: ["zhoutai.mp3"],
 	}),
 	sja_jiangwei: new Character({
@@ -489,7 +489,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_tiaoxin", "sja_zhiji"],
-		img: "image/character/sja_jiangwei.png",
+		img: "image/character/sja_jiangwei.jpg",
 		dieAudios: ["jiangwei.mp3"],
 	}),
 	sja_xushu: new Character({
@@ -498,7 +498,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_wuyan", "sja_jujian"],
-		img: "image/character/sja_xushu.png",
+		img: "image/character/sja_xushu.jpg",
 		dieAudios: ["xushu.mp3"],
 	}),
 	sja_liushan: new Character({
@@ -507,7 +507,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_xiangle", "sja_fangquan", "sja_ruoyu"],
-		img: "image/character/sja_liushan.png",
+		img: "image/character/sja_liushan.jpg",
 		dieAudios: ["liushan.mp3"],
 	}),
 	sja_fazheng: new Character({
@@ -516,7 +516,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_enyuan", "sja_xuanhuo"],
-		img: "image/character/sja_fazheng.png",
+		img: "image/character/sja_fazheng.jpg",
 		dieAudios: ["fazheng.mp3"],
 	}),
 	sja_guanzhang: new Character({
@@ -525,7 +525,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_fuhun"],
-		img: "image/character/sja_guanzhang.png",
+		img: "image/character/sja_guanzhang.jpg",
 		dieAudios: ["guanzhang.mp3"],
 	}),
 	sja_guanping: new Character({
@@ -534,7 +534,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_longyin"],
-		img: "image/character/sja_guanping.png",
+		img: "image/character/sja_guanping.jpg",
 		dieAudios: ["guanping.mp3"],
 	}),
 	sja_jianyong: new Character({
@@ -543,7 +543,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_qiaoshui", "sja_zongxuan"],
-		img: "image/character/sja_jianyong.png",
+		img: "image/character/sja_jianyong.jpg",
 		dieAudios: ["jianyong.mp3"],
 	}),
 	sja_zhoucang: new Character({
@@ -552,7 +552,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_zhongyong"],
-		img: "image/character/sja_zhoucang.png",
+		img: "image/character/sja_zhoucang.jpg",
 		dieAudios: ["zhoucang.mp3"],
 	}),
 	sja_liyan: new Character({
@@ -561,7 +561,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_duliang", "sja_fulin"],
-		img: "image/character/sja_liyan.png",
+		img: "image/character/sja_liyan.jpg",
 		dieAudios: ["liyan.mp3"],
 	}),
 	sja_yuejin: new Character({
@@ -570,7 +570,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_xiaoguo"],
-		img: "image/character/sja_yuejin.png",
+		img: "image/character/sja_yuejin.jpg",
 		dieAudios: ["yuejin.mp3"],
 	}),
 	sja_lidian: new Character({
@@ -579,7 +579,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_xunxun", "sja_wangxi"],
-		img: "image/character/sja_lidian.png",
+		img: "image/character/sja_lidian.jpg",
 		dieAudios: ["lidian.mp3"],
 	}),
 	sja_caohong: new Character({
@@ -588,7 +588,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_yuanhu"],
-		img: "image/character/sja_caohong.png",
+		img: "image/character/sja_caohong.jpg",
 		dieAudios: ["caohong.mp3"],
 	}),
 	sja_yujin: new Character({
@@ -597,7 +597,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_yizhong", "sja_jieyue"],
-		img: "image/character/sja_yujin.png",
+		img: "image/character/sja_yujin.jpg",
 		dieAudios: ["yujin.mp3"],
 	}),
 	sja_caozhang: new Character({
@@ -606,7 +606,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_jiangchi"],
-		img: "image/character/sja_caozhang.png",
+		img: "image/character/sja_caozhang.jpg",
 		dieAudios: ["caozhang.mp3"],
 	}),
 	sja_caoang: new Character({
@@ -615,7 +615,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_kaikang"],
-		img: "image/character/sja_caoang.png",
+		img: "image/character/sja_caoang.jpg",
 		dieAudios: ["caoang.mp3"],
 	}),
 	sja_yuanshu: new Character({
@@ -624,7 +624,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_yongsi", "sja_weidi"],
-		img: "image/character/sja_yuanshu.png",
+		img: "image/character/sja_yuanshu.jpg",
 		dieAudios: ["yuanshu.mp3"],
 	}),
 	sja_xizhicai: new Character({
@@ -633,7 +633,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_tiandu", "sja_xianfu", "sja_chouce"],
-		img: "image/character/sja_xizhicai.png",
+		img: "image/character/sja_xizhicai.jpg",
 		dieAudios: ["xizhicai.mp3"],
 	}),
 	sja_erzhang: new Character({
@@ -642,7 +642,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_zhijian", "sja_guzheng"],
-		img: "image/character/sja_erzhang.png",
+		img: "image/character/sja_erzhang.jpg",
 		dieAudios: ["zhangzhang.mp3"],
 	}),
 	sja_jiangqin: new Character({
@@ -651,7 +651,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_shangyi", "sja_niaoxiang"],
-		img: "image/character/sja_jiangqin.png",
+		img: "image/character/sja_jiangqin.jpg",
 		dieAudios: ["jiangqin.mp3"],
 	}),
 	sja_bulianshi: new Character({
@@ -660,7 +660,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_anxu", "sja_zhuiyi"],
-		img: "image/character/sja_bulianshi.png",
+		img: "image/character/sja_bulianshi.jpg",
 		dieAudios: ["bulianshi.mp3"],
 	}),
 	sja_handang: new Character({
@@ -669,7 +669,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_gongqi", "sja_jiefan"],
-		img: "image/character/sja_handang.png",
+		img: "image/character/sja_handang.jpg",
 		dieAudios: ["handang.mp3"],
 	}),
 	sja_guyong: new Character({
@@ -678,7 +678,7 @@ export default {
 		hp: 3,
 		maxHp: 3,
 		skills: ["sja_shenxing", "sja_bingyi"],
-		img: "image/character/sja_guyong.png",
+		img: "image/character/sja_guyong.jpg",
 		dieAudios: ["guyong.mp3"],
 	}),
 	sja_gongsunzan: new Character({
@@ -687,7 +687,7 @@ export default {
 		hp: 4,
 		maxHp: 4,
 		skills: ["sja_yicong", "sja_qiaomeng"],
-		img: "image/character/sja_gongsunzan.png",
+		img: "image/character/sja_gongsunzan.jpg",
 		dieAudios: ["gongsunzan.mp3"],
 	}),
 };

@@ -2465,6 +2465,8 @@ export class Game {
 			parsedPath = path.replace(/^ext:/, "extension/");
 		} else if (path.startsWith("db:")) {
 			parsedPath = path.replace(/^(db:[^:]*)\//, (_, p) => p + ":");
+		} else if (path.startsWith("audio/")) {
+			parsedPath = path;
 		} else {
 			parsedPath = `audio/${path}`;
 		}
@@ -2517,6 +2519,8 @@ export class Game {
 			let resolvedPath;
 			if (parsedPath.startsWith("db:")) {
 				resolvedPath = get.objectURL(await game.getDB("image", parsedPath.slice(3)));
+			} else if (/^https?:\/\//i.test(path)) {
+				resolvedPath = path;
 			} else if (lib.path.extname(parsedPath)) {
 				resolvedPath = `${lib.assetURL}${parsedPath}`;
 			} else if (URL.canParse(path)) {
@@ -2655,7 +2659,8 @@ export class Game {
 
 		// if (!info.audio && info.sourceSkill) skill = info.sourceSkill.toString();
 
-		let audioList = get.Audio.skill({ skill, player, info: skillInfo, args }).fileList;
+		const skinAudioList = ui.getSkinSkillAudioList(player, skill);
+		let audioList = skinAudioList.length ? skinAudioList : get.Audio.skill({ skill, player, info: skillInfo, args }).fileList;
 		return game.tryAudio({ audioList });
 	}
 	/**
@@ -2668,7 +2673,8 @@ export class Game {
 			return;
 		}
 
-		const audioList = get.Audio.die({ player }).fileList;
+		const skinDieList = ui.getSkinDieAudioList(player);
+		const audioList = skinDieList.length ? skinDieList : get.Audio.die({ player }).fileList;
 		return game.tryAudio({ audioList });
 	}
 	/**

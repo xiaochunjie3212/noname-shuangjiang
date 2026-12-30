@@ -9794,6 +9794,21 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 						event.card
 					);
 				}
+				if (event.animate !== false) {
+					const qsgsCard = {
+						name: event.card.name,
+						nature: event.card.nature,
+						color: get.color(event.card, player),
+					};
+					game.broadcastAll(
+						(player, cardInfo, cardTargets) => {
+							ui.playQsgsCardVfx(player, cardInfo, cardTargets);
+						},
+						player,
+						qsgsCard,
+						targets
+					);
+				}
 			};
 			event._playThrowAnimation = () => {
 				player.useCardAnimateBefore?.(event, trigger, player);
@@ -10959,6 +10974,20 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 					},
 					player,
 					event.card
+				);
+			}
+			if (event.animate !== false && event.card) {
+				const qsgsCard = {
+					name: event.card.name,
+					nature: event.card.nature,
+					color: get.color(event.card, player),
+				};
+				game.broadcastAll(
+					(player, cardInfo) => {
+						ui.playQsgsCardVfx(player, cardInfo);
+					},
+					player,
+					qsgsCard
 				);
 			}
 			if (event.skill && event.addSkillCount !== false) {
@@ -12785,6 +12814,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 				}
 				player.hp = hp;
 				game.addVideo("revive", player);
+				ui.playQsgsVfx("revive", player);
 				player.classList.remove("dead");
 				player.removeAttribute("style");
 				player.node.avatar.style.transform = "";
@@ -13118,6 +13148,9 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 			(player, isLinked) => {
 				if (lib.config.background_audio) {
 					game.playAudio("effect", `link${isLinked ? "_clear" : ""}`);
+				}
+				if (!isLinked) {
+					ui.playQsgsVfx("chain", player);
 				}
 				player.classList.remove("target");
 				player.classList.toggle(get.is.linked2(player) ? "linked2" : "linked");

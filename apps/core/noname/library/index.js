@@ -39,7 +39,7 @@ export class Library {
 	updateURLS = updateURLs;
 	updateURL = updateURLs.github;
 	mirrorURL = updateURLs.coding;
-	hallURL = "";
+	hallURL = "118.31.63.124:8082";
 	assetURL = assetURL;
 	userAgent = userAgentLowerCase;
 	characterDefaultPicturePath = characterDefaultPicturePath;
@@ -2298,15 +2298,27 @@ export class Library {
 				change_skin: {
 					name: "开启换肤",
 					init: true,
-					intro: "在武将资料卡界面换肤，皮肤添加方法查看docs/skin-guide.md文件",
+					intro: "可通过顶部「换肤」按钮或右键自己头像实时换肤并同步联机房间，皮肤与语音放法详见 docs/skin-pack-guide.md",
 					onclick(item) {
 						game.saveConfig("change_skin", item);
+						if (ui.skinButton) {
+							ui.skinButton.style.display = item == false ? "none" : "";
+						}
 						if (item == false) {
 							game.broadcastAll(() => {
 								lib.config.skin = {};
 								game.saveConfig("skin", lib.config.skin);
 							});
 						}
+					},
+				},
+				live_skin: {
+					name: "立绘微动态",
+					init: true,
+					intro: "开启后武将立绘会呈现轻柔呼吸起伏效果（低性能模式自动关闭）",
+					onclick(item) {
+						game.saveConfig("live_skin", item);
+						ui.syncLiveSkinStyle();
 					},
 				},
 				change_skin_auto: {
@@ -3717,6 +3729,12 @@ export class Library {
 					intro: "开启后出现属性伤害、回复体力等情况时会显示动画",
 					init: false,
 					unfrequent: true,
+				},
+				qsgs_vfx: {
+					name: "太阳神出牌特效",
+					intro: "开启后出牌、装备触发、判定、受击、铁索连环及击杀将播放太阳神经典序列帧特效",
+					init: true,
+					unfrequent: false,
 				},
 				spread_card: {
 					name: "手牌展开",
@@ -10462,6 +10480,33 @@ export class Library {
 				var player = lib.playerOL[this.id];
 				if (player) {
 					player.throwEmotion(target, emotion, rotate);
+				}
+			},
+			/**
+			 * 联机访客切换皮肤时由房主校验并广播给房间内所有玩家
+			 * @this {import("./element/client.js").Client}
+			 * @param { "avatar" | "avatar2" } slot
+			 * @param { string } characterName
+			 * @param { string } skinId
+			 */
+			syncSkin(slot, characterName, skinId) {
+				if (lib.node.observing.includes(this)) {
+					return;
+				}
+				if (slot !== "avatar" && slot !== "avatar2") {
+					return;
+				}
+				var player = lib.playerOL[this.id];
+				if (player && typeof characterName === "string" && typeof skinId === "string") {
+					game.broadcastAll(
+						function (targetPlayer, targetSlot, charName, targetSkinId) {
+							ui.applyPlayerSkin(targetPlayer, targetSlot, charName, targetSkinId);
+						},
+						player,
+						slot,
+						characterName,
+						skinId
+					);
 				}
 			},
 			/**

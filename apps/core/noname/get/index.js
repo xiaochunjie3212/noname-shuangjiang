@@ -5062,59 +5062,18 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 			return;
 		}
 		let created = false;
-		const createButtons = function (nameskin, avatarSetter) {
-			const srcBase = get.skinPath(nameskin);
-			if (!srcBase) {
-				return;
-			}
-			game.getFileList(
-				srcBase,
-				(folders, files) => {
-					if (!files.length) {
-						return;
-					}
+		const createButtons = function (nameskin, avatarSetter, playerNode, slotName) {
+			ui.renderSkinButtons(uiintro, nameskin, {
+				player: playerNode,
+				slot: slotName || "avatar",
+				avatarSetter,
+				onSectionCreate: () => {
 					if (!created) {
 						created = true;
 						uiintro.add('<div class="text center">更改皮肤</div>');
 					}
-					const avatars = ui.create.div(".buttons.smallzoom.scrollbuttons");
-					lib.setMousewheel(avatars);
-					uiintro.add(avatars);
-					const originButton = ui.create.div(".button.character.pointerdiv", avatars, function () {
-						delete lib.config.skin[nameskin];
-						if (lib.characterSubstitute[nameskin]) {
-							for (const list of lib.characterSubstitute[nameskin]) delete lib.config.skin[list[0]];
-						}
-						avatarSetter("origin");
-						game.saveConfig("skin", lib.config.skin);
-					});
-					originButton.setBackground(nameskin, "character", "noskin");
-					const originSkin = ui.create.caption(`<div class="text" data-nature=shenmm style="font-size: 12px">经典形象</div>`, originButton);
-					originSkin.style.left = "1px";
-					originSkin.style.bottom = "-1px";
-					files.forEach(file => {
-						const src = `${srcBase}${file}`,
-							skinname = file;
-						const button = ui.create.div(".button.character.pointerdiv", avatars, function () {
-							lib.config.skin[nameskin] = [skinname, src];
-							if (lib.characterSubstitute[nameskin]) {
-								for (const list of lib.characterSubstitute[nameskin]) {
-									const sub = list[0],
-										[fold, prefix] = skinname.split(".");
-									lib.config.skin[sub] = [skinname, `${srcBase}${fold}/${sub}.${prefix}`];
-								}
-							}
-							avatarSetter(src);
-							game.saveConfig("skin", lib.config.skin);
-						});
-						button.setBackgroundImage(src);
-						const skinCaption = ui.create.caption(`<div class="text" data-nature=shenmm style="font-size: 12px">${get.translation(skinname.slice(0, -4))}</div>`, button);
-						skinCaption.style.left = "1px";
-						skinCaption.style.bottom = "-1px";
-					});
 				},
-				() => {}
-			);
+			});
 		};
 		if (typeof node._customintro == "function") {
 			if (node._customintro(uiintro, evt) === false) {
@@ -5572,11 +5531,17 @@ else if (entry[1] !== void 0) stringifying[key] = JSON.stringify(entry[1]);*/
 			if ((lib.config.change_skin || lib.skin) && (!simple || get.is.phoneLayout())) {
 				[node.name1, node.name2].forEach((nameskin, index) => {
 					if (nameskin) {
-						createButtons(nameskin, src => {
-							const avatar = node.node[index ? "avatar2" : "avatar"];
-							if (src === "origin") avatar.setBackground(nameskin, "character");
-							else avatar.style.backgroundImage = `url('${src}')`;
-						});
+						const slotName = index ? "avatar2" : "avatar";
+						createButtons(
+							nameskin,
+							src => {
+								const avatar = node.node[slotName];
+								if (src === "origin") avatar.setBackground(nameskin, "character");
+								else avatar.style.backgroundImage = `url('${src}')`;
+							},
+							node,
+							slotName
+						);
 					}
 				});
 			}

@@ -2946,8 +2946,10 @@ export class Player extends HTMLDivElement {
 		);
 		if (bool) {
 			this.popup("判定生效", "wood", false);
+			ui.playQsgsVfx("judgegood", this);
 		} else {
 			this.popup("判定失效", "fire", false);
+			ui.playQsgsVfx("judgebad", this);
 		}
 	}
 	/**
@@ -2978,6 +2980,7 @@ export class Player extends HTMLDivElement {
 			name,
 			popname
 		);
+		ui.playQsgsSkillVfx(this, name);
 		if (lib.animate.skill[name]) {
 			lib.animate.skill[name].apply(this, arguments);
 		} else {
@@ -16413,6 +16416,7 @@ export class Player extends HTMLDivElement {
 			this,
 			source
 		);
+		ui.playQsgsVfx("damage", this);
 		if (source && source != this && lib.config.damage_shake) {
 			var left, top;
 			if (source.getTop() == this.getTop()) {
@@ -16469,11 +16473,18 @@ export class Player extends HTMLDivElement {
 		}
 		this.queue();
 	}
-	$die() {
+	$die(source) {
 		game.addVideo("die", this);
-		game.broadcast(function (player) {
-			player.$die();
-		}, this);
+		game.broadcast(
+			function (player, source) {
+				player.$die(source);
+			},
+			this,
+			source
+		);
+		if (source && source !== this) {
+			ui.playQsgsVfx("killer", source);
+		}
 		if (lib.config.die_move != "off") {
 			this.$dieflip(lib.config.die_move);
 		}
