@@ -61,10 +61,8 @@
 | 徐庶 | sja_xushu | image/character/sja_xushu.png | 新UI.SHU017.忠孝的侠士.徐庶.png |
 | 刘禅 | sja_liushan | image/character/sja_liushan.png | 新UI.SHU013.樽酒逍遥.刘禅.png |
 | 法正 | sja_fazheng | image/character/sja_fazheng.png | 新UI.SHU024.上兵伐谋.法正.png |
-| 关兴张苞 | sja_guanzhang | image/character/sja_guanzhang.png | 新UI.SHU026..关兴&张苞.png |
 | 简雍 | sja_jianyong | image/character/sja_jianyong.png | 新UI.SHU029.优游风议.简雍.png |
 | 周仓 | sja_zhoucang | image/character/sja_zhoucang.png | 新UI.SHU033.忠躯义感.周仓.png |
-| 李严 | sja_liyan | image/character/sja_liyan.png | 新UI.SHU038.矜风流务.李严.png |
 | 乐进 | sja_yuejin | image/character/sja_yuejin.png | 新UI.WEI016.蓄势猛击.乐进.png |
 | 李典 | sja_lidian | image/character/sja_lidian.png | 新UI.WEI017.深明大义.李典.png |
 | 曹洪 | sja_caohong | image/character/sja_caohong.png | 新UI.WEI018.福将.曹洪.png |

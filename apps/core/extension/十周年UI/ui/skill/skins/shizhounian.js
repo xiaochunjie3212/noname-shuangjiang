@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @fileoverview 十周年风格技能插件
  * @description 支持gskills、xinfu_falu和starcanxi标记、playerMarkStyle配置
  */
 import { lib, game, ui, get, ai, _status } from "noname";
 import { createBaseSkillPlugin } from "./base.js";
-import { getAvailableSkills, updateSkillUsability, isGSkillCacheSame, shouldSkipEquipSkill } from "./gskillMixin.js";
+import { getAvailableSkills, updateSkillUsability, isGSkillCacheSame, shouldSkipEquipSkill, shouldHideUnseenSkill, layoutDualGeneralSkills } from "./gskillMixin.js";
 import { skillButtonTooltip } from "../../../src/ui/skillButtonTooltip.js";
 
 export function createShizhounianSkillPlugin(lib, game, ui, get, ai, _status, app) {
@@ -138,13 +138,19 @@ export function createShizhounianSkillPlugin(lib, game, ui, get, ai, _status, ap
 				let gSkills = ui.skills2?.skills?.length ? ui.skills2.skills : null;
 
 				skills = skills.filter(skill => {
+					if (shouldHideUnseenSkill(player, skill)) {
+						return false;
+					}
 					const info = get.info(skill);
 					return !info?.nopop || info.enable || skill.startsWith("olhedao_tianshu_");
 				});
+				if (gSkills) {
+					gSkills = gSkills.filter(skill => !shouldHideUnseenSkill(player, skill));
+				}
 
 				const iSkills = player.invisibleSkills.slice(0);
 				game.expandSkills(iSkills);
-				skills.addArray(iSkills.filter(s => get.info(s)?.enable));
+				skills.addArray(iSkills.filter(s => get.info(s)?.enable && !shouldHideUnseenSkill(player, s)));
 
 				// 过滤global关联技能避免重复
 				if (gSkills) {
@@ -156,7 +162,7 @@ export function createShizhounianSkillPlugin(lib, game, ui, get, ai, _status, ap
 							globals.forEach(g => globalSkills.add(g));
 						}
 					});
-					gSkills = gSkills.filter(s => !globalSkills.has(s));
+					gSkills = gSkills.filter(s => !globalSkills.has(s) && !shouldHideUnseenSkill(player, s));
 				}
 
 				if (player === game.me) {
@@ -378,6 +384,7 @@ export function createShizhounianSkillPlugin(lib, game, ui, get, ai, _status, ap
 				if (lib.config.phonelayout && ui.gskills?.skills) skills.addArray(ui.gskills.skills);
 
 				updateSkillUsability(this.node.enable.childNodes, skills, { lib, game, ui, get, ai, _status });
+				layoutDualGeneralSkills(this);
 
 				const level1 = Math.min(4, this.node.trigger.childNodes.length);
 				const count = this.node.enable.childNodes.length;
@@ -456,7 +463,7 @@ export function createShizhounianSkillPlugin(lib, game, ui, get, ai, _status, ap
 			});
 
 			Object.entries(xiandingji).forEach(([skill, used]) => {
-				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
+				if (shouldHideUnseenSkill(player, skill)) return;
 
 				const info = lib.skill[skill];
 				let item = node.querySelector(`[data-id="${skill}"]`);
@@ -475,7 +482,7 @@ export function createShizhounianSkillPlugin(lib, game, ui, get, ai, _status, ap
 			});
 
 			Object.keys(juexingji).forEach(skill => {
-				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
+				if (shouldHideUnseenSkill(player, skill)) return;
 				if (node.querySelector(`[data-id="${skill}"]`)) return;
 
 				const info = lib.skill[skill];

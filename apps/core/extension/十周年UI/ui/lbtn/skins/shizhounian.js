@@ -116,9 +116,9 @@ export function createShizhounianLbtnPlugin(lib, game, ui, get, ai, _status, app
 
 			btn.onclick = () => self.sortHandCards();
 
-			// 定时检测手牌数
+			// 定时检测手牌数（受 show_sortcard 配置约束）
 			setInterval(() => {
-				btn.style.display = game.me?.getCards("hs").length >= 4 ? "block" : "none";
+				btn.style.display = self.shouldShowSortButton(4) ? "block" : "none";
 			}, 1000);
 
 			document.body.appendChild(btn);

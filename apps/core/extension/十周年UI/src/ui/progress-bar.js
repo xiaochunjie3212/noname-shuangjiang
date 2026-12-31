@@ -64,6 +64,68 @@ const removeFirst = (parent, className) => {
 	parent.getElementsByClassName(className)[0]?.remove();
 };
 
+/**
+ * 解析进度条 bottom：尽量压在选项按钮上方，避免被盖住
+ * @returns {string}
+ */
+const resolveProgressBottom = () => {
+	const configured = parseFloat(lib.config["extension_十周年UI_jindutiaoSet"]);
+	const base = Number.isFinite(configured) ? configured : 32;
+	const controls = document.getElementById("dui-controls");
+	if (controls) {
+		const rect = controls.getBoundingClientRect();
+		const winH = window.innerHeight || 1;
+		if (rect.height > 8 && rect.top > 0 && rect.top < winH) {
+			// 选项按钮顶边再往上 14px
+			const above = ((winH - rect.top + 14) / winH) * 100;
+			if (above > base) {
+				return `${Math.min(above, 55)}%`;
+			}
+		}
+	}
+	return `${base}%`;
+};
+
+/**
+ * 超时：点不明置/取消/结束，否则走 cancel
+ */
+const forcePlayerTimeout = () => {
+	const event = _status.event;
+	if (!event?.isMine?.() || _status.auto || _status.paused2) {
+		return;
+	}
+
+	const nodes = Array.from(document.querySelectorAll("#dui-controls .control > div, #dui-controls .control"));
+	const textOf = node => (node.innerText || node.textContent || "").trim();
+
+	const pick = pred => nodes.find(pred);
+	const byText = (...labels) => pick(node => labels.includes(textOf(node)) || labels.includes(node.link));
+
+	const bumingzhi = byText("不明置");
+	if (bumingzhi) {
+		bumingzhi.click?.();
+		return;
+	}
+
+	const endBtn = pick(node => node.dataset?.type === "endButton" || textOf(node) === "结束");
+	if (endBtn) {
+		if (endBtn.link === "cancel" && endBtn.dataset?.type === "endButton" && typeof event.endButton?.custom === "function") {
+			event.endButton.custom();
+			return;
+		}
+		endBtn.click?.();
+		return;
+	}
+
+	const cancel = byText("取消", "否", "cancel2", "cancel");
+	if (cancel) {
+		cancel.click?.();
+		return;
+	}
+
+	ui.click?.cancel?.();
+};
+
 // ==================== 进度条配置 ====================
 
 /**
@@ -72,7 +134,11 @@ const removeFirst = (parent, className) => {
  */
 const getProgressBarConfig = () => {
 	const styleType = lib.config.extension_十周年UI_jindutiaoYangshi;
-	const bottom = parseFloat(lib.config["extension_十周年UI_jindutiaoSet"]) + "%";
+	const bottom = resolveProgressBottom();
+	const layer = {
+		zIndex: "9",
+		pointerEvents: "none",
+	};
 
 	/** @type {Record<string, object>} */
 	const configs = {
@@ -88,12 +154,13 @@ const getProgressBarConfig = () => {
 				position: "fixed",
 				left: "calc(50% - 300px)",
 				bottom,
+				...layer,
 			},
 			progressBar: { data: 620, style: "background-image: linear-gradient(#fccc54 15%, #d01424 30%, #cc6953 90%);height:12.8px;" },
 			clearSpecial: true,
 		},
 		2: {
-			container: { width: "400px", height: "24px", display: "block", left: "calc(50% - 197px)", position: "fixed", bottom },
+			container: { width: "400px", height: "24px", display: "block", left: "calc(50% - 197px)", position: "fixed", bottom, ...layer },
 			progressBar: {
 				data: 300,
 				style: "width:280px;height:4.3px;margin:14px 0 0 85px;background-color:#E2E20A;border-right:5px solid #FFF;position:absolute;top:-3.5px;",
@@ -114,6 +181,7 @@ const getProgressBarConfig = () => {
 				position: "fixed",
 				left: "calc(50% - 197px)",
 				bottom,
+				...layer,
 			},
 			progressBar: {
 				data: 395,
@@ -150,6 +218,7 @@ const getProgressBarConfig = () => {
 				bottom,
 				backgroundColor: "#4B3621",
 				borderRadius: "6px",
+				...layer,
 			},
 			progressBar: {
 				data: 449,
@@ -283,11 +352,14 @@ export function initPrecontentUI() {
 		const interval = parseFloat(lib.config.extension_十周年UI_jindutiaoST);
 
 		window.timer = setInterval(() => {
+			// 选项弹出后抬高进度条，避免压在按钮中间
+			container.style.bottom = resolveProgressBottom();
 			boxTime.style.width = `${boxTime.data}px`;
 			boxTime.style.backgroundColor = boxTime.data <= RED_THRESHOLD ? "rgba(230,56,65,0.88)" : "rgb(230,151,91)";
 			if (--boxTime.data === 0) {
 				clearTimer("timer");
 				container.remove();
+				forcePlayerTimeout();
 			}
 		}, interval);
 

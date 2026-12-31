@@ -1,10 +1,10 @@
-﻿/**
+/**
  * @fileoverview 新杀风格技能插件
  * @description 转换技翻转动画、gskillControl支持
  */
 import { lib, game, ui, get, ai, _status } from "noname";
 import { createBaseSkillPlugin } from "./base.js";
-import { getAvailableSkills, updateSkillUsability, isGSkillCacheSame, shouldSkipEquipSkill } from "./gskillMixin.js";
+import { getAvailableSkills, updateSkillUsability, isGSkillCacheSame, shouldSkipEquipSkill, shouldHideUnseenSkill, layoutDualGeneralSkills } from "./gskillMixin.js";
 import { skillButtonTooltip } from "../../../src/ui/skillButtonTooltip.js";
 
 export function createXinshaSkillPlugin(lib, game, ui, get, ai, _status, app) {
@@ -144,13 +144,16 @@ export function createXinshaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 				let gSkills = ui.skills2?.skills?.length ? ui.skills2.skills : null;
 
 				skills = skills.filter(skill => {
+					if (shouldHideUnseenSkill(player, skill)) {
+						return false;
+					}
 					const info = get.info(skill);
 					return !info?.nopop || info.enable || skill.startsWith("olhedao_tianshu_");
 				});
 
 				const iSkills = player.invisibleSkills.slice(0);
 				game.expandSkills(iSkills);
-				skills.addArray(iSkills.filter(s => get.info(s)?.enable));
+				skills.addArray(iSkills.filter(s => get.info(s)?.enable && !shouldHideUnseenSkill(player, s)));
 
 				// 过滤global关联技能避免重复
 				if (gSkills) {
@@ -162,7 +165,7 @@ export function createXinshaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 							globals.forEach(g => globalSkills.add(g));
 						}
 					});
-					gSkills = gSkills.filter(s => !globalSkills.has(s));
+					gSkills = gSkills.filter(s => !globalSkills.has(s) && !shouldHideUnseenSkill(player, s));
 				}
 
 				if (player === game.me) {
@@ -481,6 +484,8 @@ export function createXinshaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 					if (item.classList.contains("xiandingji")) plugin.updateXiandingjiMark(item, skillId);
 				});
 
+				layoutDualGeneralSkills(this);
+
 				const level1 = Math.min(4, this.node.trigger.childNodes.length);
 				const count = this.node.enable.childNodes.length;
 				const level2 = count > 2 ? 4 : count > 0 ? 2 : 0;
@@ -558,7 +563,7 @@ export function createXinshaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 			});
 
 			Object.entries(xiandingji).forEach(([skill, used]) => {
-				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
+				if (shouldHideUnseenSkill(player, skill)) return;
 
 				const info = lib.skill[skill];
 				let item = node.querySelector(`[data-id="${skill}"]`);
@@ -577,7 +582,7 @@ export function createXinshaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 			});
 
 			Object.keys(juexingji).forEach(skill => {
-				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
+				if (shouldHideUnseenSkill(player, skill)) return;
 				if (node.querySelector(`[data-id="${skill}"]`)) return;
 
 				const info = lib.skill[skill];

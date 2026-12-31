@@ -4,7 +4,7 @@
  */
 import { lib, game, ui, get, ai, _status } from "noname";
 import { createBaseSkillPlugin } from "./base.js";
-import { getAvailableSkills, updateSkillUsability, isGSkillCacheSame, shouldSkipEquipSkill } from "./gskillMixin.js";
+import { getAvailableSkills, updateSkillUsability, isGSkillCacheSame, shouldSkipEquipSkill, shouldHideUnseenSkill, layoutDualGeneralSkills } from "./gskillMixin.js";
 import { skillButtonTooltip } from "../../../src/ui/skillButtonTooltip.js";
 
 const ASSETS_PATH = "extension/十周年UI/ui/assets/skill/online";
@@ -146,13 +146,16 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 				let gSkills = ui.skills2?.skills.length ? ui.skills2.skills : null;
 
 				skills = skills.filter(skill => {
+					if (shouldHideUnseenSkill(player, skill)) {
+						return false;
+					}
 					const info = get.info(skill);
 					return !info?.nopop || info.enable || skill.startsWith("olhedao_tianshu_");
 				});
 
 				const iSkills = player.invisibleSkills.slice(0);
 				game.expandSkills(iSkills);
-				skills.addArray(iSkills.filter(s => get.info(s)?.enable));
+				skills.addArray(iSkills.filter(s => get.info(s)?.enable && !shouldHideUnseenSkill(player, s)));
 
 				// 过滤掉通过global关联的技能，避免重复
 				if (gSkills) {
@@ -164,7 +167,7 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 							globals.forEach(g => globalSkills.add(g));
 						}
 					});
-					gSkills = gSkills.filter(s => !globalSkills.has(s));
+					gSkills = gSkills.filter(s => !globalSkills.has(s) && !shouldHideUnseenSkill(player, s));
 				}
 
 				if (player === game.me) {
@@ -434,14 +437,16 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 				}
 
 				updateSkillUsability(this.node.combined.childNodes, skills, { lib, game, ui, get, ai, _status });
+				layoutDualGeneralSkills(this);
 
 				const count = this.node.combined.childNodes.length;
 				const level = count > 2 ? 4 : count > 0 ? 2 : 0;
 				ui.arena.dataset.sclevel = level;
 
-				// 超过6个启用滚动
-				this.node.combined.classList.toggle("scroll-enabled", count > 3);
-				this.classList.toggle("scroll-enabled", count > 6);
+				const dual = this.classList.contains("dual-general-skills");
+				// 超过6个启用滚动；双将分列时不卷成一团
+				this.node.combined.classList.toggle("scroll-enabled", !dual && count > 3);
+				this.classList.toggle("scroll-enabled", !dual && count > 6);
 			},
 		},
 
@@ -503,7 +508,7 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 			});
 
 			Object.entries(xiandingji).forEach(([skill, used]) => {
-				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
+				if (shouldHideUnseenSkill(player, skill)) return;
 				const info = lib.skill[skill];
 				let item = node.querySelector(`[data-id="${skill}"]`);
 				if (!item) {
@@ -522,7 +527,7 @@ export function createOnlineSkillPlugin(lib, game, ui, get, ai, _status, app) {
 			});
 
 			Object.keys(juexingji).forEach(skill => {
-				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
+				if (shouldHideUnseenSkill(player, skill)) return;
 				if (node.querySelector(`[data-id="${skill}"]`)) return;
 				const info = lib.skill[skill];
 				const cls = info.dutySkill ? ".skillMarkItem.duty" : ".skillMarkItem.juexingji";

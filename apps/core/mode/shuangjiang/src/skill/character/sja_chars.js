@@ -4028,11 +4028,18 @@ export default {
 		mark: true,
 		trigger: {
 			global: ["gameStart", "phaseBefore"],
-			player: ["enterGame", "phaseBegin", "phaseEnd"],
+			player: ["enterGame", "phaseBegin", "phaseEnd", "showCharacterEnd"],
 		},
 		filter(event, player, name) {
+			// 暗三三：暗将时不开局发动，避免强制明置卡住发牌；亮将后再初始化
+			if (get.mode() === "shuangjiang" && player.isUnseen?.(0) && event.name !== "showCharacter") {
+				return false;
+			}
 			if (event.name === "gameStart" || event.name === "enterGame") {
 				return true;
+			}
+			if (event.name === "showCharacter") {
+				return !player.storage.sja_huashen?.current;
 			}
 			if (event.name === "phase" && name === "phaseBefore") {
 				return game.phaseNumber === 0 && !player.storage.sja_huashen?.current;
@@ -4040,7 +4047,7 @@ export default {
 			return player.storage.sja_huashen?.character?.length > 0;
 		},
 		async cost(event, trigger, player) {
-			if (trigger.name === "gameStart" || trigger.name === "enterGame" || event.triggername === "phaseBefore") {
+			if (trigger.name === "gameStart" || trigger.name === "enterGame" || trigger.name === "showCharacter" || event.triggername === "phaseBefore") {
 				event.result = { bool: true, cost_data: { setup: true } };
 				return;
 			}
@@ -5248,50 +5255,6 @@ export default {
 		},
 	},
 
-	/** 父魂：两张手牌当杀；以此造成伤害后本回合获武圣+咆哮 */
-	sja_fuhun: {
-		audio: ["fuhun1.mp3", "fuhun2.mp3"],
-		enable: ["chooseToUse", "chooseToRespond"],
-		filterCard: true,
-		selectCard: 2,
-		position: "hs",
-		viewAs: { name: "sha" },
-		prompt: "将两张手牌当【杀】使用或打出",
-		viewAsFilter(player) {
-			return player.countCards("hs") > 1;
-		},
-		check(card) {
-			return 6 - get.useful(card);
-		},
-		ai: {
-			respondSha: true,
-			skillTagFilter(player) {
-				if (player.countCards("hs") < 2) {
-					return false;
-				}
-			},
-			order: 4,
-		},
-		group: "sja_fuhun_effect",
-		subSkill: {
-			effect: {
-				audio: ["fuhun1.mp3", "fuhun2.mp3"],
-				trigger: { source: "damageSource" },
-				forced: true,
-				filter(event, player) {
-					if (!player.isPhaseUsing()) {
-						return false;
-					}
-					return event.getParent()?.skill === "sja_fuhun";
-				},
-				async content(event, trigger, player) {
-					player.addTempSkill("sja_wusheng");
-					player.addTempSkill("sja_paoxiao");
-				},
-			},
-		},
-	},
-
 	/**
 	 * 巧说：出牌阶段与一名角色拼点；
 	 * 赢：本回合下一张基本/普通锦囊可多或少选一个目标；
@@ -5544,112 +5507,6 @@ export default {
 		async content(event, trigger, player) {
 			const cards = event.cost_data?.cards || trigger.cards.filterInD();
 			await event.targets[0].gain(cards, "gain2");
-		},
-	},
-
-	/** 督粮：获其一张手牌；令其观顶2获基本，或其下摸牌+1 */
-	sja_duliang: {
-		audio: ["duliang1.mp3", "duliang2.mp3"],
-		enable: "phaseUse",
-		usable: 1,
-		filterTarget(card, player, target) {
-			return player !== target && target.countCards("h") > 0;
-		},
-		async content(event, trigger, player) {
-			const target = event.target;
-			await player.gainPlayerCard(target, "h", true);
-			const name = get.translation(target);
-			const result = await player
-				.chooseControl()
-				.set("choiceList", [`令${name}观看牌堆顶的两张牌，然后获得其中的基本牌`, `令${name}于下个摸牌阶段额外摸一张牌`])
-				.set("prompt", "督粮")
-				.set("ai", () => (Math.random() < 0.5 ? "选项一" : "选项二"))
-				.forResult();
-			if (result.control === "选项一") {
-				const cards = get.cards(2);
-				await target.viewCards("督粮", cards);
-				const basics = cards.filter(c => get.type(c) === "basic");
-				const rest = cards.filter(c => get.type(c) !== "basic");
-				while (rest.length) {
-					ui.cardPile.insertBefore(rest.pop(), ui.cardPile.firstChild);
-				}
-				if (basics.length) {
-					await target.gain(basics, "draw");
-				}
-				game.updateRoundNumber();
-			} else {
-				target.addSkill("sja_duliang_buff");
-				target.addMark("sja_duliang_buff", 1, false);
-			}
-		},
-		ai: {
-			order: 4,
-			result: { target: -1, player: 0.1 },
-		},
-		subSkill: {
-			buff: {
-				trigger: { player: "phaseDrawBegin" },
-				charlotte: true,
-				forced: true,
-				popup: false,
-				onremove: true,
-				mark: true,
-				intro: { content: "下个摸牌阶段额外摸#张牌" },
-				async content(event, trigger, player) {
-					trigger.num += player.countMark("sja_duliang_buff") || 1;
-					player.removeSkill("sja_duliang_buff");
-				},
-			},
-		},
-	},
-
-	/** 腹鳞：本回合获得的牌不计入手牌上限 */
-	sja_fulin: {
-		audio: ["fulin1.mp3", "fulin2.mp3"],
-		forced: true,
-		locked: true,
-		trigger: { player: "phaseDiscardBegin" },
-		async content(event, trigger, player) {
-			player.addTempSkill("sja_fulin_ignore", "phaseDiscardAfter");
-		},
-		group: ["sja_fulin_count", "sja_fulin_reset"],
-		subSkill: {
-			count: {
-				trigger: { player: "gainBegin" },
-				silent: true,
-				forced: true,
-				filter(event, player) {
-					return _status.currentPhase === player;
-				},
-				async content(event, trigger, player) {
-					trigger.gaintag.add("sja_fulin");
-				},
-			},
-			reset: {
-				trigger: { player: ["phaseBefore", "phaseAfter"] },
-				silent: true,
-				async content(event, trigger, player) {
-					player.removeGaintag("sja_fulin");
-				},
-			},
-			ignore: {
-				charlotte: true,
-				mod: {
-					ignoredHandcard(card) {
-						if (card.hasGaintag("sja_fulin")) {
-							return true;
-						}
-					},
-					cardDiscardable(card, player, name) {
-						if (name === "phaseDiscard" && card.hasGaintag("sja_fulin")) {
-							return false;
-						}
-					},
-				},
-			},
-		},
-		onremove(player) {
-			player.removeGaintag("sja_fulin");
 		},
 	},
 
@@ -6541,6 +6398,7 @@ export default {
 	/** 趫猛：黑色杀造成伤害后可弃其装备；坐骑则获得 */
 	sja_qiaomeng: {
 		audio: ["qiaomeng1.mp3", "qiaomeng2.mp3"],
+		preHidden: true,
 		trigger: { source: "damageSource" },
 		filter(event, player) {
 			return event.card?.name === "sha" && get.color(event.card) === "black" && event.player.countDiscardableCards(player, "e") > 0;

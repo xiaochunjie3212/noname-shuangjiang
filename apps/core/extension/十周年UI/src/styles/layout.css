@@ -562,7 +562,8 @@ body > .background {
 	font-family: xinwei;
 	transition: opacity 0.3s;
 	pointer-events: none;
-	z-index: 8;
+	/* 高于装饰进度条，避免明置/结束等按钮被盖住点不到 */
+	z-index: 20;
 }
 
 #arena > #dui-controls > * {
@@ -808,3 +809,346 @@ body[data-style="babysha"] #arena[data-long-level="five"] > .player > .wei {
 #arena[data-player-mark-on-top="on"] > .player > .dui-marks {
 	z-index: 120 !important;
 }
+
+/* 暗将：别人看不到武将名/立绘/动皮；自己仍可见压暗立绘 */
+#arena.decadeUI > .player:not([data-position="0"]).unseen > .name,
+#arena.decadeUI > .player:not([data-position="0"]).unseen2 > .name.name2,
+#arena.decadeUI > .player:not([data-position="0"]).unseen > .camp-wrap > .avatar-name,
+#arena.decadeUI > .player:not([data-position="0"]).unseen2 > .camp-wrap > .avatar2-name {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+#arena.decadeUI > .player:not([data-position="0"]).unseen > .primary-avatar,
+#arena.decadeUI > .player:not([data-position="0"]).unseen2 > .deputy-avatar {
+	opacity: 0 !important;
+}
+
+#arena.decadeUI > .player:not([data-position="0"]).unseen > .dynamic-wrap,
+#arena.decadeUI > .player:not([data-position="0"]).unseen2 > .dynamic-wrap,
+#arena.decadeUI > .player:not([data-position="0"]).unseen.d-skin > .dynamic-wrap,
+#arena.decadeUI > .player:not([data-position="0"]).unseen2.d-skin2 > .dynamic-wrap {
+	visibility: hidden !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+/* 仅双将都未亮 / 势力仍 unknown 时藏势力字；单将已亮则应显示 */
+#arena.decadeUI > .player:not([data-position="0"]) > .camp-wrap[data-camp="unknown"] > .camp-name,
+#arena.decadeUI > .player:not([data-position="0"]).unseen.unseen2 > .camp-wrap > .camp-name {
+	visibility: hidden !important;
+}
+
+#arena.decadeUI > .player:not([data-position="0"]).unseen2.fullskin2 > .name.name2:empty::before {
+	content: none !important;
+}
+
+/* 自己暗将：显示真实武将名，不要「隐匿」条 */
+#arena.decadeUI > .player[data-position="0"].unseen > .camp-wrap > .avatar-name {
+	visibility: visible !important;
+}
+
+#arena.decadeUI > .player[data-position="0"].unseen > .camp-wrap > .avatar-name-default {
+	visibility: hidden !important;
+	display: none !important;
+}
+
+#arena.decadeUI > .player[data-position="0"].unseen2 > .name.name2 {
+	visibility: visible !important;
+	pointer-events: none;
+}
+
+/*
+ * 自己暗将：保持压暗遮罩，但去掉背景「将」字
+ * bj2.png 自带「将」，立绘半透明时会透出来 → 暗将时换无字底板
+ */
+#arena.decadeUI > .player[data-position="0"].fullskin2:is(.unseen, .unseen2),
+#arena.decadeUI > .player[data-position="0"].double-character:is(.unseen, .unseen2),
+#arena.decadeUI > .player[data-position="0"][data-double="1"]:is(.unseen, .unseen2) {
+	background: linear-gradient(160deg, rgb(42, 34, 28) 0%, rgb(26, 20, 16) 100%) !important;
+}
+
+#arena.decadeUI > .player[data-position="0"].unseen > .primary-avatar,
+#arena.decadeUI > .player[data-position="0"].unseen2 > .deputy-avatar {
+	opacity: 0.38 !important;
+}
+
+/* 额外一层暗纱，强化「未亮」观感（无文字） */
+#arena.decadeUI > .player[data-position="0"].unseen > .primary-avatar::after,
+#arena.decadeUI > .player[data-position="0"].unseen2 > .deputy-avatar::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(12, 8, 6, 0.42);
+	pointer-events: none;
+	z-index: 2;
+}
+
+/* ========== 双将：仅拉宽自己座位（对手保持原尺寸） ========== */
+#arena.decadeUI {
+	--sj-me-dual-width: 220px;
+	--sj-me-dual-hand-gutter: 410px;
+	--sj-me-dual-hand-gutter-wide: 480px;
+}
+
+#arena.decadeUI > .player[data-position="0"].fullskin2:not(.minskin),
+#arena.decadeUI > .player[data-position="0"].double-character:not(.minskin),
+#arena.decadeUI > .player[data-position="0"][data-double="1"]:not(.minskin) {
+	--w: var(--sj-me-dual-width) !important;
+	width: var(--sj-me-dual-width) !important;
+}
+
+/* 选中/可选光效随加宽同步 */
+#arena.decadeUI > .player[data-position="0"].fullskin2::before,
+#arena.decadeUI > .player[data-position="0"].fullskin2::after,
+#arena.decadeUI > .player[data-position="0"].double-character::before,
+#arena.decadeUI > .player[data-position="0"].double-character::after,
+#arena.decadeUI > .player[data-position="0"][data-double="1"]::before,
+#arena.decadeUI > .player[data-position="0"][data-double="1"]::after,
+#arena.decadeUI > .player[data-position="0"].fullskin2.selectable:not(.selected):not(.target)::before,
+#arena.decadeUI > .player[data-position="0"].double-character.selectable:not(.selected):not(.target)::before,
+#arena.decadeUI > .player[data-position="0"][data-double="1"].selectable:not(.selected):not(.target)::before {
+	width: var(--sj-me-dual-width) !important;
+}
+
+/* 主/副将各约一半，cover + 偏上，加宽后多露头与上半身 */
+#arena.decadeUI > .player[data-position="0"].fullskin2 > .primary-avatar,
+#arena.decadeUI > .player[data-position="0"].double-character > .primary-avatar,
+#arena.decadeUI > .player[data-position="0"][data-double="1"] > .primary-avatar,
+#arena.decadeUI > .player[data-position="0"].fullskin2 > .dynamic-wrap > .primary-bg {
+	left: 0 !important;
+	width: 50% !important;
+	background-size: cover !important;
+	background-position: top center !important;
+	background-repeat: no-repeat !important;
+	border-radius: 8px 0 0 8px;
+}
+
+#arena.decadeUI > .player[data-position="0"].fullskin2 > .deputy-avatar,
+#arena.decadeUI > .player[data-position="0"].double-character > .deputy-avatar,
+#arena.decadeUI > .player[data-position="0"][data-double="1"] > .deputy-avatar,
+#arena.decadeUI > .player[data-position="0"].fullskin2 > .dynamic-wrap > .deputy-bg {
+	left: 50% !important;
+	width: 50% !important;
+	background-size: cover !important;
+	background-position: top center !important;
+	background-repeat: no-repeat !important;
+	border-radius: 0 8px 8px 0;
+}
+
+/* 右手布局：手牌区给加宽座位让路 */
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-wrap,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-back,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-wrap,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-back,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-wrap,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-back {
+	right: var(--sj-me-dual-hand-gutter);
+}
+
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-wrap,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-back,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-wrap,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-back,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-wrap,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-back {
+	right: var(--sj-me-dual-hand-gutter-wide);
+}
+
+#arena.decadeUI[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-wrap,
+#arena.decadeUI[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-back,
+#arena.decadeUI[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-wrap,
+#arena.decadeUI[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-back,
+#arena.decadeUI[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-wrap,
+#arena.decadeUI[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-back {
+	right: var(--sj-me-dual-hand-gutter);
+}
+
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-wrap,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-back,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-wrap,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-back,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-wrap,
+#arena.decadeUI:is([data-new-decade-style="onlineUI"], [data-new-decade-style="threedol"])[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-back {
+	right: var(--sj-me-dual-hand-gutter-wide) !important;
+}
+
+body[data-style="babysha"] #arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-wrap,
+body[data-style="babysha"] #arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-back,
+body[data-style="babysha"] #arena.decadeUI[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-wrap,
+body[data-style="babysha"] #arena.decadeUI[data-alone-equip="off"][data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-back {
+	right: 470px;
+}
+
+/* 左手布局：手牌区左侧让路 */
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].fullskin2) > .hand-wrap,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].fullskin2) > .hand-back,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].double-character) > .hand-wrap,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].double-character) > .hand-back,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"][data-double="1"]) > .hand-wrap,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"][data-double="1"]) > .hand-back {
+	left: 390px;
+}
+
+#arena.decadeUI[data-alone-equip="off"]:not([data-right-layout="on"]):has(> .player[data-position="0"].fullskin2) > .hand-wrap,
+#arena.decadeUI[data-alone-equip="off"]:not([data-right-layout="on"]):has(> .player[data-position="0"].fullskin2) > .hand-back,
+#arena.decadeUI[data-alone-equip="off"]:not([data-right-layout="on"]):has(> .player[data-position="0"].double-character) > .hand-wrap,
+#arena.decadeUI[data-alone-equip="off"]:not([data-right-layout="on"]):has(> .player[data-position="0"].double-character) > .hand-back,
+#arena.decadeUI[data-alone-equip="off"]:not([data-right-layout="on"]):has(> .player[data-position="0"][data-double="1"]) > .hand-wrap,
+#arena.decadeUI[data-alone-equip="off"]:not([data-right-layout="on"]):has(> .player[data-position="0"][data-double="1"]) > .hand-back {
+	left: 390px;
+}
+
+/* 挑战模式小头像偏移随加宽同步 */
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .hand-wrap > .fakeme.avatar,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .hand-wrap > .fakeme.avatar,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .hand-wrap > .fakeme.avatar {
+	right: calc(-1 * var(--sj-me-dual-hand-gutter));
+}
+
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].fullskin2) > .hand-wrap > .fakeme.avatar,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].double-character) > .hand-wrap > .fakeme.avatar,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"][data-double="1"]) > .hand-wrap > .fakeme.avatar {
+	left: -360px;
+}
+
+/* 双将加宽后：技能栏贴回自己座位上（右手）；右侧缩进避开血条 */
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .skill-control,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .skill-control,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .skill-control {
+	right: 48px !important;
+	left: auto !important;
+}
+
+/* 重铸等 gskill：贴座位左下、技能条上方，避免盖住立绘胸口 */
+#arena.decadeUI.sj-dual-skills[data-right-layout="on"] > .gskill-control,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].fullskin2) > .gskill-control,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"].double-character) > .gskill-control,
+#arena.decadeUI[data-right-layout="on"]:has(> .player[data-position="0"][data-double="1"]) > .gskill-control {
+	right: calc(20px + var(--sj-me-dual-width, 220px) - 56px) !important;
+	left: auto !important;
+	top: auto !important;
+	bottom: 50px !important;
+}
+
+/* 双将加宽后：技能栏贴回自己座位上（左手） */
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].fullskin2) > .skill-control,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].fullskin2) > .skill-controlzuoshou,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].double-character) > .skill-control,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].double-character) > .skill-controlzuoshou,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"][data-double="1"]) > .skill-control,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"][data-double="1"]) > .skill-controlzuoshou {
+	left: 70px !important;
+	right: auto !important;
+}
+
+#arena.decadeUI.sj-dual-skills:not([data-right-layout="on"]) > .gskill-control,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].fullskin2) > .gskill-control,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"].double-character) > .gskill-control,
+#arena.decadeUI:not([data-right-layout="on"]):has(> .player[data-position="0"][data-double="1"]) > .gskill-control {
+	left: 70px !important;
+	right: auto !important;
+	top: auto !important;
+	bottom: 50px !important;
+}
+
+/*
+ * 双将：技能仍是 enable/trigger 的直接子节点（保留皮肤 `>` 样式与点击）
+ * 整行横排；第一个副将技能 margin-left:auto，把副将组推到右半
+ */
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills,
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills {
+	/* 右侧给血条留空，避免副将技顶到 hp */
+	width: calc(var(--sj-me-dual-width, 220px) - 22px) !important;
+	max-width: calc(var(--sj-me-dual-width, 220px) - 22px) !important;
+}
+
+/* 双将：取消「奇数末项加宽到 104px」，否则右边技能会挡住血条 */
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .skillitem:last-child:nth-child(odd),
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .zhuanhuanji:last-child:nth-child(odd),
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .xiandingji:last-child:nth-child(odd),
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .locked:last-child:nth-child(odd),
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable > .skillitem:last-child:nth-child(odd),
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable > .zhuanhuanji:last-child:nth-child(odd),
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable > .xiandingji:last-child:nth-child(odd),
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable > .locked:last-child:nth-child(odd) {
+	flex: 0 0 50px !important;
+	width: 50px !important;
+	max-width: 50px !important;
+}
+
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .skillitem:last-child:nth-child(odd) {
+	background-image: url("../../ui/assets/skill/shizhounian/btnnx1.png") !important;
+}
+
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .locked:last-child:nth-child(odd),
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .skillitem:last-child:nth-child(odd):not(.usable):not(.select) {
+	background-image: url("../../ui/assets/skill/shizhounian/btnnx2.png") !important;
+}
+
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .zhuanhuanji:last-child:nth-child(odd) {
+	background-image: url("../../ui/assets/skill/shizhounian/btnnx3.png") !important;
+}
+
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > .xiandingji:last-child:nth-child(odd) {
+	background-image: url("../../ui/assets/skill/shizhounian/btnnx4.png") !important;
+}
+
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable > [data-general="deputy"] {
+	margin-right: 2px;
+}
+
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .combined,
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable,
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .trigger,
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .combined,
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable,
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .trigger {
+	display: flex !important;
+	flex-flow: row nowrap !important;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 2px;
+	width: 100% !important;
+	max-width: 100% !important;
+	max-height: none !important;
+	height: auto !important;
+	margin: 0 !important;
+	overflow: visible !important;
+	transform: none !important;
+}
+
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .combined > [data-id],
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > [data-id],
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .trigger > [data-id],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .combined > [data-id],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable > [data-id],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .trigger > [data-id] {
+	float: none !important;
+	position: relative !important;
+	right: auto !important;
+	left: auto !important;
+	flex: 0 0 auto;
+	margin-left: 0;
+}
+
+/* 第一个副将技顶到右半，其后副将技跟在旁边 */
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .combined > [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .trigger > [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .combined > [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable > [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .trigger > [data-general="deputy"] {
+	margin-left: auto;
+}
+
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .combined > [data-general="deputy"] ~ [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .enable > [data-general="deputy"] ~ [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-control.dual-general-skills > .trigger > [data-general="deputy"] ~ [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .combined > [data-general="deputy"] ~ [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .enable > [data-general="deputy"] ~ [data-general="deputy"],
+#arena.decadeUI.sj-dual-skills > .skill-controlzuoshou.dual-general-skills > .trigger > [data-general="deputy"] ~ [data-general="deputy"] {
+	margin-left: 0;
+}
+

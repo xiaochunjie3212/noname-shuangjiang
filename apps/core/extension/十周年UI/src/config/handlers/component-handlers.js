@@ -55,7 +55,7 @@ export function onJindutiaoSetBlur() {
  * 进度条高度更新处理
  */
 export function onJindutiaoSetUpdate() {
-	const height = lib.config.extension_十周年UI_jindutiaoSet ?? "22";
+	const height = lib.config.extension_十周年UI_jindutiaoSet ?? "32";
 	const progressBar = document.getElementById("jindutiaopl");
 	if (progressBar) {
 		progressBar.style.bottom = `${height}%`;

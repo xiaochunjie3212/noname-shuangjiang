@@ -67,6 +67,10 @@ export function createCodenameLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			btn.style.cssText = `display:block;position:absolute;background-color:transparent;width:55px;height:50px;bottom:1%;left:40px;z-index:4;right:auto;${isRight ? "right:calc(100% - 380px);z-index:3;" : "right:calc(100% - 1260px);z-index:3;"}`;
 
 			btn.onclick = () => self.sortHandCards();
+			btn.style.display = self.shouldShowSortButton(0) ? "block" : "none";
+			setInterval(() => {
+				btn.style.display = self.shouldShowSortButton(0) ? "block" : "none";
+			}, 1000);
 
 			document.body.appendChild(btn);
 		},

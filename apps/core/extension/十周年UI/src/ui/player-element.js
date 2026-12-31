@@ -349,7 +349,8 @@ export function createPlayerElement(position, noclick) {
 	decadeUI.get.extend(campWrap, campWrapExtend);
 	campWrap.appendChild(player.node.name);
 	campWrap.node.avatarName.className = "avatar-name";
-	campWrap.node.avatarDefaultName.innerHTML = get.mode() === "guozhan" ? "主将" : "隐匿";
+	// 双将暗三三：不显示「隐匿」条；国战仍用「主将」占位
+	campWrap.node.avatarDefaultName.innerHTML = get.mode() === "guozhan" ? "主将" : get.mode() === "shuangjiang" ? "" : "隐匿";
 
 	const node = {
 		mask: player.insertBefore(element.create("mask"), player.node.identity),

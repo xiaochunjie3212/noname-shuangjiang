@@ -2,6 +2,7 @@
 
 import { lib, game, ui, get, Get, ai, _status } from "noname";
 import { showYexingsContent, chooseCharacterContent, chooseCharacterOLContent } from "./content.js";
+import { getCharSkills } from "../util/character.js";
 
 // 模式补丁可能直接覆盖原型，提前保存基础翻译以避免递归调用自身。
 const baseTranslation = Get.prototype.translation;
@@ -202,9 +203,9 @@ export class GetGuozhan extends Get {
 			return -1;
 		}
 		if (player) {
-			var skills = lib.character[name][3].slice(0);
+			var skills = getCharSkills(name);
 			for (var i = 0; i < skills.length; i++) {
-				if (lib.skill[skills[i]].limited && player.awakenedSkills.includes(skills[i])) {
+				if (lib.skill[skills[i]]?.limited && player.awakenedSkills.includes(skills[i])) {
 					return skills.length - 1;
 				}
 			}

@@ -100,6 +100,14 @@ export function createBaseLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			};
 		},
 
+		// 是否显示整理按钮（跟随 选项→显示→显示整理手牌按钮）
+		shouldShowSortButton(minCards = 4) {
+			if (lib.config.show_sortcard === false) {
+				return false;
+			}
+			return (game.me?.getCards("hs").length ?? 0) >= minCards;
+		},
+
 		// 手牌排序
 		sortHandCards() {
 			if (!game.me || game.me.hasSkillTag("noSortCard")) return;

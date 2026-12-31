@@ -1,4 +1,6 @@
 import { lib, game, ui, get, ai, _status } from "noname";
+import { refreshIdentityMarks } from "../flow/identity.js";
+import { getCharSkills, getCharGroup } from "../util/character.js";
 
 const guozhanZhenfaEnabled = () => game.players.length >= (_status.mode == "jiubian" ? 3 : 4);
 export class PlayerGuozhan extends lib.element.Player {
@@ -27,26 +29,28 @@ export class PlayerGuozhan extends lib.element.Player {
 	 * @returns { string }
 	 */
 	getGuozhanGroup(num = 0) {
+		const group1 = getCharGroup(this.name1);
+		const group2 = getCharGroup(this.name2);
 		if (this.trueIdentity) {
-			const group = lib.character[this[num == 1 ? "name2" : "name1"]][1];
+			const group = getCharGroup(this[num == 1 ? "name2" : "name1"]);
 			if (num != 2 && lib.selectGroup.includes(group)) {
 				return group;
 			}
-			if (lib.character[this.name1][1] != "ye" || num == 1) {
+			if (group1 != "ye" || num == 1) {
 				return this.trueIdentity;
 			}
 			return "ye";
 		}
 		if (get.is.double(this.name2)) {
-			return lib.character[this.name1].group;
+			return group1;
 		}
 		if (num == 1) {
-			return lib.character[this.name2].group;
+			return group2;
 		}
-		if (num == 2 && lib.selectGroup.includes(lib.character[this.name1][1])) {
-			return lib.character[this.name2].group;
+		if (num == 2 && lib.selectGroup.includes(group1)) {
+			return group2;
 		}
-		return lib.character[this.name1].group;
+		return group1;
 	}
 
 	/**
@@ -204,7 +208,7 @@ export class PlayerGuozhan extends lib.element.Player {
 				return true;
 			}
 			if (this.identity == "unknown") {
-				var identity = lib.character[this.name1][1];
+				var identity = getCharGroup(this.name1);
 				if (this.wontYe()) {
 					return identity != target.identity;
 				}
@@ -248,7 +252,7 @@ export class PlayerGuozhan extends lib.element.Player {
 				return false;
 			}
 			if (this.identity == "unknown") {
-				var identity = lib.character[this.name1][1];
+				var identity = getCharGroup(this.name1);
 				if (this.wontYe()) {
 					return identity == target.identity;
 				}
@@ -327,16 +331,9 @@ export class PlayerGuozhan extends lib.element.Player {
 		}
 	}
 	dieAfter(source) {
-		// 死亡只公开身份，不强行明置武将（终局 showIdentity 再统一亮将）
-		if (this.camp && ["zhu", "zhong", "nei", "fan"].includes(this.identity)) {
-			this.identityShown = true;
-			this.node.identity?.classList.remove("guessing");
-			this.setIdentity?.(this.identity);
-			if (this.node?.identity) {
-				this.node.identity.dataset.color = this.identity;
-			}
-			game.log(this, "的身份是", `#b${get.translation(this.identity)}`);
-		}
+		// 死亡不自动全场公开身份：未见过则仍显示「猜」；已公开/已得知则保持可见
+		// 终局由 showIdentity 统一亮身份与亮将
+		refreshIdentityMarks();
 		// @ts-expect-error 类型就是这么写的
 		game.tryResult();
 	}
@@ -405,7 +402,7 @@ export class PlayerGuozhan extends lib.element.Player {
 		const unseen0 = this.isUnseen(0);
 		const name1 = this.name1 || this.name;
 		if (lib.character[name1] && (!showonly || unseen0)) {
-			const skills = game.expandSkills((lib.character[name1][3] || []).slice(0));
+			const skills = game.expandSkills(getCharSkills(name1));
 			if (skills.includes(skill)) {
 				if (!noshow && unseen0) {
 					this.showCharacter(0);
@@ -416,7 +413,7 @@ export class PlayerGuozhan extends lib.element.Player {
 		const unseen1 = this.isUnseen(1);
 		const name2 = this.name2;
 		if (name2 && lib.character[name2] && (!showonly || unseen1)) {
-			const skills = game.expandSkills((lib.character[name2][3] || []).slice(0));
+			const skills = game.expandSkills(getCharSkills(name2));
 			if (skills.includes(skill)) {
 				if (!noshow && unseen1) {
 					this.showCharacter(1);
@@ -434,7 +431,7 @@ export class PlayerGuozhan extends lib.element.Player {
 	 * @param { false } [disable] 是否失效该技能，若为`false`则失效
 	 */
 	checkViceSkill(skill, disable) {
-		if (game.expandSkills(lib.character[this.name2][3].slice(0)).includes(skill) || this.hasSkillTag("alwaysViceSkill")) {
+		if (game.expandSkills(getCharSkills(this.name2)).includes(skill) || this.hasSkillTag("alwaysViceSkill")) {
 			return true;
 		} else {
 			if (disable !== false) {
@@ -450,7 +447,7 @@ export class PlayerGuozhan extends lib.element.Player {
 	 * @param { false } [disable] 是否失效该技能，若为`false`则失效
 	 */
 	checkMainSkill(skill, disable) {
-		if (game.expandSkills(lib.character[this.name1][3].slice(0)).includes(skill) || this.hasSkillTag("alwaysMainSkill")) {
+		if (game.expandSkills(getCharSkills(this.name1)).includes(skill) || this.hasSkillTag("alwaysMainSkill")) {
 			return true;
 		} else {
 			if (disable !== false) {
@@ -630,9 +627,9 @@ export class PlayerGuozhan extends lib.element.Player {
 		const isShuangjiangRole = this.camp && ["zhu", "zhong", "nei", "fan"].includes(this.identity);
 		if (isShuangjiangRole) {
 			this.group = this.getGuozhanGroup(num);
-		} else if (this.identity == "unknown" || ((num == 0 || num == 2) && lib.character[this.name1][1] == "ye")) {
+		} else if (this.identity == "unknown" || ((num == 0 || num == 2) && getCharGroup(this.name1) == "ye")) {
 			this.group = this.getGuozhanGroup(num);
-			if ((num == 0 || num == 2) && lib.character[this.name1][1] == "ye") {
+			if ((num == 0 || num == 2) && getCharGroup(this.name1) == "ye") {
 				this.identity = "ye";
 				if (!this._ye) {
 					this._ye = true;
@@ -665,43 +662,64 @@ export class PlayerGuozhan extends lib.element.Player {
 			game.addVideo("setIdentity", this, this.identity);
 		}
 		var skills;
+		const sexOf = name => {
+			const info = lib.character[name];
+			return info?.sex || info?.[0] || "unknown";
+		};
+		const syncRevealedNames = player => {
+			// decadeUI 的 avatar-name 就是 node.name；开局 hide 后明置必须 show 回来
+			if (!player.isUnseen(0) && player.name1 && player.node?.name) {
+				player.node.name.innerHTML = get.slimNameHorizontal?.(player.name1) || get.slimName(player.name1);
+				player.node.name.show?.();
+			}
+			if (!player.isUnseen(1) && player.name2 && player.node?.name2) {
+				player.node.name2.innerHTML = get.slimNameHorizontal?.(player.name2) || get.slimName(player.name2);
+				player.node.name2.show?.();
+			}
+			if (player.node?.campWrap && player.group && player.group !== "unknown") {
+				player.node.campWrap.dataset.camp = player.group;
+			}
+		};
 		switch (num) {
 			case 0:
 				if (log !== false) {
 					game.log(this, "展示了主将", "#b" + this.name1);
 				}
 				this.name = this.name1;
-				skills = lib.character[this.name][3];
-				this.sex = lib.character[this.name][0];
+				skills = getCharSkills(this.name);
+				this.sex = sexOf(this.name);
 				this.classList.remove("unseen");
+				syncRevealedNames(this);
 				break;
 			case 1:
 				if (log !== false) {
 					game.log(this, "展示了副将", "#b" + this.name2);
 				}
-				skills = lib.character[this.name2][3];
+				skills = getCharSkills(this.name2);
 				if (this.sex == "unknown") {
-					this.sex = lib.character[this.name2][0];
+					this.sex = sexOf(this.name2);
 				}
 				if (this.name.indexOf("unknown") == 0) {
 					this.name = this.name2;
 				}
 				this.classList.remove("unseen2");
+				syncRevealedNames(this);
 				break;
 			case 2:
 				if (log !== false) {
 					game.log(this, "展示了主将", "#b" + this.name1, "、副将", "#b" + this.name2);
 				}
 				this.name = this.name1;
-				skills = lib.character[this.name][3].concat(lib.character[this.name2][3]);
-				this.sex = lib.character[this.name][0];
+				skills = getCharSkills(this.name).concat(getCharSkills(this.name2));
+				this.sex = sexOf(this.name);
 				this.classList.remove("unseen");
 				this.classList.remove("unseen2");
+				syncRevealedNames(this);
 				break;
 		}
 		game.broadcast(
 			// @ts-expect-error 类型就是这么写的
-			function (player, name, sex, num, identity, group, keepRoleIdentity) {
+			function (player, name, sex, num, identity, group, keepRoleIdentity, name1, name2) {
 				if (!keepRoleIdentity) {
 					player.identityShown = true;
 				}
@@ -722,6 +740,18 @@ export class PlayerGuozhan extends lib.element.Player {
 						player.classList.remove("unseen");
 						player.classList.remove("unseen2");
 						break;
+				}
+				// 明置后恢复武将名（开局被 hide）
+				if ((num === 0 || num === 2) && player.node?.name && name1) {
+					player.node.name.innerHTML = get.slimNameHorizontal?.(name1) || get.slimName(name1);
+					player.node.name.show?.();
+				}
+				if ((num === 1 || num === 2) && player.node?.name2 && name2) {
+					player.node.name2.innerHTML = get.slimNameHorizontal?.(name2) || get.slimName(name2);
+					player.node.name2.show?.();
+				}
+				if (player.node?.campWrap && group && group !== "unknown") {
+					player.node.campWrap.dataset.camp = group;
 				}
 				player.ai.shown = 1;
 				if (!keepRoleIdentity) {
@@ -747,9 +777,11 @@ export class PlayerGuozhan extends lib.element.Player {
 			num,
 			this.identity,
 			this.group,
-			isShuangjiangRole
+			isShuangjiangRole,
+			this.name1,
+			this.name2
 		);
-		// 双将暗三三：明置武将 ≠ 公开身份（身份仅死亡/1血等时机揭示）
+		// 双将暗三三：明置武将 ≠ 公开身份（身份靠知情/终局等揭示）
 		if (!isShuangjiangRole) {
 			this.identityShown = true;
 		}
@@ -821,7 +853,7 @@ export class PlayerGuozhan extends lib.element.Player {
 			if (this.trueIdentity) {
 				group = this.trueIdentity;
 			} else {
-				group = lib.character[this.name1][1];
+				group = getCharGroup(this.name1);
 			}
 		}
 		// @ts-expect-error 类型就是这么写的
@@ -876,7 +908,7 @@ export class PlayerGuozhan extends lib.element.Player {
 		if (name2.indexOf("gz_shibing") == 0) {
 			return false;
 		}
-		if (choosing && lib.character[name1][1] != "ye" && lib.character[name2][1] != "ye" && lib.character[name1][1] != lib.character[name2][1]) {
+		if (choosing && getCharGroup(name1) != "ye" && getCharGroup(name2) != "ye" && getCharGroup(name1) != getCharGroup(name2)) {
 			return false;
 		}
 		if (name1.indexOf("gz_") == 0) {

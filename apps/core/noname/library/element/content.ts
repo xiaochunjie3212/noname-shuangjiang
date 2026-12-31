@@ -4089,7 +4089,12 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 			if (hidden.includes(event.skill)) {
 				if (!info.silent && player.hasSkillTag("nomingzhi", false, null, true)) {
 					return;
-				} else if ((!info.direct && typeof info.cost !== "function") || (get.is.locked(event.skill, player) && typeof info.cost == "function")) {
+				} else if (
+					(!info.direct && typeof info.cost !== "function") ||
+					(get.is.locked(event.skill, player) && typeof info.cost == "function") ||
+					// 暗三三：暗将触发技（含带 cost 的，如趫猛）一律先问是否明置
+					(get.mode() === "shuangjiang" && !info.direct && !info.silent)
+				) {
 					await event.trigger("triggerHidden");
 				} else {
 					event.skillHidden = true;

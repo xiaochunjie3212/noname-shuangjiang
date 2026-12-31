@@ -4,7 +4,7 @@
  */
 import { lib, game, ui, get, ai, _status } from "noname";
 import { createBaseSkillPlugin } from "./base.js";
-import { getAvailableSkills, isGSkillCacheSame, shouldSkipEquipSkill } from "./gskillMixin.js";
+import { getAvailableSkills, isGSkillCacheSame, shouldSkipEquipSkill, shouldHideUnseenSkill, layoutDualGeneralSkills } from "./gskillMixin.js";
 import { skillButtonTooltip } from "../../../src/ui/skillButtonTooltip.js";
 
 const ASSETS_PATH = "extension/十周年UI/ui/assets/skill/shousha";
@@ -139,13 +139,16 @@ export function createShoushaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 				let gSkills = ui.skills2?.skills?.length ? ui.skills2.skills : null;
 
 				skills = skills.filter(skill => {
+					if (shouldHideUnseenSkill(player, skill)) {
+						return false;
+					}
 					const info = get.info(skill);
 					return !info?.nopop || info.enable || skill.startsWith("olhedao_tianshu_");
 				});
 
 				const iSkills = player.invisibleSkills.slice(0);
 				game.expandSkills(iSkills);
-				skills.addArray(iSkills.filter(s => get.info(s)?.enable));
+				skills.addArray(iSkills.filter(s => get.info(s)?.enable && !shouldHideUnseenSkill(player, s)));
 
 				if (gSkills) {
 					const globalSkills = new Set();
@@ -156,7 +159,7 @@ export function createShoushaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 							globals.forEach(g => globalSkills.add(g));
 						}
 					});
-					gSkills = gSkills.filter(s => !globalSkills.has(s));
+					gSkills = gSkills.filter(s => !globalSkills.has(s) && !shouldHideUnseenSkill(player, s));
 				}
 
 				if (player === game.me) {
@@ -473,10 +476,12 @@ export function createShoushaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 					item.classList.toggle("select", _status.event.skill === skillId);
 				});
 
+				layoutDualGeneralSkills(this);
+				const dual = this.classList.contains("dual-general-skills");
 				const count = this.node.enable.childNodes.length;
-				const width = count > 2 ? "200px" : count > 0 ? "114px" : "0px";
+				const width = dual ? "100%" : count > 2 ? "200px" : count > 0 ? "114px" : "0px";
 				this.node.enable.style.width = width;
-				this.node.enable.style.setProperty("transform", `translateX(-${count > 2 ? 20 : 0}px)`, "important");
+				this.node.enable.style.setProperty("transform", dual ? "none" : `translateX(-${count > 2 ? 20 : 0}px)`, "important");
 
 				const num = this.node.enable.childNodes.length;
 				const num2 = this.node.trigger.childNodes.length;
@@ -545,7 +550,7 @@ export function createShoushaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 			});
 
 			Object.entries(xiandingji).forEach(([skill, used]) => {
-				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
+				if (shouldHideUnseenSkill(player, skill)) return;
 
 				const info = lib.skill[skill];
 				let item = node.querySelector(`[data-id="${skill}"]`);
@@ -581,7 +586,7 @@ export function createShoushaSkillPlugin(lib, game, ui, get, ai, _status, app) {
 			});
 
 			Object.keys(juexingji).forEach(skill => {
-				if (player.hiddenSkills.includes(skill) && player !== game.me) return;
+				if (shouldHideUnseenSkill(player, skill)) return;
 				if (node.querySelector(`[data-id="${skill}"]`)) return;
 
 				const info = lib.skill[skill];

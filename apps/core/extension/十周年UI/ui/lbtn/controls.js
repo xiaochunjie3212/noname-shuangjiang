@@ -118,6 +118,18 @@ export function showCardPileStatistics() {
 }
 
 /**
+ * 是否显示「整理」按钮（跟随本体 show_sortcard 配置）
+ * @param {number} [minCards=4]
+ * @returns {boolean}
+ */
+export function shouldShowSortButton(minCards = 4) {
+	if (lib.config.show_sortcard === false) {
+		return false;
+	}
+	return (game.me?.getCards("hs").length ?? 0) >= minCards;
+}
+
+/**
  * 手牌排序
  * @returns {void}
  */

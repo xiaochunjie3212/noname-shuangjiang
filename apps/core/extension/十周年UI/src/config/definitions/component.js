@@ -57,8 +57,8 @@ export const jindutiaoST = {
  */
 export const jindutiaoSet = {
 	name: "进度条高度",
-	init: "22",
-	intro: "输入0~100的数值，设置玩家进度条的高度百分比（默认值为22）",
+	init: "32",
+	intro: "输入0~100的数值，设置玩家进度条的高度百分比（默认 32，避免被选项按钮盖住）",
 	input: true,
 	onblur: onJindutiaoSetBlur,
 	update: onJindutiaoSetUpdate,

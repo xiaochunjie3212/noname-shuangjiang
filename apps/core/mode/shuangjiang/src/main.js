@@ -4,6 +4,7 @@ import { assignIdentities, refreshIdentityMarks } from "./flow/identity.js";
 import { applyDualHp } from "./flow/hp.js";
 import { ensureUnseenState } from "./flow/unseen.js";
 import { rollForFirst, offerLastSeatBonus } from "./flow/opening.js";
+import { setupLiangjiangButton } from "./ui/liangjiang.js";
 
 /**
  * @type {ContentFuncByAll}
@@ -193,6 +194,9 @@ export const start = async (event, trigger, player) => {
 
 	// 暗将：双将背面 + 未明置技能进 hiddenSkills
 	ensureUnseenState();
+
+	// 顶部「亮将」按钮：随时明置，不限出牌阶段
+	setupLiangjiangButton();
 
 	// 后面暂时不加注释了，等重构吧
 	if (ui.coin) {

@@ -76,14 +76,12 @@
 | 甄姬 | 魏 | [`sja_zhenji`](../apps/core/image/character/sja_zhenji.png) | 洛神、傾國 | `sja_luoshen`、`sja_qingguo` |
 | 法正 | 蜀 | [`sja_fazheng`](../apps/core/image/character/sja_fazheng.png) | 恩怨、眩惑 | `sja_enyuan`、`sja_xuanhuo` |
 | 关羽 | 蜀 | [`sja_guanyu`](../apps/core/image/character/sja_guanyu.png) | 武圣、单骑 | `sja_wusheng`、`sja_danji` |
-| 关兴张苞 | 蜀 | [`sja_guanzhang`](../apps/core/image/character/sja_guanzhang.png) | 父魂 | `sja_fuhun` |
 | 黄月英 | 蜀 | [`sja_huangyueying`](../apps/core/image/character/sja_huangyueying.png) | 集智、奇才 | `sja_jizhi`、`sja_qicai` |
 | 黄忠 | 蜀 | [`sja_huangzhong`](../apps/core/image/character/sja_huangzhong.png) | 烈弓 | `sja_liegong` |
 | 姜维 | 魏→蜀 | [`sja_jiangwei`](../apps/core/image/character/sja_jiangwei.png) | 困奋、逢亮（觉醒后挑衅） | `sja_kunfen`、`sja_fengliang`、`sja_tiaoxin` |
 | 简雍 | 蜀 | [`sja_jianyong`](../apps/core/image/character/sja_jianyong.png) | 巧说、纵玄 | `sja_qiaoshui`、`sja_zongxuan` |
 | 刘备 | 蜀 | [`sja_liubei`](../apps/core/image/character/sja_liubei.png) | 仁德 | `sja_rende` |
 | 刘禅 | 蜀 | [`sja_liushan`](../apps/core/image/character/sja_liushan.png) | 享乐、放权、若愚 | `sja_xiangle`、`sja_fangquan`、`sja_ruoyu` |
-| 李严 | 蜀 | [`sja_liyan`](../apps/core/image/character/sja_liyan.png) | 督粮、腹鳞 | `sja_duliang`、`sja_fulin` |
 | 马超 | 蜀 | [`sja_machao`](../apps/core/image/character/sja_machao.png) | 马术、铁骑 | `sja_mashu`、`sja_tieji` |
 | 马谡 | 蜀 | [`sja_masu`](../apps/core/image/character/sja_masu.png) | 散谣、制蛮 | `sja_sanyao`、`sja_zhiman` |
 | 孟获 | 蜀 | [`sja_menghuo`](../apps/core/image/character/sja_menghuo.png) | 祸首、再起 | `sja_huoshou`、`sja_zaiqi` |

@@ -59,38 +59,61 @@ function dealFromPool(pool, n) {
  * @param {Player} player
  */
 function setupUnseen(player) {
-	player.classList.add("unseen");
-	player.classList.add("unseen2");
+	try {
+		player.classList.add("unseen");
+		player.classList.add("unseen2");
 
-	const info1 = lib.character[player.name1] || get.character(player.name1);
-	const info2 = lib.character[player.name2] || get.character(player.name2);
-	if (!info1 || !info2) {
-		console.warn("[shuangjiang] draft: missing character", player.name1, player.name2);
-		return;
-	}
-
-	const skills1 = info1.skills || info1[3] || [];
-	const skills2 = info2.skills || info2[3] || [];
-	player.hiddenSkills = skills1.slice(0);
-	for (const sk of skills2) {
-		player.hiddenSkills.add(sk);
-	}
-	for (let j = 0; j < player.hiddenSkills.length; j++) {
-		if (!lib.skill[player.hiddenSkills[j]]) {
-			player.hiddenSkills.splice(j--, 1);
+		const info1 = lib.character[player.name1] || get.character(player.name1);
+		const info2 = lib.character[player.name2] || get.character(player.name2);
+		if (!info1 || !info2) {
+			console.warn("[shuangjiang] draft: missing character", player.name1, player.name2);
+			return;
 		}
-	}
 
-	player.group = "unknown";
-	player.sex = "unknown";
-	player.name1 = player.name1 || player.name;
-	player.name = "unknown";
-	player.identity = "unknown";
-	player.node.name?.show();
-	player.node.name2?.show();
+		const skills1 = info1.skills || info1[3] || [];
+		const skills2 = info2.skills || info2[3] || [];
+		player.hiddenSkills = skills1.slice(0);
+		for (const sk of skills2) {
+			player.hiddenSkills.add(sk);
+		}
+		for (let j = 0; j < player.hiddenSkills.length; j++) {
+			if (!lib.skill[player.hiddenSkills[j]]) {
+				player.hiddenSkills.splice(j--, 1);
+			}
+		}
 
-	for (const sk of player.hiddenSkills) {
-		player.addSkillTrigger?.(sk, true);
+		// 先清公开名再改势力，避免 camp 仍按原武将势力着色
+		player.name1 = player.name1 || player.name;
+		player.name = "unknown";
+		player.sex = "unknown";
+		player.identity = "unknown";
+		player.group = "unknown";
+		if (player.node?.campWrap) {
+			player.node.campWrap.dataset.camp = "unknown";
+			const campName = player.node.campWrap.node?.campName;
+			if (campName) {
+				campName.innerHTML = "";
+				campName.style.backgroundImage = "";
+			}
+		}
+		// 他人暗将：停掉动皮；武将名交给 CSS（.unseen）隐藏，明置时再 show，避免一直 .hidden
+		if (player !== game.me) {
+			player.stopDynamic?.();
+			player.classList.remove("d-skin", "d-skin2");
+		}
+		// 名字节点保持可显示；暗将靠 layout.css 的 visibility 藏，亮将后无需再解 hide
+		player.node.name?.show?.();
+		player.node.name2?.show?.();
+
+		for (const sk of player.hiddenSkills) {
+			try {
+				player.addSkillTrigger?.(sk, true);
+			} catch (err) {
+				console.warn("[shuangjiang] draft: addSkillTrigger failed", player.name1, sk, err);
+			}
+		}
+	} catch (err) {
+		console.warn("[shuangjiang] draft: setupUnseen failed", player?.name1, player?.name2, err);
 	}
 }
 
@@ -165,18 +188,28 @@ async function chooseFinalWithSources(player, mine, fromPrev, fromNext) {
 
 function finishDraft() {
 	Reflect.set(_status, "_startPlayerNames", {
-		name: game.me.name,
+		name: game.me.name1 || game.me.name,
 		name1: game.me.name1,
 		name2: game.me.name2,
 	});
 	for (const player of game.players) {
-		_status.characterlist?.remove?.(player.name1);
-		_status.characterlist?.remove?.(player.name2);
-		setupUnseen(player);
+		try {
+			_status.characterlist?.remove?.(player.name1);
+			_status.characterlist?.remove?.(player.name2);
+			setupUnseen(player);
+		} catch (err) {
+			console.warn("[shuangjiang] draft: finish player failed", player?.name1, err);
+		}
 	}
 	console.log(
 		"[shuangjiang] draft done:",
-		game.players.map(p => ({ id: p.playerid, name1: p.name1, name2: p.name2 }))
+		game.players.map(p => ({
+			id: p.playerid,
+			name1: p.name1,
+			name2: p.name2,
+			unseen: p.classList?.contains("unseen"),
+			group: p.group,
+		}))
 	);
 }
 

@@ -519,15 +519,6 @@ export default {
 		img: "image/character/sja_fazheng.jpg",
 		dieAudios: ["fazheng.mp3"],
 	}),
-	sja_guanzhang: new Character({
-		sex: "male",
-		group: "shu",
-		hp: 4,
-		maxHp: 4,
-		skills: ["sja_fuhun"],
-		img: "image/character/sja_guanzhang.jpg",
-		dieAudios: ["guanzhang.mp3"],
-	}),
 	sja_jianyong: new Character({
 		sex: "male",
 		group: "shu",
@@ -545,15 +536,6 @@ export default {
 		skills: ["sja_zhongyong"],
 		img: "image/character/sja_zhoucang.jpg",
 		dieAudios: ["zhoucang.mp3"],
-	}),
-	sja_liyan: new Character({
-		sex: "male",
-		group: "shu",
-		hp: 3,
-		maxHp: 3,
-		skills: ["sja_duliang", "sja_fulin"],
-		img: "image/character/sja_liyan.jpg",
-		dieAudios: ["liyan.mp3"],
 	}),
 	sja_yuejin: new Character({
 		sex: "male",

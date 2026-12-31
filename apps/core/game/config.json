@@ -129,6 +129,8 @@
 	"extensions": ["十周年UI"],
 	"extension_十周年UI_enable": true,
 	"extension_十周年UI_newDecadeStyle": "on",
+	"extension_十周年UI_rightLayout": "on",
+	"extension_十周年UI_jindutiaoSet": "32",
 	"extension_十周年UI_cardPrettify": "decade",
 	"extension_十周年UI_cardGhostEffect": false,
 	"extension_十周年UI_meanPrettify": true,

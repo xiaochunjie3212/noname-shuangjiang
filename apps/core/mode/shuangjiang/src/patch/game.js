@@ -206,6 +206,11 @@ export class GameGuozhan extends Game {
 		if (player.identityShown) {
 			return;
 		}
+		// 已得知真实身份则不可再猜改
+		const knownId = game.me?.storage?.sjaKnown?.[player.playerid];
+		if (knownId && ["zhu", "zhong", "nei", "fan"].includes(knownId)) {
+			return;
+		}
 		return {
 			zhu: "主",
 			zhong: "忠",

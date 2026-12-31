@@ -74,7 +74,7 @@ export function playerChangeZhuanhuanji(skill) {
 
 	if (!get.is.zhuanhuanji(skill, this)) return;
 
-	if (this.hiddenSkills.includes(skill) && this !== game.me) return;
+	if (this.hiddenSkills.includes(skill)) return;
 
 	const mark = this.node.xSkillMarks?.querySelector(`[data-id="${skill}"]`);
 	if (!mark) return;
@@ -234,7 +234,7 @@ export function player$SetSkillState(skill, state) {
  * @private
  */
 function handleFailState(player, skill) {
-	if (player.hiddenSkills.includes(skill) && player !== game.me) {
+	if (player.hiddenSkills.includes(skill)) {
 		return;
 	}
 

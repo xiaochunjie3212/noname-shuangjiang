@@ -17,7 +17,7 @@ export default {
 	_guozhan_marks_backup: "标记",
 	_lianheng: "合纵",
 	_mingzhisuodingji: "亮将",
-	_mingzhisuodingji_info: "出牌阶段，你可以明置一张武将牌。发动技能时会明置拥有该技能的武将牌。",
+	_mingzhisuodingji_info: "（双将暗三三请用顶部「亮将」按钮，可随时明置）出牌阶段，你可以明置一张武将牌。发动技能时会明置拥有该技能的武将牌。",
 	_yinyang_mark_add: "阴阳鱼",
 	_zhulianbihe_mark_tao: "珠联",
 	guo_tag: "国",

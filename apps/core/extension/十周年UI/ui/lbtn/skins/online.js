@@ -469,10 +469,15 @@ export function createOnlineLbtnPlugin(lib, game, ui, get, ai, _status, app) {
 			talkBtn.setBackgroundImage(`${assetPath}OL_line/uibutton/gameview_tool_btn_chat.png`);
 			talkBtn.onclick = () => self.showTalkPanel();
 
-			// 排序按钮
+			// 排序按钮（受 show_sortcard 配置约束）
 			const sortBtn = ui.create.div(".anniubutton", ui.anniubuttons);
 			sortBtn.setBackgroundImage(`${assetPath}OL_line/uibutton/gameview_tool_btn_sort.png`);
 			sortBtn.onclick = () => self.sortHandCards();
+			const syncSortBtn = () => {
+				sortBtn.style.display = self.shouldShowSortButton(0) ? "" : "none";
+			};
+			syncSortBtn();
+			setInterval(syncSortBtn, 1000);
 			ui.anniubuttons.style.display = "flex";
 			ui.anniubuttons.style.flexDirection = "column";
 			ui.anniubuttons.style.justifyContent = "flex-end";

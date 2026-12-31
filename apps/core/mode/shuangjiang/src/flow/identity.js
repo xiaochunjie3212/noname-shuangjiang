@@ -83,7 +83,8 @@ export function refreshIdentityMarks() {
 	ui.arena?.classList.add("sja");
 
 	const known = game.me?.storage?.sjaKnown || {};
-	for (const p of game.players) {
+	const list = (game.players || []).concat(game.dead || []);
+	for (const p of list) {
 		if (!p?.node?.identity) {
 			continue;
 		}
@@ -95,7 +96,7 @@ export function refreshIdentityMarks() {
 			p.node.identity.classList.remove("guessing");
 			p.node.identity.dataset.color = p.identity;
 		} else if (knownId && ROLE_IDS.includes(knownId)) {
-			// 仅本地：你已知情的人显示真实身份，不全场公开
+			// 仅本地：你已知情的人显示真实身份，不全场公开（含阵亡）
 			p.node.identity.firstChild.innerHTML = get.translation(knownId);
 			p.node.identity.dataset.color = knownId;
 			p.node.identity.classList.remove("guessing");
@@ -275,6 +276,11 @@ export function getRoleIdentityList(player) {
 		return;
 	}
 	if (player.identityShown) {
+		return;
+	}
+	// 已通过技能等得知真实身份：不可再改猜标记
+	const knownId = game.me?.storage?.sjaKnown?.[player.playerid];
+	if (knownId && ROLE_IDS.includes(knownId)) {
 		return;
 	}
 	return {

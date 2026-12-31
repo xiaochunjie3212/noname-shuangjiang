@@ -10,9 +10,6 @@ export function ensureUnseenState() {
 			continue;
 		}
 
-		if (!player.classList.contains("unseen") && player.isUnseen?.(0) !== false) {
-			// isUnseen 基于 class；若已明置则不重加
-		}
 		if (!player._sjaUnseenEnsured) {
 			if (!player.classList.contains("unseen") && !player.classList.contains("unseen2")) {
 				// 选将流程应已加；若丢失则补回（仅尚未明置过）
@@ -22,6 +19,20 @@ export function ensureUnseenState() {
 				}
 			}
 			player._sjaUnseenEnsured = true;
+		}
+
+		// 未明置时强制保持 unknown 势力外观（身份是主忠内反，与势力无关）
+		if (!player._mingzhied && (player.isUnseen?.(0) || player.isUnseen?.(1))) {
+			if (player.group !== "unknown") {
+				player.group = "unknown";
+			}
+			if (player.node?.campWrap) {
+				player.node.campWrap.dataset.camp = "unknown";
+			}
+			if (player !== game.me) {
+				player.stopDynamic?.();
+				player.classList.remove("d-skin", "d-skin2");
+			}
 		}
 
 		const info1 = get.character(player.name1) || lib.character[player.name1];

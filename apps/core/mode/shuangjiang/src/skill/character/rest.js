@@ -74,13 +74,13 @@ export default {
 			if (player.hasSkillTag("nomingzhi", false, null, true)) {
 				return false;
 			}
-			// 双将暗三三：任意暗将都可主动明置；国战仍仅锁定技
+			// 双将暗三三：改用顶部「亮将」按钮随时明置，不再走技能栏
 			if (get.mode() === "shuangjiang") {
-				return player.isUnseen(0) || player.isUnseen(1);
+				return false;
 			}
 			let bool = false;
-			const skillm = lib.character[player.name1][3];
-			const skillv = lib.character[player.name2][3];
+			const skillm = lib.character[player.name1]?.skills || lib.character[player.name1]?.[3] || [];
+			const skillv = lib.character[player.name2]?.skills || lib.character[player.name2]?.[3] || [];
 			if (player.isUnseen(0)) {
 				for (const skillName of skillm) {
 					if (get.is.locked(skillName)) {
@@ -108,8 +108,8 @@ export default {
 					choice.push("明置副将");
 				}
 			} else {
-				const skillm = lib.character[player.name1][3];
-				const skillv = lib.character[player.name2][3];
+				const skillm = lib.character[player.name1]?.skills || lib.character[player.name1]?.[3] || [];
+				const skillv = lib.character[player.name2]?.skills || lib.character[player.name2]?.[3] || [];
 				if (player.isUnseen(0)) {
 					for (const skillName of skillm) {
 						if (get.is.locked(skillName) && !choice.includes("明置主将")) {
@@ -884,7 +884,7 @@ export default {
 			}
 			let control;
 			if (player.isUnseen()) {
-				const group = lib.character[player.name1][1];
+				const group = lib.character[player.name1]?.group || lib.character[player.name1]?.[1];
 				const result = await player
 					.chooseControl({
 						controls: ["bumingzhi", `明置${get.translation(player.name1)}`, `明置${get.translation(player.name2)}`, "tongshimingzhi"],
@@ -895,7 +895,7 @@ export default {
 							if (player.hasSkillTag("mingzhi_no")) {
 								return 0;
 							}
-							const popu = get.population(lib.character[player.name1][1]);
+							const popu = get.population(lib.character[player.name1]?.group || lib.character[player.name1]?.[1]);
 							if (popu >= 2 || (popu === 1 && game.players.length <= 4)) {
 								return Math.random() < 0.5 ? 3 : Math.random() < 0.5 ? 2 : 1;
 							}
@@ -907,7 +907,7 @@ export default {
 							}
 							let nming = 0;
 							for (const item of game.players) {
-								if (item !== player && item.identity !== "unknown") {
+								if (item !== player && item.group !== "unknown") {
 									nming++;
 								}
 							}
@@ -964,10 +964,13 @@ export default {
 				event.finish();
 			} else {
 				event.skillHidden = true;
-				const bool1 = game.expandSkills(lib.character[player.name1][3]).includes(skill);
-				const bool2 = game.expandSkills(lib.character[player.name2][3]).includes(skill);
+				const skills1 = (lib.character[player.name1]?.skills || lib.character[player.name1]?.[3] || []).slice();
+				const skills2 = (lib.character[player.name2]?.skills || lib.character[player.name2]?.[3] || []).slice();
+				const bool1 = game.expandSkills(skills1).includes(skill);
+				const bool2 = game.expandSkills(skills2).includes(skill);
 				const info = get.info(skill);
-				const isLockedCost = get.is.locked(skill, player) && typeof info?.cost === "function";
+				// 有 cost 的技能明置后仍要走 cost（选牌/弃牌等），不能直接 revealed 跳过
+				const skipRevealFlag = typeof info?.cost === "function";
 				const choice = (() => {
 					const yes = !info?.check || info?.check?.(trigger._trigger, player, trigger.triggername, trigger.indexedData);
 					if (!yes) {
@@ -979,7 +982,8 @@ export default {
 					if (player.hasSkillTag("mingzhi_yes")) {
 						return true;
 					}
-					if (player.identity !== "unknown") {
+					// 双将暗三三：identity 是主忠内反，不能当成「已亮势力」而强行明置
+					if (get.mode() !== "shuangjiang" && player.identity !== "unknown") {
 						return true;
 					}
 					if (Math.random() < 0.5) {
@@ -991,8 +995,8 @@ export default {
 					if (info?.ai?.maixie) {
 						return true;
 					}
-					const group = lib.character[player.name1][1];
-					const popu = get.population(lib.character[player.name1][1]);
+					const group = lib.character[player.name1]?.group || lib.character[player.name1]?.[1];
+					const popu = get.population(group);
 					if (popu >= 2 || (popu === 1 && game.players.length <= 4)) {
 						return true;
 					}
@@ -1001,7 +1005,7 @@ export default {
 					}
 					let nming = 0;
 					for (const item of game.players) {
-						if (item !== player && item.identity !== "unknown") {
+						if (item !== player && item.identity !== "unknown" && item.group !== "unknown") {
 							nming++;
 						}
 					}
@@ -1029,7 +1033,7 @@ export default {
 					if (result?.links?.length) {
 						const index = event.name1 === result.links[0] ? 0 : 1;
 						await player.showCharacter(index);
-						if (!isLockedCost) {
+						if (!skipRevealFlag) {
 							trigger.revealed = true;
 						}
 					} else {
@@ -1045,7 +1049,7 @@ export default {
 					if (result?.bool) {
 						const index = bool1 ? 0 : 1;
 						await player.showCharacter(index);
-						if (!isLockedCost) {
+						if (!skipRevealFlag) {
 							trigger.revealed = true;
 						}
 					} else {
@@ -1073,7 +1077,7 @@ export default {
 			return true;
 		},
 		async content(event, trigger, player) {
-			const checkChange = name => lib.selectGroup.includes(lib.character[name][1]);
+			const checkChange = name => lib.selectGroup.includes(lib.character[name]?.group || lib.character[name]?.[1]);
 			if (trigger.toShow?.every(name => !checkChange(name))) {
 				return;
 			}
