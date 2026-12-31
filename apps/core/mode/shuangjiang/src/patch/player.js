@@ -382,38 +382,49 @@ export class PlayerGuozhan extends lib.element.Player {
 	}
 
 	/**
-	 * 暗将未明置时禁止用 checkShow 把立绘弹出来（被指定触发暗将技时会泄露武将）
-	 * 主动明置 / _mingzhi2 同意后再正常返回 main/vice
+	 * 与国战一致：发动某技能时明置「拥有该技能」的那张武将牌。
+	 * 触发技走 _mingzhi2 确认后才会 logSkill→checkShow；主动技发动时在此亮对应将。
 	 */
 	checkShow(skill, showonly) {
 		const info = get.info(skill);
+		let noshow = false;
 		if (info?.sourceSkill) {
 			skill = info.sourceSkill;
 		}
 		if (lib.skill.global.includes(skill)) {
 			return false;
 		}
+		// 技能已在明置技能列表中则不再重复亮将；仅暗置技能需要亮对应将
+		if (game.expandSkills(this.getSkills()).includes(skill)) {
+			if (showonly) {
+				return false;
+			}
+			noshow = true;
+		}
 
-		let which = false;
+		const unseen0 = this.isUnseen(0);
 		const name1 = this.name1 || this.name;
-		if (lib.character[name1] && game.expandSkills(lib.character[name1][3].slice(0)).includes(skill)) {
-			which = "main";
-		} else if (this.name2 && lib.character[this.name2] && game.expandSkills(lib.character[this.name2][3].slice(0)).includes(skill)) {
-			which = "vice";
+		if (lib.character[name1] && (!showonly || unseen0)) {
+			const skills = game.expandSkills((lib.character[name1][3] || []).slice(0));
+			if (skills.includes(skill)) {
+				if (!noshow && unseen0) {
+					this.showCharacter(0);
+				}
+				return "main";
+			}
 		}
-		if (!which) {
-			return false;
+		const unseen1 = this.isUnseen(1);
+		const name2 = this.name2;
+		if (name2 && lib.character[name2] && (!showonly || unseen1)) {
+			const skills = game.expandSkills((lib.character[name2][3] || []).slice(0));
+			if (skills.includes(skill)) {
+				if (!noshow && unseen1) {
+					this.showCharacter(1);
+				}
+				return "vice";
+			}
 		}
-
-		const unseen = which === "main" ? this.isUnseen(0) : this.isUnseen(1);
-		if (unseen) {
-			// 仍暗置：不 showCharacter，也不返回 main/vice（避免技能动画弹出立绘）
-			return false;
-		}
-		if (showonly) {
-			return false;
-		}
-		return which;
+		return false;
 	}
 
 	/**

@@ -385,7 +385,8 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 		}
 		await next;
 		//变更角色的所属势力。如果新将是双势力，重选一下势力。 国战不因换将而重选势力
-		if (event.changeGroup !== false && get.mode() != "guozhan") {
+		// 国战/暗三三：势力随明置确定，换将不重选势力
+		if (event.changeGroup !== false && get.mode() != "guozhan" && get.mode() != "shuangjiang") {
 			let newGroups = [];
 			if (!player.isUnseen(1)) {
 				newGroups = get.is.double(player.name1, true) || [get.character(player.name1, 1)];

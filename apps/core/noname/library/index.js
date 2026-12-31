@@ -9035,8 +9035,9 @@ export class Library {
 				return false;
 			}
 			if (!game.expandSkills(player.getSkills(false).concat(lib.skill.global)).includes(skill)) {
-				//hiddenSkills
-				if (get.mode() !== "guozhan") {
+				//hiddenSkills：国战/暗三三允许暗将技能触发，发动时再问是否明置
+				const mode = get.mode();
+				if (mode !== "guozhan" && mode !== "shuangjiang") {
 					return false;
 				}
 				if (info.noHidden) {
@@ -9128,11 +9129,12 @@ export class Library {
 				return false;
 			}
 			if (!game.expandSkills(player.getSkills(false).concat(lib.skill.global)).includes(skill)) {
-				//hiddenSkills
+				//hiddenSkills：国战/暗三三允许点暗将技能主动明置
 				if (player.hasSkillTag("nomingzhi", false, null, true)) {
 					return false;
 				}
-				if (get.mode() !== "guozhan") {
+				const mode = get.mode();
+				if (mode !== "guozhan" && mode !== "shuangjiang") {
 					return false;
 				}
 				if (info.noHidden) {

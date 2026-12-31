@@ -108,54 +108,57 @@ export const chooseCharacterContent = async (event, _trigger, _player) => {
 
 			/** @type {Partial<Result>?} */
 			let result2 = null;
-			const selectGroup = ["ye", ...lib.selectGroup];
+			// 暗三三：选将不选手力，势力随明置确定
+			if (get.mode() !== "shuangjiang") {
+				const selectGroup = ["ye", ...lib.selectGroup];
 
-			// @ts-expect-error 祖宗之法就是这么写的
-			if (get.is.double(name1, true)) {
 				// @ts-expect-error 祖宗之法就是这么写的
-				if (selectGroup.includes(lib.character[name2][1])) {
+				if (get.is.double(name1, true)) {
+					// @ts-expect-error 祖宗之法就是这么写的
+					if (selectGroup.includes(lib.character[name2][1])) {
+						const next = game.me
+							// @ts-expect-error 祖宗之法就是这么写的
+							.chooseControl(get.is.double(name1, true));
+
+						next.set("prompt", "请选择主将代表的势力");
+						// @ts-expect-error 祖宗之法就是这么写的
+						next.set("ai", () => _status.event.controls.randomGet());
+
+						result2 = await next.forResult();
+					} else if (!get.is.double(name2, true)) {
+						result2 = { control: lib.character[name2][1] };
+					}
+					// 仙人之兮列如麻
+					// @ts-expect-error 祖宗之法就是这么写的
+					else if (get.is.double(name1, true).removeArray(get.is.double(name2, true)).length == 0 || get.is.double(name2, true).removeArray(get.is.double(name1, true)).length == 0) {
+						const next = game.me
+							// @ts-expect-error 祖宗之法就是这么写的
+							.chooseControl(get.is.double(name2, true).filter(group => get.is.double(name1, true).includes(group)));
+
+						next.set("prompt", "请选择你代表的势力");
+						// @ts-expect-error 祖宗之法就是这么写的
+						next.set("ai", () => _status.event.controls.randomGet());
+
+						result2 = await next.forResult();
+					} else {
+						result2 = {
+							// @ts-expect-error 祖宗之法就是这么写的
+							control: get.is.double(name1, true).find(group => get.is.double(name2, true).includes(group)),
+						};
+					}
+				}
+				// @ts-expect-error 祖宗之法就是这么写的
+				else if (selectGroup.includes(lib.character[name1][1]) && get.is.double(name2, true)) {
 					const next = game.me
 						// @ts-expect-error 祖宗之法就是这么写的
-						.chooseControl(get.is.double(name1, true));
+						.chooseControl(get.is.double(name2, true));
 
-					next.set("prompt", "请选择主将代表的势力");
+					next.set("prompt", "请选择副将代表的势力");
 					// @ts-expect-error 祖宗之法就是这么写的
 					next.set("ai", () => _status.event.controls.randomGet());
 
 					result2 = await next.forResult();
-				} else if (!get.is.double(name2, true)) {
-					result2 = { control: lib.character[name2][1] };
 				}
-				// 仙人之兮列如麻
-				// @ts-expect-error 祖宗之法就是这么写的
-				else if (get.is.double(name1, true).removeArray(get.is.double(name2, true)).length == 0 || get.is.double(name2, true).removeArray(get.is.double(name1, true)).length == 0) {
-					const next = game.me
-						// @ts-expect-error 祖宗之法就是这么写的
-						.chooseControl(get.is.double(name2, true).filter(group => get.is.double(name1, true).includes(group)));
-
-					next.set("prompt", "请选择你代表的势力");
-					// @ts-expect-error 祖宗之法就是这么写的
-					next.set("ai", () => _status.event.controls.randomGet());
-
-					result2 = await next.forResult();
-				} else {
-					result2 = {
-						// @ts-expect-error 祖宗之法就是这么写的
-						control: get.is.double(name1, true).find(group => get.is.double(name2, true).includes(group)),
-					};
-				}
-			}
-			// @ts-expect-error 祖宗之法就是这么写的
-			else if (selectGroup.includes(lib.character[name1][1]) && get.is.double(name2, true)) {
-				const next = game.me
-					// @ts-expect-error 祖宗之法就是这么写的
-					.chooseControl(get.is.double(name2, true));
-
-				next.set("prompt", "请选择副将代表的势力");
-				// @ts-expect-error 祖宗之法就是这么写的
-				next.set("ai", () => _status.event.controls.randomGet());
-
-				result2 = await next.forResult();
 			}
 
 			if (result2?.control) {
@@ -698,6 +701,10 @@ export const chooseCharacterOLContent = async (event, _trigger, _player) => {
 	}
 
 	let chooseGroupResult = {};
+	// 暗三三：势力随明置确定，选将后不选手力
+	if (get.mode() === "shuangjiang") {
+		chosen.length = 0;
+	}
 	if (chosen.length) {
 		for (let i = 0; i < chosen.length; ++i) {
 			const name1 = chosenCharacter[i][0];
@@ -766,6 +773,8 @@ export const chooseCharacterOLContent = async (event, _trigger, _player) => {
 					current.node.identity.dataset.color = "unknown";
 					current.node.identity.classList.add("guessing");
 				}
+				current.classList.add("unseen");
+				current.classList.add("unseen2");
 				current.hiddenSkills = lib.character[current.name1][3].slice(0);
 				const hiddenSkills2 = lib.character[current.name2][3];
 				for (const skill of hiddenSkills2) {

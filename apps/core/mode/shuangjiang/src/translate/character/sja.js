@@ -59,7 +59,6 @@ export default {
 	sja_liushan: "刘禅",
 	sja_fazheng: "法正",
 	sja_guanzhang: "关兴张苞",
-	sja_guanping: "关平",
 	sja_jianyong: "简雍",
 	sja_zhoucang: "周仓",
 	sja_liyan: "李严",

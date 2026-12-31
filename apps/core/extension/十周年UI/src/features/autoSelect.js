@@ -66,19 +66,8 @@ const isRespondEvent = event => {
 
 	if (event.name === "phaseDiscard" || parent?.name === "phaseDiscard") return false;
 
-	if (event.name === "chooseCard" && !event.dialog?.querySelector(".buttons")) {
-		const [min, max] = getRange(event, "Card");
-		if (min === 1 && max === 1) return true;
-	}
-
-	if (event.name === "chooseToDiscard") {
-		const [min, max] = getRange(event, "Card");
-		if (min === 1 && max === 1) {
-			const pos = event.position;
-			if (!event.ai || (pos !== "he" && pos !== "hes")) return true;
-		}
-	}
-
+	// 不把普通 chooseCard / chooseToDiscard（如火攻展牌、弃同花色）当成响应，
+	// 否则会默认点掉第一张牌，玩家无法自选。
 	return false;
 };
 
@@ -165,8 +154,9 @@ const performAutoSelectCard = () => {
 	const selectedCount = ui.selected.cards?.length || 0;
 	const needed = getRange(event, "Card")[0] - selectedCount;
 
-	if (needed > 0 && selectableCards.length >= needed) {
-		selectableCards.slice(0, needed).forEach(card => {
+	// 与目标自动选择一致：仅当可选数量刚好等于需求时才自动选，避免默认第一张
+	if (needed > 0 && selectableCards.length === needed) {
+		selectableCards.forEach(card => {
 			card.classList.add("selected");
 			ui.selected.cards.add(card);
 			card.updateTransform?.(true);

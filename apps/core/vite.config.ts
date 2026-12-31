@@ -18,8 +18,8 @@ export default defineConfig({
 	},
 	plugins: [vue()],
 	server: {
-		// 允许同局域网手机/电脑访问（勿再用仅本机 127.0.0.1）
-		host: "0.0.0.0",
+		// 双栈：IPv4 + IPv6（公网 IPv6 直连需要）
+		host: "::",
 		port: port.client,
 		fs: {
 			allow: ["../.."],

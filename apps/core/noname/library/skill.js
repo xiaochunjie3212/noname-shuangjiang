@@ -1419,7 +1419,9 @@ export default {
 		popup: false,
 		priority: 25,
 		filter: function (event, player, name) {
-			return player.isUnseen(2) && get.mode() != "guozhan";
+			// 国战/暗三三有独立明置流程，不能在回合开始等时机强制亮双将
+			const mode = get.mode();
+			return player.isUnseen(2) && mode != "guozhan" && mode != "shuangjiang";
 		},
 		async content(event, trigger, player) {
 			player.showCharacter(2);
@@ -1463,9 +1465,17 @@ export default {
 		priority: 25,
 		charlotte: true,
 		filter: function (event, player) {
+			const mode = get.mode();
+			// 双将暗三三 / 国战：势力随明置武将确定，开局不选手力
+			if (mode === "guozhan" || mode === "shuangjiang") {
+				return false;
+			}
+			if (!player.group || player.group === "unknown") {
+				return false;
+			}
 			const groups = get.selectGroup(player.name1),
 				type = get.selectGroup(player.name1, true);
-			return get.mode() != "guozhan" && groups.length > 0 && type == "double" && !player._groupChosen;
+			return groups.length > 0 && type == "double" && !player._groupChosen;
 		},
 		async content(event, trigger, player) {
 			const groups = get.selectGroup(player.name1),

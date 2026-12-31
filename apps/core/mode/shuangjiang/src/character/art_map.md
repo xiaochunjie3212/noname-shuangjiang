@@ -62,7 +62,6 @@
 | 刘禅 | sja_liushan | image/character/sja_liushan.png | 新UI.SHU013.樽酒逍遥.刘禅.png |
 | 法正 | sja_fazheng | image/character/sja_fazheng.png | 新UI.SHU024.上兵伐谋.法正.png |
 | 关兴张苞 | sja_guanzhang | image/character/sja_guanzhang.png | 新UI.SHU026..关兴&张苞.png |
-| 关平 | sja_guanping | image/character/sja_guanping.png | 新UI.SHU028.藏龙于锋.关平.png |
 | 简雍 | sja_jianyong | image/character/sja_jianyong.png | 新UI.SHU029.优游风议.简雍.png |
 | 周仓 | sja_zhoucang | image/character/sja_zhoucang.png | 新UI.SHU033.忠躯义感.周仓.png |
 | 李严 | sja_liyan | image/character/sja_liyan.png | 新UI.SHU038.矜风流务.李严.png |

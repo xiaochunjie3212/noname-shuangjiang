@@ -1063,7 +1063,10 @@ export default {
 		popup: false,
 		priority: 11,
 		filter(event, player) {
-			// 双将暗三三：身份是主忠内反，明置不得改写 identity
+			// 双将暗三三：身份是主忠内反，明置不得选手力/改写 identity
+			if (get.mode() === "shuangjiang") {
+				return false;
+			}
 			if (player.camp && ["zhu", "zhong", "nei", "fan"].includes(player.identity)) {
 				return false;
 			}

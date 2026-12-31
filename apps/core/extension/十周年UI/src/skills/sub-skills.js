@@ -83,7 +83,16 @@ export const factionOptimizeSkill = {
 		silent: true,
 		priority: Infinity,
 		filter(_, player) {
-			return get.mode() !== "guozhan" && player.group && !lib.group.includes(player.group);
+			// 国战/暗三三：势力随明置确定，开局不选手力
+			const mode = get.mode();
+			if (mode === "guozhan" || mode === "shuangjiang") {
+				return false;
+			}
+			// 暗置中的 unknown 也不是可选势力
+			if (!player.group || player.group === "unknown") {
+				return false;
+			}
+			return !lib.group.includes(player.group);
 		},
 		async content() {
 			const player = _status.event.player;
