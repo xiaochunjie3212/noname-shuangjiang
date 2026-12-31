@@ -276,11 +276,11 @@ export function createWelcomeDialog() {
  * @description 检查版本并在需要时延迟显示欢迎窗口
  */
 export function setupWelcomeDialog(extensionInfo) {
-	if (!shouldShowWelcome(extensionInfo)) {
-		return;
+	// 首次加载不自动弹出欢迎/更新推送窗口（仍可在扩展设置中手动查看）
+	if (extensionInfo?.version) {
+		const storageKey = "extension_十周年UI_welcomeVersion";
+		if (lib.config[storageKey] !== extensionInfo.version) {
+			game.saveConfig(storageKey, extensionInfo.version);
+		}
 	}
-
-	setTimeout(() => {
-		createWelcomeDialog();
-	}, 1000);
 }

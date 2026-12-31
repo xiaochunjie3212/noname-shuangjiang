@@ -11,8 +11,25 @@ export default {
 		const directstartmode = lib.config.directstartmode;
 		ui.create.menu(true);
 		event.textnode = ui.create.div("", "输入联机地址");
-		const createNode = () => {
+		if (!game.onlineKey) {
+			game.onlineKey = localStorage.getItem(`${lib.configprefix}key`);
+			if (!game.onlineKey) {
+				game.onlineKey = get.id();
+				localStorage.setItem(`${lib.configprefix}key`, game.onlineKey);
+			}
+		}
+
+		const createNode = (autoConnect = false) => {
 			if (event.created) {
+				if (ui.ipnode) {
+					ui.ipnode.style.display = "";
+				}
+				if (ui.ipbutton) {
+					ui.ipbutton.style.display = "";
+				}
+				if (event.textnode) {
+					event.textnode.textContent = "输入联机地址";
+				}
 				return;
 			}
 			if (directstartmode && lib.node) {
@@ -40,6 +57,7 @@ export default {
 			}
 
 			event.created = true;
+			const defaultIp = (lib.config.last_ip || lib.hallURL || "").trim();
 			const node = ui.create.div(".shadowed");
 			node.style.width = "400px";
 			node.style.height = "30px";
@@ -50,21 +68,24 @@ export default {
 			node.style.left = "calc(50% - 210px)";
 			node.style.top = "calc(50% - 20px)";
 			node.style.whiteSpace = "nowrap";
-			node.textContent = lib.config.last_ip || lib.hallURL;
+			node.textContent = defaultIp;
 			node.contentEditable = true;
 			node.style.webkitUserSelect = "text";
 			node.style.textAlign = "center";
 			node.style.overflow = "hidden";
 
-			let connectionStarted = false;
+			const showManualControls = () => {
+				node.style.display = "";
+				button.style.display = "";
+			};
+
 			const connect = (e, invitationText) => {
-				connectionStarted = true;
-				event.textnode.textContent = "正在连接...";
+				event.textnode.textContent = "正在连接联机大厅...";
 				clearTimeout(event.timeout);
 				if (e) {
 					e.preventDefault();
 				}
-				const ip = node.textContent;
+				const ip = node.textContent.trim();
 				game.requireSandboxOn(ip);
 				game.saveConfig("last_ip", ip);
 				game.connect(ip, success => {
@@ -82,8 +103,9 @@ export default {
 						}
 						return;
 					}
+					showManualControls();
 					if (event.textnode) {
-						alert(invitationText ? "邀请链接解析失败" : "连接失败");
+						alert(invitationText ? "邀请链接解析失败" : "连接失败，请检查联机地址后重试");
 						event.textnode.textContent = "输入联机地址";
 					}
 				});
@@ -163,66 +185,16 @@ export default {
 				},
 				220
 			);
-			if (get.config("read_clipboard", "connect")) {
-				let ced = false;
-				const read = text => {
-					if (connectionStarted) {
-						return;
-					}
-					try {
-						const text2 = text.split("\n")[2];
-						if (!text2?.startsWith("联机地址:")) {
-							return;
-						}
-						const ip = text2.slice(5);
-						if (ip.length > 0 && (ced || confirm("是否根据剪贴板的邀请链接以进入联机地址和房间？"))) {
-							node.textContent = ip;
-							connect(null, text);
-						}
-					} catch (e) {
-						console.log(e);
-					}
-				};
-				const promptInvite = () => {
-					if (connectionStarted) {
-						return;
-					}
-					if (confirm("是否输入邀请链接以进入联机地址和房间？")) {
-						ced = true;
-						game.promises.prompt("请输入邀请链接").then(text => {
-							if (typeof text === "string" && text.length > 0) {
-								read(text);
-							}
-						});
-					}
-				};
-				window.focus();
-				if (navigator.clipboard && lib.node) {
-					navigator.clipboard.readText().then(read).catch(promptInvite);
-				} else {
-					const input = ui.create.node("textarea", ui.window, { opacity: "0" });
-					input.select();
-					const result = document.execCommand("paste");
-					input.blur();
-					ui.window.removeChild(input);
-					if (result || input.value.length > 0) {
-						read(input.value);
-					} else {
-						promptInvite();
-					}
-				}
+
+			if (autoConnect && defaultIp) {
+				node.style.display = "none";
+				button.style.display = "none";
+				connect();
 			}
 			lib.init.onfree();
 		};
-		createNode();
-		if (!game.onlineKey) {
-			game.onlineKey = localStorage.getItem(`${lib.configprefix}key`);
-			if (!game.onlineKey) {
-				game.onlineKey = get.id();
-				localStorage.setItem(`${lib.configprefix}key`, game.onlineKey);
-			}
-		}
-		_status.connectDenied = createNode;
+		createNode(true);
+		_status.connectDenied = () => createNode(false);
 		setTimeout(lib.init.onfree, 1000);
 	},
 };

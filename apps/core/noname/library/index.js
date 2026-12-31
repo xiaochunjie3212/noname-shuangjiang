@@ -7014,7 +7014,7 @@ export class Library {
 				},
 				read_clipboard: {
 					name: "读取邀请链接",
-					init: true,
+					init: false,
 					frequent: true,
 					intro: "读取剪贴板以解析邀请链接自动加入联机房间",
 				},
@@ -10962,46 +10962,17 @@ export class Library {
 							ui.rooms.push(player);
 						}
 					}
-					if (!_status.requestReadClipboard && get.config("read_clipboard", "connect")) {
-						const read = text => {
-							try {
-								var roomId = text.split("\n")[1].match(/\d+/);
-								var caption = ui.rooms.find(caption => caption.key == roomId);
-								if (caption && (_status.read_clipboard_text || confirm(`是否通过复制的内容加入${roomId}房间？`))) {
-									ui.click.connectroom.call(caption);
-									delete _status.read_clipboard_text;
-								}
-							} catch (e) {
-								console.log(e);
-							}
-						};
-						//每次启动只请求一次
+					if (!_status.requestReadClipboard && _status.read_clipboard_text) {
 						_status.requestReadClipboard = true;
-						if (_status.read_clipboard_text) {
-							read(_status.read_clipboard_text);
-						} else {
-							window.focus();
-							if (navigator.clipboard && lib.node) {
-								navigator.clipboard
-									.readText()
-									.then(read)
-									.catch(_ => {});
-							} else {
-								var input = ui.create.node("textarea", ui.window, { opacity: "0" });
-								input.select();
-								var result = document.execCommand("paste");
-								input.blur();
-								ui.window.removeChild(input);
-								if (result || input.value.length > 0) {
-									read(input.value);
-								} else if (confirm("是否输入邀请链接以加入房间？")) {
-									game.prompt("请输入邀请链接", text => {
-										if (typeof text === "string" && text.length > 0) {
-											read(text);
-										}
-									});
-								}
+						try {
+							var roomId = _status.read_clipboard_text.split("\n")[1].match(/\d+/);
+							var caption = ui.rooms.find(caption => caption.key == roomId);
+							if (caption) {
+								ui.click.connectroom.call(caption);
+								delete _status.read_clipboard_text;
 							}
+						} catch (e) {
+							console.log(e);
 						}
 					}
 				}
